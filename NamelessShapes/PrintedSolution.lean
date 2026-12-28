@@ -6,15 +6,18 @@ import NamelessShapes.PrintedStatements
 import NamelessShapes.TheoremCGroups
 import NamelessShapes.BasicMarks
 import NamelessShapes.ProjectiveSymmetriesIff
+import NamelessShapes.Fields.TheoremF
+import NamelessShapes.Fields.EveryGroup
 
 /-!
-# Proofs of the printed forms of Theorem C, Theorem D and Corollary 1.2
+# Proofs of the printed forms of Theorem C, Theorem D, Corollary 1.2, Theorem 4.3 and Corollaries 4.4 to 4.6
 
-The three propositions of `PrintedStatements.lean` are proved here. The theorems of `Solution.lean` with the same numbers say less than the print.
+The seven propositions of `PrintedStatements.lean` are proved here. The theorems of `Solution.lean` for Theorems C and D and Corollary 1.2 say less than the print.
 
 === HAND PROOF
 Each theorem follows from a theorem of the library: `theorem_C_printed` (TheoremCGroups.lean), `theorem_D_basic_marks` (BasicMarks.lean) and `projective_symmetries_iff` (ProjectiveSymmetriesIff.lean).
 Two small steps are new; they are given at `basic_of_coordinates` and `namesDetermine_of_print`.
+Theorem 4.3 is `theorem_F` (Fields/TheoremF.lean), Corollary 4.4 is `corollary_F1` (Fields/OnePoint.lean), and Corollaries 4.5 and 4.6 are `corollary_F2` and `corollary_F3` (Fields/EveryGroup.lean). The proofs in words are at the head of these files.
 
 === FIDELITY
 Given at the definitions in `PrintedStatements.lean`, with the verdict of the reader.
@@ -112,5 +115,36 @@ theorem corollary_1_2_print : Corollary_1_2_printed := by
   have := projective_symmetries_iff ρ v s Θ W H (namesDetermine_of_print D) y g hg
   simp only [e] at this
   exact this
+
+/-- **Theorem 4.3, as printed**; the words are at `Theorem_4_3_printed`: "Let `d ≥ 4`, let `K = ℚ(κ₁)` be a real number field, and let `G` be a finite subgroup of `GL_d(K)`. ... For each `N` there are `P`, `s`,
+`Θ`, `W`, `e_j` with (i) to (iv) of Theorem D and with (a), (b) and (c)."
+
+Hand proof: this is `theorem_F` of `Fields/TheoremF.lean`, whose first comment has the proof. Its clause (iv) is for all linear maps, so it holds for the linear bijections of the print.
+Fidelity: the full printed words and each difference are at `Theorem_4_3_printed`. `theorem_F` does not need `Φ_{hj} = Φ_j`, so this hypothesis is not used. No published theorem is assumed. -/
+theorem theorem_4_3_print : Theorem_4_3_printed := by
+  intro d hd G _ _ κ hκ A hA hK ν _ S _ hS hn hG hr J _ _ free I _ r φ hrd hφ F hF eI er _ eF N
+  obtain ⟨V, fV, v, s, Θ, W, e, h1, h2, h3, ⟨h4, h5, h6, h7⟩, h8, h9, h10⟩ := Fields.theorem_F hd G κ hκ A hA hK ν S hS hn hG hr J free I r φ hrd hφ F hF eI er eF N
+  exact ⟨V, fV, v, s, Θ, W, e, h1, h2, h3, ⟨h4, h5, h6, fun w g k hg => h7 w g.toLinearMap k hg⟩, h8, h9, h10⟩
+
+/-- **Corollary 4.4, as printed.** "Let `d ≥ 4`, let `K` be a real number field, and let `G` be a finite subgroup of `GL_d(K)` that contains no reflection. For each `N` there are a projectively unique
+`d`-polytope `P` with more than `N` vertices and with the least field of realization `K`, and an isomorphism `s : G → Aut(P)`. ..."
+
+Hand proof: this is `corollary_F1` of `Fields/OnePoint.lean`, after the definitions are unfolded.
+Fidelity: the full printed words are at `Corollary_4_4_printed`. No published theorem is assumed. -/
+theorem corollary_4_4_print : Corollary_4_4_printed := fun d hd G _ _ K _ A hA hK hr N => Fields.corollary_F1 d hd G K A hA hK hr N
+
+/-- **Corollary 4.5, as printed.** "Let `G` be a finite group, let `K` be a real number field, and let `d ≥ max(4, |G| - 1)`. For each `N` there is a projectively unique `d`-polytope with more than `N` vertices,
+with an automorphism group isomorphic to `G` and with the least field of realization `K`."
+
+Hand proof: this is `corollary_F2` of `Fields/EveryGroup.lean`; `d ≥ max(4, |G| - 1)` gives `d ≥ 4` and `|G| ≤ d + 1`.
+Fidelity: the full printed words are at `Corollary_4_5_printed`. No published theorem is assumed. -/
+theorem corollary_4_5_print : Corollary_4_5_printed := fun G _ _ K _ d hd N => Fields.corollary_F2 G K d (by omega) (by omega) N
+
+/-- **Corollary 4.6, as printed.** "Let `r ≥ 3`, and let `K` be a real number field. The least dimension of a projectively unique polytope with the least field of realization `K` whose automorphism group contains
+`(ℤ/2)^r` is `r + 1`. In dimension `r + 1` there are such polytopes with arbitrarily many vertices whose automorphism group is isomorphic to `(ℤ/2)^r`."
+
+Hand proof: this is `corollary_F3` of `Fields/EveryGroup.lean`, after the definitions are unfolded.
+Fidelity: the full printed words are at `Corollary_4_6_printed`. No published theorem is assumed. -/
+theorem corollary_4_6_print : Corollary_4_6_printed := fun r hr K _ => Fields.corollary_F3 r hr K
 
 end NamelessShapes.Solution

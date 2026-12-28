@@ -8,7 +8,7 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Lemma 12.3 of "Infinitely many projectively unique polytopes in every dimension at least four", in coordinates.
+Printed: Lemma 12.3 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", in coordinates.
 
 Objects. A function F(x, z) = A x^2 + P x + B z^2 + Q z + S has at a point (x, l) inside the grid edge from (k, l) to (k+1, l) the edge value A ((2k+1) x - k(k+1)) + P x + B l^2 + Q l + S, the mean of its values at the two cells. The three unknown points are x in the edge from 0 to 1 in the row 0, y in the edge from -2 to -1 in the row 3, z in the edge from 1 to 2 in the row 4. The first function (A, P, B, Q, S) has the edge value 0 at these points, at 19/10 in the row 0 (edge from 1 to 2) and at -9/5 in the row 1 (edge from -2 to -1). The second function (A', P', B', Q', S') has the edge value 0 at the three points, at -7/5 in the row 4 (edge from -2 to -1) and at -1/10 in the row 5 (edge from -1 to 0). Write a = x - 1/10, b = y + 7/4, c = z - 7/5.
 

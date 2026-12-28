@@ -26,8 +26,8 @@ without names is S/{1,-1}, so it is T₃. By Theorem B(i) with m = 3 no polytope
 The open circles. The function T_m → [0,1) that takes the point t of each leg to t is continuous. If the points t of one leg had a limit p in T_m for t → 1, the value of this function at p would be 1.
 
 === FIDELITY
-Printed (caption of Figure 1): "Forgetting the names of the vertices. For the 4-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity. It exchanges opposite legs and
-fixes only the centre. So the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names."
+Printed (caption of Figure 1): "Forgetting the names of the vertices. For the 4-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity, written -1. It exchanges opposite legs, which are drawn in one line style, and
+fixes only the centre. Hence the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names."
 Lean: `graph`, `ends` are 𝒦 and ℒ, and `graph_star` says that |𝒦| - |ℒ| is the star with three legs. `cover` is the basic set S of the proof of Theorem A for them, written with the printed formulas. `IsProofPolytope v s Θ` says what the proof gives: v is a 4-polytope, s an isomorphism from {1,-1} to
 Aut(P), Θ a homeomorphism from the shape space with names to S, and s(-1) acts by the sign of z.
 `figure_one` : for each N there is such a polytope with more than N vertices; and each such polytope has the properties of `IsFigureOne`: there is exactly one automorphism σ other than the identity; Θ₆ is a homeomorphism from the shape space with names to the star with six legs; σ takes the point t of the leg k to the point t of

@@ -17,7 +17,7 @@ Lemma B: the chains lead from the core to g, all facets at the same time; then L
 Notes on the statements. The class is `CD S`: continuous functions on S that are definable over the real algebraic numbers. The propositions are hypotheses of the theorems, not axioms.
 
 === STATEMENTS
-* ExtRealC : The file defines the propositions ExtRealC, LemmaBC, CoreC and NullModel. ExtRealC and CoreC are NOT proved in this file; the theorems lemmaBC_of, thmRIf_step, thmR_parts have them as hypotheses, in view. The end theorem of the row does not use this file.
+* ExtRealC : The file defines the propositions ExtRealC, LemmaBC, CoreC and NullModel. ExtRealC and CoreC are NOT proved in this file; the theorems lemmaBC_of, thmRIf_step, thmR_parts have them as hypotheses, in view. The theorem of `Main.lean` in this folder does not use this file.
 -/
 
 /-! # Facets joint compact: closed set

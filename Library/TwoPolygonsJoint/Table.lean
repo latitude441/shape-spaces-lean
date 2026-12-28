@@ -45,7 +45,7 @@ theorem tableLemma : TableLemma := by
     rw [Submodule.map_span, ← Set.range_comp]; rfl
   have hd : finrank ℝ (R M) ≤ d + 1 := by rw [← mp, ← hx]; exact Submodule.finrank_map_le A E1
   have hd' := pat_dim hv hM hd
-  -- A is injective on Library.Polytopes.AuxE1
+  -- A is injective on E1
   have Ainj : ∀ y ∈ E1, A y = 0 → y = 0 := by
     let B : E1 →ₗ[ℝ] (Fac v → ℝ) := A.comp E1.subtype
     have rB : LinearMap.range B = R M := by rw [← mp, LinearMap.range_comp, Submodule.range_subtype]
@@ -60,7 +60,7 @@ theorem tableLemma : TableLemma := by
   obtain ⟨z, hz⟩ := whole hv
   obtain ⟨w1, w2, k, a, hk, hs⟩ := real_of hv hz hM hd
   set w := ch z M
-  -- the inverse of A on Library.Polytopes.AuxE1
+  -- the inverse of A on E1
   let B : E1 →ₗ[ℝ] R M := (A.comp E1.subtype).codRestrict (R M) fun y => by rw [← mp]; exact ⟨y.1, y.2, rfl⟩
   have Bi : Function.Injective B := by
     rw [injective_iff_map_eq_zero]

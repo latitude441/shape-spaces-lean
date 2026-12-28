@@ -132,7 +132,7 @@ theorem ubd [CompactSpace S] {ι : Type} [Finite ι] {f : ι → S → ℝ} (hf 
   refine ⟨δ⁻¹, by positivity, fun i y => ?_⟩
   have := (le_inv_comm₀ d0 (by positivity)).1 (h i y); linarith [abs_nonneg (f i y)]
 
-/-! ## 4. Library.MarkedFacetSteps.WindowStart -/
+/-! ## 4. Start -/
 theorem start_of (hT : TriStep) (hG : GrowOf) : Start := by
   intro S _ _ _ _ J _ j0 V _ L g J2 gc fac N
   obtain ⟨l, a, b, c, d, B, B', A, lc, P, C, Ae, K, H, Hc, Hd, -, Hr, H0, H1⟩ := N

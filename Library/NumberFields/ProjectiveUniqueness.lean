@@ -10,7 +10,7 @@ import Library.NumberFields.Unique
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorem 10.2, the part that the polytope is projectively unique, Infinitely many projectively unique polytopes in every dimension at least four.
+Printed: Theorem 10.2, the part that the polytope is projectively unique, Projectively unique polytopes in every dimension at least four: their number and their fields of realization.
 
 Objects. N1, M1 are natural numbers, X is a finite set of real numbers and C a family of ellipses. The columns col(t), 0 <= t < nn = N1+|X|+101, are the integers 0, ..., N1+100 and the members of X in increasing order; the rows are 0, ..., mm-1 with mm = M1+101. The vectors vec(i) of R^5 are the vertices in homogeneous form: the sides of the two polygons and the caps. TT(t,r) is the form of the cell (t,r), hgt is the sum of the forms of the valid cells, and pol(i) = (vec(i)_1, ..., vec(i)_4)/hgt(vec(i)) is a point of R^4. Inc(t,r) is the set of the vertices on the cell (t,r). Layout is the list of the combinatorial properties of the caps, and Exist says that pol is a polytope with a face Inc(t,r) for each valid cell and with hgt > 0 at the vertices. Both are hypotheses here; other files prove them.
 

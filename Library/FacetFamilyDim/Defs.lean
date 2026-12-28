@@ -62,7 +62,7 @@ def FGoodStarR {m : ℕ} {I : Type} [Fintype I] (h0 : EV m) (p0 : I → EV m) : 
 def FamHostR (m : ℕ) : Prop := ∀ (I : Type) [Fintype I] (h0 : EV m) (p0 : I → EV m) (c : (I → EV m) → I → ℝ), (∀ᶠ p in 𝓝 p0, ContinuousAt c p) →
     Dm.Star h0 (fun e => p0 e + c p0 e • h0) → p0 ∈ _root_.closure (interior {p : I → EV m | FGoodStarR h0 fun e => p e + c p e • h0})
 
-/-- THE Library.Polytopes.AuxEndt THEOREM FOR FACETS OF DIMENSION D -/
+/-- THE END THEOREM FOR FACETS OF DIMENSION D -/
 def FamFacet (D : ℕ) : Prop := ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)), (Basic E H).Nonempty → ∀ (O : Type) [Fintype O] (F : Basic E H → O → Fin D → ℝ), (∀ y, PU6.IsPolytope (F y)) →
     (∀ y y', PU6.IsCombIso (F y) (F y') (Equiv.refl O)) → (∀ i k, Reg E H fun y => F y i k) → ∀ N : ℕ,
     ∃ (V : Type) (_ : Fintype V) (Q : Basic E H → V → Fin (D + 1) → ℝ) (e : O → V), N < Fintype.card V ∧

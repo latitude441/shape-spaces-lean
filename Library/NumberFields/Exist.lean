@@ -9,7 +9,7 @@ import Library.OneField.Main
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorem 10.2, the parts that the polytope exists, that open cells give faces, and that it has coordinates in each field that contains the numbers of Y, Infinitely many projectively unique polytopes in every dimension at least four.
+Printed: Theorem 10.2, the parts that the polytope exists, that open cells give faces, and that it has coordinates in each field that contains the numbers of Y, Projectively unique polytopes in every dimension at least four: their number and their fields of realization.
 
 Objects. An arithmetic system (ArithSys) has natural numbers N1, M1, a finite set X of non-integral real numbers in (0, N1), and ellipses C_i with positive coefficients la, mu, rho; its conditions are those of the file with the definitions. The columns col(t), 0 <= t < nn, are the integers 0, ..., N1+100 and the members of X in increasing order. The rows are 0, ..., mm-1 with mm = M1+101. cap(c) are all caps: the C_i and the caps C0 of the completion. A cell (t,r) is valid (ok) if no cap is negative there. TT(t,r)(e) = e_0 + e_1 p + e_2 p^2 + e_3 r + e_4 r^2 with p = col(t). vec(v) is the vector of R^5 of a vertex v: a side of the column polygon, a side of the row polygon, or a cap. Inc(t,r) is the set of the vertices on the cell. hgt is the sum of the forms TT(t,r) of all valid cells, and pol(v) = (vec(v)_1, ..., vec(v)_4)/hgt(vec(v)).
 

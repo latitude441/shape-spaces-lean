@@ -1,13 +1,13 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, [doi:10.5281/zenodo.25703662](https://doi.org/10.5281/zenodo.25703662). The printed text in this file is quoted from the version of the paper that belongs to the release `shape-spaces-v1`. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
+Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the release `shape-spaces-v2`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
 
 For each numbered statement and each lettered step: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (one theorem for each printed statement; Lemmas 3.6 and 3.7 are one theorem) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only; `Solution.lean` proves them).
 `SpecificationAudit.md` compares each definition of `Challenge.lean` with the paper. `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-Hypotheses: none for the numbered statements. One claim in the text, that every closed surface is a shape space without names (after Theorem A), uses the theorem of Radó (1925) that closed surfaces can be triangulated, as the named hypothesis `rado`. The paper cites the triangulation theorem of Łojasiewicz as Theorem 6.1. The printed theorem is proved here, so Theorem A (iv) needs no hypothesis.
+Hypotheses: none for the numbered statements. One claim in the text, that every closed surface is a shape space without names (after Theorem A), uses the theorem of Radó (1925) that closed surfaces can be triangulated, as the named hypothesis `rado`. The paper cites the triangulation theorem of Łojasiewicz as Theorem 6.1. The printed theorem has a proof here, so Theorem A (iv) needs no hypothesis. This proof is borrowed in part: the triangulation of a compact semialgebraic set is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers), and the step from closed sets to the printed form is in `NamelessShapes/Triangulation.lean`.
 
 Every numbered theorem, corollary, lemma, step and example of the paper has a Lean proof. The questions of Section 9 are not claims, so they have no entry. Four more files hold the theorems that are not in `Statements.lean`: `Triangulation.lean` (Theorem 6.1), `TheoremAWithoutHypothesis.lean` (Theorem A with part (iv)
 proved from it), `ExampleNotLocallyCompact.lean` (Example 6.2) and `ExampleInterval.lean` (Example 7.1). A second reading compared the statements of these four entries with the printed text: the Lean statements and their
@@ -31,6 +31,14 @@ Eight more files have further claims of the text, read and compared in the same 
 
 Five more files have the end of Section 8: `MirrorDimensionFour.lean` (Theorem 8.9, Corollary 8.10), `MirrorFixesShapes.lean` with its first part `MirrorWedge.lean` (Theorem 8.11, Corollary 8.12), `ReversedLine.lean` (Theorem 8.13, Corollary 8.14) and `KeptPolygon.lean` (Corollary 8.15).
 For these a separate AI reader compared each Lean statement, without its name, its comments and its proof, with the printed text beside it.
+
+Nine more files have the results that version 2 of the paper adds: `RegularMapsWithoutNames.lean` (Corollary 5.2), `KeptTools.lean`, `KeptHub.lean`, `KeptTable.lean`, `KeptCarrier.lean`, `KeptNormal.lean` and `KeptExact.lean` (Theorem 8.16 with its steps), `KeptLemmas.lean` (Lemmas 8.17 and 8.18) and `ReversedLinesFixedShapes.lean` (Theorem 8.19).
+The two statements for Theorem 8.16 were read and compared in the same way. The statements for 5.2, 8.17, 8.18 and 8.19 were read alone, without comments, proofs and the printed text, and then compared with the print: 5.2 and 8.19 are SAME, 8.17 and 8.18 are STRONGER.
+
+Nine files in the folder `Fields/` have Theorem 4.3 and Corollaries 4.4 to 4.6, which version 2 adds too: `TheoremF.lean` and `FieldsWithGroup.lean` (Theorem 4.3), `OnePoint.lean` (Corollary 4.4), `EveryGroup.lean` (Corollaries 4.5 and 4.6), and the steps `Core.lean`, `States.lean`, `InvariantPolytope.lean`, `HyperplaneElements.lean` and `RationalMatrices.lean`.
+The statements in this folder were read alone, without comments, proofs and the printed text, and then compared with the intended statements: `theorem_F`, `corollary_F1` and `corollary_F2` are SAME, `corollary_F3` is STRONGER than its first sentence. A later comparison with the printed text found all four the same. The last part of `PrintedStatements.lean` states the four results once more, with Mathlib and the definitions of `Challenge.lean` only.
+
+`DefinitionTies.lean` has five checks of definitions of `Challenge.lean`: three for the classes without names and the action (Section 2.1) and two for the map $e$ in the definition of a basic map (Section 2.2).
 
 Proofs: each theorem of `Statements.lean` has a proof in `Library/`. For 3 statements the folder `ShortProofs/` has a second proof of the same statement, written along the proof
 that the paper prints. The last note of each such entry below names it and says where it differs from the print, and `CLAIMS.tsv` lists it in the column `second_proof`. Where the
@@ -775,7 +783,7 @@ Printed text:
 >
 > **(b)** For each $v\in V_0$ the family $\sigma_v[y]=(h_v[y];I_v[y])$, $y\in S$, is a family of stars that has hosts for each $N$.
 
-Status: proved. Lean: `NamelessShapes.lem_star`.
+Status: proved. Lean: `NamelessShapes.SameCuts.lemma_3_4_rational`, `NamelessShapes.lem_star`.
 
 In `Statements.lean`:
 
@@ -802,22 +810,22 @@ theorem lem_star (hD : 3 ≤ D) (cl : IsClosed (Basic E0 H0)) (hne : (Basic E0 H
 
 Differences and notes:
 
+- `lemma_3_4_rational` in `SameCuts.lean` is the full printed lemma, for any `G`-carrier. Reader: SAME. Its Lean text is in the entry "Lemma 3.4 for a $G$-carrier" in the last part of this file.
 - Reader: `lem_star` WEAKER: missing are the sentence that `K_y = X_y` near the vertices outside `V_0`, the sentence that the cells `U_v` are `d`-polytopes with `U_v ∩ K_y = Q_v`, and the form for a `G`-carrier. `lemma_3_4_rational` has all of them.
 - Holds for all regular slopes in `[-1, 1]` and all regular forms with the values `-1` and `1` at the ends, which is more general than the print. The cuts are in the notation of the carrier.
 - The depth in the Lean statement is one explicit function: `ε(y) = 1/(c(1 + |y|²)^m)` with natural numbers `c, m ≥ 1`. The conclusion is stated for this function. The library also has the statement for each regular positive function below a bound (`star` in `CutStarC.lean`).
 - The integer `ω` in the form `h_v` is 40 in Lean.
 - "Hosts" in (b) are hosts for each number `N`, with at least `N` vertices.
-- The text applies the lemma to a `G`-carrier. The statement for a `G`-carrier is in the entry "Lemma 3.4 for a $G$-carrier" in the last part of this file.
 
 ## Lemma 3.5
 
 Printed text:
 
-> Let $l$ be an edge of $\Gamma_0$, let $y',y"\in S$, and let $A$ be a linear bijection of $E$ such that $p[y"]\circ A\approx p[y']$ for each of the forms $p=H$, $H\supset l$, and $p=E^r_l$, $1\le r\le R$.
+> Let $l$ be an edge of $\Gamma_0$, let $y',y''\in S$, and let $A$ be a linear bijection of $E$ such that $p[y'']\circ A\approx p[y']$ for each of the forms $p=H$, $H\supset l$, and $p=E^r_l$, $1\le r\le R$.
 >
-> **(a)** If $l$ is free, then $y"=y'$ and $A$ is a positive multiple of the identity.
+> **(a)** If $l$ is free, then $y''=y'$ and $A$ is a positive multiple of the identity.
 >
-> **(b)** If $l$ is a mirror edge with the reflection $s$, then either $y"=y'$ and $A$ is a positive multiple of the identity, or $y"=sy'$ and $A$ is a positive multiple of $s$.
+> **(b)** If $l$ is a mirror edge with the reflection $s$, then either $y''=y'$ and $A$ is a positive multiple of the identity, or $y''=sy'$ and $A$ is a positive multiple of $s$.
 
 Status: proved. Lean: `NamelessShapes.edge_knows`.
 
@@ -1109,6 +1117,258 @@ Differences and notes:
 - Reader: `affine_classes_printed` SAME, with the last sentence. `affine_classes` has the statement without the last sentence, and `pairOrbits_retract` is a step for that sentence.
 - The hypotheses are the properties (i), (ii) and (iv) of Theorem D. `NamesDetermine` (in `ProjectiveStabilizer.lean`) is (iv), written with linear maps of `ℝ × ℝ^d`.
 
+## Theorem 4.3
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge4$, let $K=\mathbb Q(\kappa_1)$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$. Let $G$ act on a non-empty basic set $S$ by regular maps, such that no reflection in $G$ fixes a point of $S$. Let $J$, $\Phi_j$ and $F_j(y)$ be as in Theorem D, where the coordinates of the $F_j(y)$ are regular functions on $S$. For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ in the classes $\Theta^{-1}(y)$, $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ with the properties (i) to (iv) of Theorem D, where in (ii) the linear map $g$ takes the place of the isometry, and with the following properties.
+>
+> **(a)** The coordinates of $\Theta([w])$ and the constant $\kappa_1$ are regular in the coordinates of the realization $w$ of $P$. The coordinates of $W(y)$ are regular functions of the point $(y,\kappa_1)$ of the basic set $S\times\{\kappa_1\}$.
+>
+> **(b)** For each subfield $L$ of $\mathbb R$ and each $y\in S$ the class $\Theta^{-1}(y)$ is over $L$ if and only if $K(y)\subseteq L$. The same is true for its image in $\mathcal M_0(P)$, and $K(gy)=K(y)$ for all $g\in G$.
+>
+> **(c)** If the constant function $\kappa_1$ is regular on $S$, for example if $K=\mathbb Q$, then $\Theta$ is regular in both directions.
+
+Status: proved. Lean: `NamelessShapes.Solution.theorem_4_3_print`, `NamelessShapes.Fields.theorem_F`, `NamelessShapes.Fields.fields_with_group`.
+
+In `PrintedStatements.lean`:
+
+```lean
+def IsLinearReflection {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)) : Prop :=
+  A ≠ 1 ∧ ∃ a : Fin d → ℝ, a ≠ 0 ∧ ∀ x : Fin d → ℝ, ∑ k, a k * x k = 0 → A x = x
+def IsRegularInRealization {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (f : Realization v → ℝ) : Prop :=
+  ∃ p q : MvPolynomial (V × Fin d) ℚ, ∀ w : Realization v, MvPolynomial.aeval (fun a : V × Fin d => w.1 a.1 a.2) q ≠ 0 ∧
+    f w = MvPolynomial.aeval (fun a : V × Fin d => w.1 a.1 a.2) p / MvPolynomial.aeval (fun a : V × Fin d => w.1 a.1 a.2) q
+def IsRegularInBothDirections {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : ShapeSpace v ≃ₜ S) : Prop :=
+  (∀ k, IsRegularInRealization v fun w => (Θ (cls w)).1 k) ∧ ∃ W : S → Realization v, (∀ y, cls (W y) = Θ.symm y) ∧ ∀ a k, IsRegular fun y => (W y).1 a k
+def Theorem_4_3_printed : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ (G : Type) [Group G] [Finite G] (κ : ℝ), IsAlgebraic ℚ κ →
+  ∀ A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)), Function.Injective A → (∀ g k i, A g (Pi.single k 1) i ∈ IntermediateField.adjoin ℚ {κ}) →
+  ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [MulAction G S], IsBasic S → S.Nonempty → (∀ (g : G) k, IsRegular fun y : S => (g • y : S).1 k) →
+  (∀ g, IsLinearReflection (A g) → ∀ y : S, g • y ≠ y) →
+  ∀ (J : Type) [Finite J] [MulAction G J], (∀ (h : G) (j : J), h • j = j → h = 1) →
+  ∀ (I : J → Type) [∀ j, Finite (I j)] (r : J → ℕ) (φ : ∀ j, I j → Fin (r j) → ℝ), (∀ j, r j < d) → (∀ j, IsPolytope (φ j)) →
+  ∀ F : ∀ j, S → Realization (φ j), (∀ j i a, IsRegular fun y : S => (F j y).1 i a) →
+  ∀ (eI : ∀ (h : G) (j : J), I (h • j) = I j) (er : ∀ (h : G) (j : J), r (h • j) = r j),
+  (∀ h j i a, φ (h • j) i a = φ j (cast (eI h j) i) (Fin.cast (er h j) a)) →
+  (∀ h j y i a, (F (h • j) (h • y)).1 i a = (F j y).1 (cast (eI h j) i) (Fin.cast (er h j) a)) →
+  ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v) (Θ : ShapeSpace v ≃ₜ S) (W : S → Realization v) (e : ∀ j, I j → V),
+    N < Fintype.card V ∧ IsPolytope v ∧
+    ((∀ g (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)) ∧ (∀ y, Θ (cls (W y)) = y) ∧
+      ∀ g y a, A g ((W y).1 a) = (W (g • y)).1 ((s g : Equiv.Perm V) a)) ∧
+    ((∀ i j, i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧ (∀ h j i, e (h • j) i = (s h : Equiv.Perm V) (e j (cast (eI h j) i))) ∧
+      (∀ (w : Realization v) j, IsMarkedFace (F j (Θ (cls w))).1 w.1 (e j)) ∧ VertexFixingIsIdentity v) ∧
+    ((∀ k, IsRegularInRealization v fun w => (Θ (cls w)).1 k) ∧ IsRegularInRealization v (fun _ => κ) ∧
+      ∀ a k, ∃ p q : MvPolynomial (ν ⊕ Unit) ℚ, ∀ y : S, MvPolynomial.aeval (Sum.elim y.1 fun _ => κ) q ≠ 0 ∧
+        (W y).1 a k = MvPolynomial.aeval (Sum.elim y.1 fun _ => κ) p / MvPolynomial.aeval (Sum.elim y.1 fun _ => κ) q) ∧
+    (∀ L : Subfield ℝ, (∀ w₀ : Realization v, (∃ w : Realization v, cls w = cls w₀ ∧ ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L ∧ ∀ k, (Θ (cls w₀)).1 k ∈ L) ∧
+      (∀ w₀ : Realization v, (∃ w : Realization v, cls₀ w = cls₀ w₀ ∧ ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L ∧ ∀ k, (Θ (cls w₀)).1 k ∈ L) ∧
+      ∀ (g : G) (y : S), (∀ k, (g • y : S).1 k ∈ L) ↔ ∀ k, y.1 k ∈ L) ∧
+    ((IsRegular fun _ : S => κ) → IsRegularInBothDirections Θ)
+```
+
+In `PrintedSolution.lean`:
+
+```lean
+theorem theorem_4_3_print : Theorem_4_3_printed
+```
+
+In `Fields/HyperplaneElements.lean`:
+
+```lean
+def FixesHyperplane {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)) : Prop :=
+  A ≠ 1 ∧ ∃ a : Fin d → ℝ, a ≠ 0 ∧ ∀ x : Fin d → ℝ, ∑ k, a k * x k = 0 → A x = x
+```
+
+In `Fields/TheoremF.lean`:
+
+```lean
+def IsRegularOfRealization {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (f : Realization v → ℝ) : Prop :=
+  ∃ p q : MvPolynomial (V × Fin d) ℚ, ∀ w : Realization v, aeval (fun a : V × Fin d => w.1 a.1 a.2) q ≠ 0 ∧
+    f w = aeval (fun a : V × Fin d => w.1 a.1 a.2) p / aeval (fun a : V × Fin d => w.1 a.1 a.2) q
+theorem theorem_F {d : ℕ} (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ) (hκ : IsAlgebraic ℚ κ)
+    (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))) (hA : Function.Injective A) (hK : ∀ g k i, A g (Pi.single k 1) i ∈ IntermediateField.adjoin ℚ {κ})
+    (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [MulAction G S] (hS : IsBasic S) (hn : S.Nonempty)
+    (hG : ∀ (g : G) k, Challenge.IsRegular fun y : S => (g • y : S).1 k)
+    (hr : ∀ g, FixesHyperplane (A g) → ∀ y : S, g • y ≠ y)
+    (J : Type) [Finite J] [MulAction G J] (free : ∀ (h : G) (j : J), h • j = j → h = 1)
+    (I : J → Type) [∀ j, Finite (I j)] (r : J → ℕ) (φ : ∀ j, I j → Fin (r j) → ℝ) (hrd : ∀ j, r j < d) (hφ : ∀ j, IsPolytope (φ j))
+    (F : ∀ j, S → Realization (φ j)) (hF : ∀ j i a, Challenge.IsRegular fun y : S => (F j y).1 i a)
+    (eI : ∀ (h : G) (j : J), I (h • j) = I j) (er : ∀ (h : G) (j : J), r (h • j) = r j)
+    (eF : ∀ h j y i a, (F (h • j) (h • y)).1 i a = (F j y).1 (cast (eI h j) i) (Fin.cast (er h j) a)) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v) (Θ : ShapeSpace v ≃ₜ S) (W : S → Realization v) (e : ∀ j, I j → V),
+      N < Fintype.card V ∧ IsPolytope v ∧
+      -- (1)
+      ((∀ g (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)) ∧ (∀ y, Θ (cls (W y)) = y) ∧
+        ∀ g y a, A g ((W y).1 a) = (W (g • y)).1 ((s g : Equiv.Perm V) a)) ∧
+      -- (2)
+      ((∀ i j, i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧ (∀ h j i, e (h • j) i = (s h : Equiv.Perm V) (e j (cast (eI h j) i))) ∧
+        (∀ (w : Realization v) j, IsMarkedFace (F j (Θ (cls w))).1 w.1 (e j)) ∧ NamesDetermine v) ∧
+      -- (3)
+      ((∀ k, IsRegularOfRealization v fun w => (Θ (cls w)).1 k) ∧ IsRegularOfRealization v (fun _ => κ) ∧
+        ∀ a k, ∃ p q : MvPolynomial (ν ⊕ Unit) ℚ, ∀ y : S, aeval (Sum.elim y.1 fun _ => κ) q ≠ 0 ∧ (W y).1 a k = aeval (Sum.elim y.1 fun _ => κ) p / aeval (Sum.elim y.1 fun _ => κ) q) ∧
+      -- (4)
+      (∀ L : Subfield ℝ, (∀ w₀ : Realization v, (∃ w : Realization v, cls w = cls w₀ ∧ ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L ∧ ∀ k, (Θ (cls w₀)).1 k ∈ L) ∧
+        (∀ w₀ : Realization v, (∃ w : Realization v, cls₀ w = cls₀ w₀ ∧ ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L ∧ ∀ k, (Θ (cls w₀)).1 k ∈ L) ∧
+        ∀ (g : G) (y : S), (∀ k, (g • y : S).1 k ∈ L) ↔ ∀ k, y.1 k ∈ L) ∧
+      -- (5)
+      ((Challenge.IsRegular fun _ : S => κ) → IsRegularBothWays Θ)
+```
+
+In `Fields/FieldsWithGroup.lean`:
+
+```lean
+theorem fields_with_group (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ)
+    (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))) (hA : Function.Injective A) (hK : ∀ g k i, A g (Pi.single k 1) i ∈ IntermediateField.adjoin ℚ {κ})
+    (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [MulAction G S] (hS : IsBasic S) (hn : S.Nonempty)
+    (hG : ∀ (g : G) k, Challenge.IsRegular fun y : S => (g • y : S).1 k)
+    (hκS : Challenge.IsRegular fun _ : S => κ) (hr : ∀ g, FixesHyperplane (A g) → ∀ y : S, g • y ≠ y) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v) (Θ : ShapeSpace v ≃ₜ S) (W : S → Realization v),
+      N < Fintype.card V ∧ IsPolytope v ∧ IsRegularBothWays Θ ∧ (∀ y, Θ (cls (W y)) = y) ∧ (∀ a k, Challenge.IsRegular fun y => (W y).1 a k) ∧
+      (∀ g y a, A g ((W y).1 a) = (W (g • y)).1 ((s g : Equiv.Perm V) a)) ∧
+      ∀ g (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)
+```
+
+Differences and notes:
+
+- Reader: `theorem_F` SAME. Its clause (iv) says more: it is for each linear map that has all vectors `(1, w_a)` as eigenvectors, with any eigenvalues (`NamesDetermine`), and not only for projective maps.
+- Reader: `fields_with_group` STRONGER than the case of (c) with `J` empty: the hypothesis that `κ` is algebraic is not there, and the realizations with regular coordinates are the ones that the group moves.
+- `theorem_4_3_print` is the printed form, with Mathlib, the definitions of `Challenge.lean` and four more definitions in `PrintedStatements.lean`. It was written after the reading and has no reading of its own. It has the text of `theorem_F` with two changes: the hypothesis $\Phi_{hj}=\Phi_j$ of Theorem D is there, and clause (iv) is `VertexFixingIsIdentity`, as in `Theorem_D_printed`. Lean derives it from `theorem_F`.
+- The number `κ` is $\kappa_1$, a real algebraic number, and $K$ is `IntermediateField.adjoin ℚ {κ}`. The finite subgroup of $GL_d(K)$ is a finite group with an injective homomorphism `A` into the linear bijections of $\mathbb R^d$ whose matrices have entries in $K$. `IsLinearReflection` and `FixesHyperplane` are the word "reflection" of Section 4.3; no inner product is used.
+- In (a), "regular in the coordinates of the realization" is `IsRegularInRealization`: one quotient of two polynomials with rational coefficients, whose denominator has no zero. The coordinates of `W(y)` are regular functions of the point $(y,\kappa_1)$, not of $y$ alone.
+- In (b), $K(y)\subseteq L$ is: `κ` and all coordinates of $y$ are in `L`. The class is that of a realization `w₀`, and $y=\Theta([w_0])$. $K(gy)=K(y)$ is: for each `L`, the coordinates of $gy$ are in `L` if and only if those of $y$ are.
+- The remark after the theorem that the group must act by regular maps in (c) has no Lean statement.
+- The Lean proof finds the invariant polytope in another way than the print (`Fields/InvariantPolytope.lean`): its vertices are the images of the first unit vector under explicit reflections. The statements do not depend on this.
+
+## Corollary 4.4
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge4$, let $K$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$ that contains no reflection. For each $N$ there are a projectively unique $d$-polytope $P$ with more than $N$ vertices and with the least field of realization $K$, and an isomorphism $s\colon G\to\operatorname{Aut}(P)$. Some realization $w$ of $P$ has all its coordinates in $K$, and each $g\in G$ takes the vertex $w_a$ to the vertex $w_{s(g)a}$, for all names $a$.
+
+Status: proved. Lean: `NamelessShapes.Solution.corollary_4_4_print`, `NamelessShapes.Fields.corollary_F1`, `NamelessShapes.Fields.one_point`, `NamelessShapes.Fields.fields_one_point`.
+
+In `PrintedStatements.lean`:
+
+```lean
+def HasLeastField {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (K : Subfield ℝ) : Prop :=
+  ∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ K ≤ L
+def Corollary_4_4_printed : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ (G : Type) [Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ K] (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))), Function.Injective A →
+    (∀ g k i, A g (Pi.single k 1) i ∈ K) → (∀ g, ¬ IsLinearReflection (A g)) → ∀ N : ℕ,
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ HasLeastField v K ∧
+      ∃ w : Realization v, (∀ a k, w.1 a k ∈ K) ∧ ∀ g a, A g (w.1 a) = w.1 ((s g : Equiv.Perm V) a)
+```
+
+In `PrintedSolution.lean`:
+
+```lean
+theorem corollary_4_4_print : Corollary_4_4_printed
+```
+
+In `Fields/OnePoint.lean`:
+
+```lean
+theorem corollary_F1 (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ K]
+    (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))) (hA : Function.Injective A) (hK : ∀ g k i, A g (Pi.single k 1) i ∈ K) (hr : ∀ g, ¬ FixesHyperplane (A g)) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧
+      (∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ K ≤ L) ∧
+      ∃ w : Realization v, (∀ a k, w.1 a k ∈ K) ∧ ∀ g a, A g (w.1 a) = w.1 ((s g : Equiv.Perm V) a)
+theorem one_point (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ) (hκ : IsAlgebraic ℚ κ)
+    (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))) (hA : Function.Injective A) (hK : ∀ g k i, A g (Pi.single k 1) i ∈ IntermediateField.adjoin ℚ {κ})
+    (hr : ∀ g, ¬ FixesHyperplane (A g)) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* Aut v), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧
+      (∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L) ∧
+      ∃ w : Realization v, (∀ L : Subfield ℝ, κ ∈ L → ∀ a k, w.1 a k ∈ L) ∧ ∀ g a, A g (w.1 a) = w.1 ((s g : Equiv.Perm V) a)
+theorem fields_one_point (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ) (hκ : IsAlgebraic ℚ κ)
+    (A : G →* ((Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ))) (hA : Function.Injective A) (hK : ∀ g k i, A g (Pi.single k 1) i ∈ IntermediateField.adjoin ℚ {κ})
+    (hr : ∀ g, ¬ FixesHyperplane (A g)) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty (G ≃* Aut v) ∧
+      ∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ κ ∈ L
+```
+
+Differences and notes:
+
+- Reader: `corollary_F1` SAME. `one_point` SAME, for $K=\mathbb Q(\kappa_1)$. `fields_one_point` is a part of `one_point`, without the realization that the group keeps.
+- `corollary_4_4_print` is `corollary_F1` in the words of `PrintedStatements.lean`; Lean accepts one for the other after the definitions are unfolded. It was written after the reading and has no reading of its own.
+- A real number field is a subfield `K` of `ℝ` of finite degree over `ℚ`. "Projectively unique" is `Subsingleton (ShapeSpace v)`: the space of the classes with names has at most one point, and it is not empty, because `v` is a realization. "The least field of realization $K$" is `HasLeastField v K`.
+
+## Corollary 4.5
+
+Printed text (new in version 2 of the paper):
+
+> Let $G$ be a finite group, let $K$ be a real number field, and let $d\ge\max(4,|G|-1)$. For each $N$ there is a projectively unique $d$-polytope with more than $N$ vertices, with an automorphism group isomorphic to $G$ and with the least field of realization $K$.
+
+Status: proved. Lean: `NamelessShapes.Solution.corollary_4_5_print`, `NamelessShapes.Fields.corollary_F2`.
+
+In `PrintedStatements.lean`:
+
+```lean
+def Corollary_4_5_printed : Prop :=
+  ∀ (G : Type) [Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ K] (d : ℕ), max 4 (Nat.card G - 1) ≤ d → ∀ N : ℕ,
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty (G ≃* Aut v) ∧ HasLeastField v K
+```
+
+In `PrintedSolution.lean`:
+
+```lean
+theorem corollary_4_5_print : Corollary_4_5_printed
+```
+
+In `Fields/EveryGroup.lean`:
+
+```lean
+theorem corollary_F2 (G : Type) [Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ K] (d : ℕ) (hd : 4 ≤ d) (hG : Nat.card G ≤ d + 1) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty (G ≃* Aut v) ∧
+      ∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ K ≤ L
+```
+
+Differences and notes:
+
+- Reader: `corollary_F2` SAME. Its hypotheses `4 ≤ d` and `Nat.card G ≤ d + 1` are $d\ge\max(4,|G|-1)$.
+- `corollary_4_5_print` has this inequality as printed. It was written after the reading and has no reading of its own. `HasLeastField` is in the entry for Corollary 4.4.
+- The example of order five after the corollary has no Lean statement of its own. It is the case $|G|=5$, $d=4$, $K=\mathbb Q$ of the corollary.
+- The Lean proof uses the functions on the group modulo the constants in place of the vectors with the sum of coordinates $0$ (`Fields/RationalMatrices.lean`).
+
+## Corollary 4.6
+
+Printed text (new in version 2 of the paper):
+
+> Let $r\ge3$, and let $K$ be a real number field. The least dimension of a projectively unique polytope with the least field of realization $K$ whose automorphism group contains $(\mathbb Z/2)^r$ is $r+1$. In dimension $r+1$ there are such polytopes with arbitrarily many vertices whose automorphism group is isomorphic to $(\mathbb Z/2)^r$.
+
+Status: proved. Lean: `NamelessShapes.Solution.corollary_4_6_print`, `NamelessShapes.Fields.corollary_F3`.
+
+In `PrintedStatements.lean`:
+
+```lean
+def Corollary_4_6_printed : Prop :=
+  ∀ r : ℕ, 3 ≤ r → ∀ (K : Subfield ℝ) [FiniteDimensional ℚ K],
+    IsLeast {d : ℕ | ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ (∃ φ : (Fin r → ℤˣ) →* Aut v, Function.Injective φ) ∧ HasLeastField v K} (r + 1) ∧
+    ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin (r + 1) → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty ((Fin r → ℤˣ) ≃* Aut v) ∧ HasLeastField v K
+```
+
+In `PrintedSolution.lean`:
+
+```lean
+theorem corollary_4_6_print : Corollary_4_6_printed
+```
+
+In `Fields/EveryGroup.lean`:
+
+```lean
+theorem corollary_F3 (r : ℕ) (hr : 3 ≤ r) (K : Subfield ℝ) [FiniteDimensional ℚ K] :
+    IsLeast {d : ℕ | ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ (∃ φ : (Fin r → ℤˣ) →* Aut v, Function.Injective φ) ∧
+      ∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ K ≤ L} (r + 1) ∧
+    ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin (r + 1) → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty ((Fin r → ℤˣ) ≃* Aut v) ∧
+      ∀ L : Subfield ℝ, (∃ w : Realization v, ∀ a k, w.1 a k ∈ L) ↔ K ≤ L
+```
+
+Differences and notes:
+
+- Reader: `corollary_F3` STRONGER than the first sentence of the corollary: it has a second part, on the polytopes of dimension `r + 1` with more than `N` vertices. This second part is the second sentence of the print, so the theorem says the same as the two sentences together.
+- `corollary_4_6_print` is `corollary_F3` in the words of `PrintedStatements.lean`; Lean accepts one for the other after the definitions are unfolded. It was written after the reading and has no reading of its own. `HasLeastField` is in the entry for Corollary 4.4.
+- $(\mathbb Z/2)^r$ is the group `Fin r → ℤˣ` of the lists of `r` signs. "Contains" is an injective homomorphism. "The least dimension is" is `IsLeast`. The lower bound is Corollary 8.8 (`least_dimension`), which needs no condition on the field.
+
 ## Corollary 5.1
 
 Printed text:
@@ -1146,6 +1406,44 @@ Differences and notes:
 
 - Reader: the three theorems together cover the statement.
 
+## Corollary 5.2
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge5$, let $f\colon S\to T$ be a regular map between non-empty basic sets, and let $N$ be a natural number. There are a $d$-polytope $P$ and a $(d-1)$-polytope $Q$, each with more than $N$ vertices and with no automorphism other than $1$, a marked facet $e$ of $P$ of the type of $Q$, and homeomorphisms $\Theta\colon\mathcal M(P)\to S$ and $\Psi\colon\mathcal M(Q)\to T$, regular in both directions, such that in every realization $w$ of $P$ the shape of the facet $e$ is the point $\Psi^{-1}(f(\Theta([w])))$ of $\mathcal M(Q)$. Since $\mathcal M_0(P)=\mathcal M(P)$ and $\mathcal M_0(Q)=\mathcal M(Q)$, the same holds for the shapes without names. For $d\le4$ the statement is false.
+
+Status: proved. Lean: `NamelessShapes.RegularMaps.regular_maps_without_names`.
+
+In `RegularMapsWithoutNames.lean`:
+
+```lean
+def IsRegularMap {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : S → T) : Prop := ∀ k, Challenge.IsRegular fun y => (f y).1 k
+def IsRegularBothWays {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : ShapeSpace v ≃ₜ S) : Prop :=
+  (∀ k, ∃ p q : MvPolynomial (V × Fin d) ℚ, ∀ w : Realization v, aeval (fun a : V × Fin d => w.1 a.1 a.2) q ≠ 0 ∧
+      (Θ (cls w)).1 k = aeval (fun a : V × Fin d => w.1 a.1 a.2) p / aeval (fun a : V × Fin d => w.1 a.1 a.2) q) ∧
+    ∃ W : S → Realization v, (∀ y, cls (W y) = Θ.symm y) ∧ ∀ a k, Challenge.IsRegular fun y => (W y).1 a k
+def HasFaceShape {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V) (c : ShapeSpace Q) : Prop :=
+  (∃ F : Realization Q, IsMarkedFace F.1 w e) ∧ ∀ F : Realization Q, IsMarkedFace F.1 w e → cls F = c
+def HasFaceShape₀ {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V) (c : ShapeSpace₀ Q) : Prop :=
+  (∃ F : Realization Q, IsMarkedFace F.1 w e) ∧ ∀ F : Realization Q, IsMarkedFace F.1 w e → cls₀ F = c
+def EveryRegularMap (d : ℕ) : Prop :=
+  ∀ (ν μ : Type) [Finite ν] [Finite μ] (S : Set (ν → ℝ)) (T : Set (μ → ℝ)), IsBasic S → S.Nonempty → IsBasic T → T.Nonempty → ∀ f : S → T, IsRegularMap f → ∀ N : ℕ,
+    ∃ (I V : Type) (_ : Fintype I) (_ : Fintype V) (r : ℕ) (Q : I → Fin r → ℝ) (P : V → Fin d → ℝ) (e : I → V) (Θ : ShapeSpace P ≃ₜ S) (Ψ : ShapeSpace Q ≃ₜ T) (Θ₀ : ShapeSpace₀ P ≃ₜ S) (Ψ₀ : ShapeSpace₀ Q ≃ₜ T),
+      (r + 1 = d ∧ IsPolytope P ∧ IsPolytope Q ∧ N < Fintype.card V ∧ N < Fintype.card I) ∧ (Aut P = ⊥ ∧ Aut Q = ⊥) ∧ IsFacet P (Set.range e) ∧
+      (IsRegularBothWays Θ ∧ IsRegularBothWays Ψ) ∧ (∀ w : Realization P, HasFaceShape Q w.1 e (Ψ.symm (f (Θ (cls w))))) ∧
+      (∀ w, Θ₀ (cls₀ w) = Θ (cls w)) ∧ (∀ w, Ψ₀ (cls₀ w) = Ψ (cls w)) ∧ ∀ w : Realization P, HasFaceShape₀ Q w.1 e (Ψ₀.symm (f (Θ₀ (cls₀ w))))
+theorem regular_maps_without_names (d : ℕ) : EveryRegularMap d ↔ 5 ≤ d
+```
+
+Differences and notes:
+
+- Reader: `regular_maps_without_names` SAME: the equivalence is the claim for `d ≥ 5` together with the last sentence of the print.
+- `5 ≤ d` from right to left is the first part of the print; from left to right it is the last sentence, that the statement is false for `d ≤ 4`.
+- `Θ` and `Ψ` are regular in both directions: `Θ([w])` is regular in the coordinates of `w`, and some choice of one realization in each class is regular on `S`.
+- `HasFaceShape Q w e c` says that the list `e` is a marked face of `w` whose shape is the point `c` of the shape space of `Q`. A fixed list that is a facet of `P` is a facet of each realization of `P`.
+- The equality of the spaces with and without names is the equality `Θ₀ (cls₀ w) = Θ (cls w)` for homeomorphisms `Θ₀` and `Θ`, and the same for `Ψ`.
+- The print proves the case `d ≤ 4` with a space of two points: the shape space of a polytope of dimension at most 3 is connected. The Lean proof uses the same two points and the library theorem that such a polytope never has a shape space with exactly two points. It has no hypothesis.
+
 ## Theorem 6.1
 
 Printed text:
@@ -1177,8 +1475,8 @@ def IsRealSemialgebraic {ν : Type} (B : Set (ν → ℝ)) : Prop :=
 
 Differences and notes:
 
-- The paper cites this theorem (Łojasiewicz 1964, Theorem 3) and does not prove it. The Lean proof has two parts. The triangulation of a compact semialgebraic set with finitely many closed semialgebraic subsets is a third-party proof
-  in `Library/ThirdParty/Semialgebraic/`. The step from closed sets to a set `B` that is not closed is in `Triangulation.lean`.
+- The paper cites this theorem (Łojasiewicz 1964, Theorem 3) and does not prove it. The Lean proof has two parts. The triangulation of a compact semialgebraic set with finitely many closed semialgebraic subsets is a third-party proof,
+  a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers); it is in `Library/ThirdParty/Semialgebraic/`. The step from closed sets to a set `B` that is not closed is in `Triangulation.lean`.
 - A finite simplicial complex is an abstract complex on a finite vertex set. The open simplex of `F` is the set of the points of its space with the support `F`. "Semialgebraic" is over `ℝ`.
 - The original theorem of Łojasiewicz says more than the printed Theorem 6.1: it treats finitely many sets at the same time, the complex lies in the same space as the set, the homeomorphism is semialgebraic, and it is an analytic
   isomorphism on each open simplex. These claims have no Lean proof here, and the paper does not use them.
@@ -1260,7 +1558,7 @@ Differences and notes:
 
 Printed text:
 
-> So the loci of symmetric shapes can be prescribed. Let $Z\subseteq X$ be the set of zeros of a polynomial $f$ with rational coefficients, where $X$ is a non-empty basic set. We add the inequality $f^2\ge0$. It holds everywhere, so it does not change $X$, but by Corollary 6.3 the symmetric classes are those over its zeros. This gives a $4$-polytope with two automorphisms and $\mathcal M_0(P)\cong X$, whose classes over $Z$ are the symmetric ones. With the inequalities $f_i^2\ge0$ for $k$ polynomials $f_1,\dots,f_k$ we prescribe $k$ loci at the same time, for each dimension $d\ge\max(4,k+1)$. For example, let $X$ be the circle $x_1^2+x_2^2=1$. Take $f=1$, or the product of the polynomials $(x_1-p_1)^2+(x_2-p_2)^2$ for three rational points $p$ of $X$, or $f=0$. Then there are $4$-polytopes with two automorphisms and $\mathcal M_0(P)\cong X$ for which no class, exactly three classes, or all classes are symmetric.
+> So the loci of symmetric shapes can be prescribed. Let $Z\subseteq X$ be the set of zeros of a polynomial $f$ with rational coefficients, where $X$ is a non-empty basic set. We add the inequality $f^2\ge0$. It holds everywhere, so it does not change $X$, but by Corollary 6.3 the symmetric classes are those over its zeros. This gives a $4$-polytope with two automorphisms and $\mathcal M_0(P)\cong X$, whose classes over $Z$ are the symmetric ones. With the inequalities $f_i^2\ge0$ for $k$ polynomials $f_1,\dots,f_k$ we prescribe $k$ loci at the same time, for each dimension $d\ge\max(4,k+1)$. For example, let $X$ be the circle $x_1^2+x_2^2=1$. Take $f=1$, or the product of the polynomials $(x_1-p_1)^2+(x_2-p_2)^2$ for three rational points $p$ of $X$, or $f=0$. Then there are $4$-polytopes with two automorphisms and $\mathcal M_0(P)\cong X$ for which, in this order, no class, exactly three classes, or all classes are symmetric.
 
 Status: proved. Lean: `NamelessShapes.Reflections.prescribed_zero_sets`, `NamelessShapes.Reflections.prescribed_zero_set`, `NamelessShapes.Reflections.circle_examples`.
 
@@ -1388,13 +1686,14 @@ Differences and notes:
 
 Printed text:
 
-> The simplest case is the interval $[0,1]$, or $[0,1)$. By Theorem B it is the shape space of no polytope with names. The proof of Theorem A(i) shows how it occurs without names. Write $[0,1)$ as $\{x:x\ge0,\ x<1\}$. The space with names is the parabola arc $\{(x,z):z^2=x,\ x<1\}$, an open interval. The group with two elements acts by $z\mapsto-z$. The polytope has exactly two automorphisms. For $d=4$ the matrix $\rho=\mathrm{diag}(-1,-1,1,1)$ takes the chosen realization $W(x,z)$ to $W(x,-z)$, and the vertices are permuted by the second automorphism. For $z\ne0$ these are two classes with names and one class without names. For $z=0$ the realization $W(0,0)$ has the symmetry $\rho$. The end point $0$ of $[0,1)$ is thus the class of a symmetric polytope.
+> The simplest case is the interval $[0,1]$, or $[0,1)$. By Theorem B it is the shape space of no polytope with names. The proof of Theorem A(i) shows how it occurs without names. Write $[0,1)$ as $\{x:x\ge0,\ x<1\}$. The space with names is the parabola arc $\{(x,z):z^2=x,\ x<1\}$, an open interval. The group with two elements acts by $z\mapsto-z$. The polytope has exactly two automorphisms. For $d=4$ the matrix $\rho=\mathrm{diag}(-1,-1,1,1)$, by which this proof represents the group, takes the chosen realization $W(x,z)$ to $W(x,-z)$, and the vertices are permuted by the second automorphism. For $z\ne0$ these are two classes with names and one class without names. For $z=0$ the realization $W(0,0)$ has the symmetry $\rho$. The end point $0$ of $[0,1)$ is thus the class of a symmetric polytope.
 >
 > The closed interval occurs in the same way (Figure 15). Write $[-1,1]$ as $\{x:1-x^2\ge0\}$. The space with names is the circle $x^2+z^2=1$, and both end points are classes of symmetric polytopes. The group with two elements can also act on the circle by $(x,z)\mapsto(-x,-z)$. By Theorem C this action occurs too. Then the space without names is again a circle, and no realization has a projective symmetry that moves a vertex.
 >
 > Two kinds of reflections must be kept apart. The map $(x,z)\mapsto(x,-z)$ is a reflection of the *space of shapes*. The matrix $\rho$, which acts on the *polytopes*, is a rotation of $\mathbb R^4$ and not a reflection. Condition (1.1) and Theorem E are about reflections of the second kind only.
 >
-> Caption of Figure 15: A circle becomes an interval. Theorem A(i) with the inequality $1-x^2\ge0$ gives a $4$-polytope with exactly two automorphisms. Its shape space with names is a circle (left). The second automorphism exchanges the upper and the lower half and fixes two classes, the black points. So the shape space without names is a closed interval (right), and its end points are the classes with a symmetric realization.
+> Caption of Figure 15: A circle becomes an interval. Theorem A(i) with the inequality $1-x^2\ge0$ gives a $4$-polytope with exactly two automorphisms, $1$ and $-1$. Its shape space with names is a circle (left). The second automorphism exchanges the upper half (solid) and the lower half (dashed), as the double arrows show. It fixes two classes, the black points on the dotted axis. So the shape space without names is a closed interval (right), and its end points are the classes with a symmetric realization.
+> 
 
 Status: proved. Lean: `NamelessShapes.Examples.example_7_1`, `NamelessShapes.Examples.closed_interval`, `NamelessShapes.Examples.closed_interval_in_the_same_way`, `NamelessShapes.Examples.antipodal_circle`.
 
@@ -1675,6 +1974,7 @@ theorem nine_attained : IsPolytope triTri ∧ Fintype.card (Fin 3 × Fin 3) = 9 
 
 Differences and notes:
 
+- The introduction prints this theorem too, without a number and in the same words ("mirrors").
 - Reader: `mirror_compact_four` SAME as the first two sentences, `nine_attained` SAME as the last one.
 - "Projectively unique" is stated in both senses of the paper: each isomorphism of the face lattice to that of a polytope comes from a projective map, and the shape space with names has one point.
 - `triTri` is the product of the triangle `(0,0), (1,0), (0,1)` with itself. All triangles are affinely equivalent.
@@ -1857,11 +2157,153 @@ Differences and notes:
 - `Dih(n)` is `DihedralGroup n` of Mathlib, and `dact` is its action on the names: `r i` is `k ↦ k + i`, and the reflection `sr i` is `k ↦ -k - i`.
 - The last printed sentence has no clause of its own. It is the clause `th g ≠ 1`, because the vertices `e_k` are different and `n ≥ 3`.
 
+## Theorem 8.16
+
+Printed text (new in version 2 of the paper):
+
+> Let $n\ge3$, let a finite group $G$ act by basic maps on a non-empty basic set $S$, and let $\theta\colon G\to\mathrm{Dih}(n)$ be a homomorphism. For $y\in S$ let $p(y)$ be a convex $n$-gon in the plane with the vertices $p_k(y)$, $k\in\mathbb Z/n$, in cyclic order. Suppose that $y\mapsto(p_k(y))_{k\in\mathbb Z/n}$ is a basic map from $S$ to $\mathbb R^{2n}$ and that for all $g\in G$ and $y\in S$ a projective map takes $p(y)$ to $p(gy)$ and each vertex $p_k(y)$ to $p_{\theta(g)k}(gy)$. Consider the following two conditions.
+>
+> (a) For each $N$ there are a $4$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$ with $\Theta(s(g)c)=g\,\Theta(c)$, and a list $e=(e_k)_{k\in\mathbb Z/n}$ of vertices of $P$ with $s(g)e_k=e_{\theta(g)k}$, such that in every realization $w$ of $P$ the list $e$ is a marked face with the shape $p(\Theta([w]))$.
+>
+> (b) There is a homomorphism $\chi\colon G\to\{1,-1\}$ such that $(\theta,\chi)$ is injective and such that each $g\ne1$ that fixes a point of $S$ has the following two properties: $\theta(g)\ne1$; and if $\theta(g)$ is a reflection of the $n$-gon, then $\chi(g)=-1$.
+>
+> Then (b) implies (a). If $S$ is compact, the two conditions are equivalent, and it is enough to have (a) for one $N\ge9$.
+
+Status: proved. Lean: `NamelessShapes.KeptExact.kept_if`, `NamelessShapes.KeptExact.kept_iff`.
+
+In `KeptExact.lean`:
+
+```lean
+def PreservedPolygon {G : Type} [Group G] (S : Type) [TopologicalSpace S] [MulAction G S] {n : ℕ} (th : G →* DihedralGroup n) (p : S → ZMod n → Fin 2 → ℝ) (N : ℕ) : Prop :=
+  ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ) (s : G ≃* Aut v) (Θ : ShapeSpace v ≃ₜ S) (e : ZMod n → V),
+    N < Fintype.card V ∧ NamelessShapes.Challenge.IsPolytope v ∧ (∀ (g : G) (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)) ∧
+      (∀ g k, (s g : Equiv.Perm V) (e k) = e (dact n (th g) k)) ∧ ∀ w : Realization v, IsMarkedFace (p (Θ (cls w))) w.1 e
+def Condition {G : Type} [Group G] (S : Type) [MulAction G S] {n : ℕ} (th : G →* DihedralGroup n) : Prop :=
+  ∃ χ : G →* ℤˣ, Function.Injective (fun g => (th g, χ g)) ∧ ∀ g, g ≠ 1 → ∀ y : S, g • y = y → th g ≠ 1 ∧ ∀ i, th g = .sr i → χ g = -1
+theorem kept_if {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)} [MulAction G S] (hS : IsBasic S) (ne : S.Nonempty) (hG : ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n) (th : G →* DihedralGroup n)
+    (p : S → ZMod n → Fin 2 → ℝ) (hp : IsBasicMap fun (y : S) (q : ZMod n × Fin 2) => p y q.1 q.2) (hF : ∀ y, IsPolygon n (p y)) (eqv : ∀ (g : G) y, NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) (dact n (th g)))
+    (cd : Condition (G := G) S th) (N : ℕ) : PreservedPolygon (G := G) S th p N
+theorem kept_iff {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)} [MulAction G S] (hS : IsBasic S) (ne : S.Nonempty) (cS : IsCompact S) (hG : ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n) (th : G →* DihedralGroup n)
+    (p : S → ZMod n → Fin 2 → ℝ) (hp : IsBasicMap fun (y : S) (q : ZMod n × Fin 2) => p y q.1 q.2) (hF : ∀ y, IsPolygon n (p y)) (eqv : ∀ (g : G) y, NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) (dact n (th g))) :
+    ((∀ N, PreservedPolygon (G := G) S th p N) ↔ Condition (G := G) S th) ∧ ((∃ N, 9 ≤ N ∧ PreservedPolygon (G := G) S th p N) ↔ Condition (G := G) S th)
+```
+
+Differences and notes:
+
+- Reader: `kept_if` SAME, `kept_iff` SAME. `kept_if` is the clause "(b) implies (a)", for each `N` and for `S` compact or not; `kept_iff` has the two clauses for compact `S`.
+- `PreservedPolygon S th p N` is condition (a) for one number `N`, and `Condition S th` is condition (b).
+- `IsPolygon` and `dact` are those of Corollary 8.15: the points are the vertices of a convex polygon and each set `{k, k+1}` is an edge; the reflections of the `n`-gon are the elements `sr i`.
+- The hypothesis `hS` is printed; the Lean proof does not use it.
+- The Lean proof takes other weights than the print. The sentences after the proof (the exchange of the two facets and the example with two elements) have no theorem of their own.
+
+## Lemma 8.17
+
+Printed text (new in version 2 of the paper):
+
+> Let $p(y)$, $y\in S$, be as in Theorem 8.16. There are convex $n$-gons $q(y)$ with the vertices $q_k(y)\in\mathbb R^2$, $k\in\mathbb Z/n$, whose coordinates are basic maps on $S$, such that $q(y)$ is projectively equivalent to $p(y)$, vertex by vertex, and
+> $$
+> q_{\theta(g)k}(gy)=t(\theta(g))\,q_k(y)\qquad(g\in G,\ k\in\mathbb Z/n,\ y\in S).
+> $$
+
+Status: proved. Lean: `NamelessShapes.KeptExact.normal_form`.
+
+In `KeptLemmas.lean`:
+
+```lean
+noncomputable def regPoint (n : ℕ) (k : ZMod n) : Fin 2 → ℝ := ![Real.cos (2 * Real.pi * k.val / n), Real.sin (2 * Real.pi * k.val / n)]
+theorem normal_form {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)} [MulAction G S] (hG : ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n) (th : G →* DihedralGroup n)
+    (p : S → ZMod n → Fin 2 → ℝ) (hp : IsBasicMap fun (y : S) (a : ZMod n × Fin 2) => p y a.1 a.2) (hF : ∀ y, IsPolygon n (p y)) (eqv : ∀ (g : G) y, NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) (dact n (th g))) :
+    ∃ (t : DihedralGroup n → Matrix.orthogonalGroup (Fin 2) ℝ) (q : S → ZMod n → Fin 2 → ℝ), (∀ σ k, (t σ).1 *ᵥ regPoint n k = regPoint n (dact n σ k)) ∧
+      IsBasicMap (fun (y : S) (a : ZMod n × Fin 2) => q y a.1 a.2) ∧ (∀ y, IsPolygon n (q y)) ∧ (∀ y, NamelessShapes.Challenge.IsProjIso (p y) (q y) (Equiv.refl _)) ∧
+      ∀ (g : G) k y, q (g • y) (dact n (th g) k) = (t (th g)).1 *ᵥ q y k
+```
+
+Differences and notes:
+
+- Reader: `normal_form` STRONGER: `S` is any subset of `ℝ^ν` on which the group acts by basic maps; it need not be a basic set, and it can be empty. The rest agrees.
+- `regPoint n k` is the point `u_k = (cos 2πk/n, sin 2πk/n)`, and `t` is the map `σ ↦ t(σ) ∈ O(2)` with `t(σ) u_k = u_(σk)`; both are defined in the text before the lemma.
+- "As in Theorem 8.16" are the hypotheses `hG`, `hn`, `hp`, `hF`, `eqv`. That `S` is a basic set and not empty is not needed.
+- `IsProjIso (p y) (q y) (Equiv.refl _)` says "projectively equivalent, vertex by vertex". All coordinates of `q` together are one basic map.
+
+## Lemma 8.18
+
+Printed text (new in version 2 of the paper):
+
+> There is a $G$-carrier $X_y$ over $S$ with vertices $e_k$, $k\in\mathbb Z/n$, outside $V_0$ such that $ge_k=e_{\theta(g)k}$ and $(X_y)_{e_k}=(q_k(y),0,0)$, and with two facets $A$ and $B$ such that $A\cap B=\{e_k:k\in\mathbb Z/n\}$.
+
+Status: proved. Lean: `NamelessShapes.KeptExact.carrier_of_polygons`, `NamelessShapes.KeptExact.alpha_apply`.
+
+In `KeptCarrier.lean`:
+
+```lean
+noncomputable def tt : DihedralGroup n × ℤˣ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ
+  | (.r i, e) => BM (cu i) (-su i) (su i) (cu i) (sa e) (sb e)
+  | (.sr i, e) => BM (cu i) (-su i) (-su i) (-cu i) (sa e) (sb e)
+noncomputable def rho : DihedralGroup n × ℤˣ →* Matrix.orthogonalGroup (Fin (3 + 1)) ℝ where
+  toFun w := ⟨tt w, tt_orth w⟩
+  map_one' := Subtype.ext tt_one
+  map_mul' w w' := Subtype.ext (tt_mul w w')
+```
+
+In `KeptLemmas.lean`:
+
+```lean
+noncomputable def turnM : DihedralGroup n → Matrix (Fin 2) (Fin 2) ℝ
+  | .r i => !![cu i, -su i; su i, cu i]
+  | .sr i => !![cu i, -su i; -su i, -cu i]
+theorem alpha_apply {n : ℕ} [NeZero n] (σ : DihedralGroup n) (e : ℤˣ) (x : Fin 2 → ℝ) (a b : ℝ) :
+    ((rho (σ, e)).1 : Matrix (Fin 4) (Fin 4) ℝ) *ᵥ ![x 0, x 1, a, b] = ![(turnM σ *ᵥ x) 0, (turnM σ *ᵥ x) 1, if e = 1 then a else b, if e = 1 then b else a]
+theorem carrier_of_polygons {G ν : Type} [Group G] [Finite G] {S : Set (ν → ℝ)} [MulAction G S] {n : ℕ} [NeZero n] (hn : 3 ≤ n) (th : G →* DihedralGroup n) (ch : G →* ℤˣ) (hi : Function.Injective fun g => (th g, ch g))
+    (q : S → ZMod n → Fin 2 → ℝ) (hq : ∀ y, IsPolygon n (q y)) (rq : ∀ k i, NamelessShapes.Challenge.IsRegular fun y => q y k i) (eq : ∀ (g : G) k y, q (g • y) (dact n (th g) k) = turnM (th g) *ᵥ q y k) :
+    ∃ (V : Type) (_ : Fintype V) (pm : G →* Equiv.Perm V) (X : S → V → Fin 4 → ℝ) (V0 : Set V) (e : ZMod n → V) (A B : Set V),
+      GCarrier (isoM (rho.comp (th.prod ch))) S pm X V0 ∧ Function.Injective e ∧ (∀ k, e k ∉ V0) ∧ (∀ g k, pm g (e k) = e (dact n (th g) k)) ∧ (∀ y k, X y (e k) = ![q y k 0, q y k 1, 0, 0]) ∧
+      (∀ y, NamelessShapes.Challenge.IsFacet (X y) A ∧ NamelessShapes.Challenge.IsFacet (X y) B) ∧ A ∩ B = Set.range e
+```
+
+Differences and notes:
+
+- Reader: `carrier_of_polygons` STRONGER: `S` is any subset of `ℝ^ν` with any action of the group, and of condition (b) only the clause that `(θ, χ)` is injective is used. `alpha_apply` SAME as the display before the lemma that defines `α(g)`.
+- The polygons `q(y)` are those of the text at this place: convex, with regular coordinates and with the equation of Lemma 8.17. `GCarrier` is the word "G-carrier", with the clauses (P1) to (P3) and (G1) to (G4), as in Lemma 3.4.
+- The group acts on `ℝ⁴` by `α(g)`: `alpha_apply` writes out `rho (θ(g), χ(g))`, which is `t(θ(g))` on the first two coordinates and keeps or exchanges the last two. `turnM σ` is the matrix of `t(σ)` (`turnM_u`, `turnM_orth`).
+- Of condition (b) only the clause that `(θ, χ)` is injective is needed here. That no reflection of the group fixes a point of `S` is `kept_nofix` in `KeptCarrier.lean`.
+- `S` is any set of points on which the coordinates of `q` are regular; the text has a closed set there.
+
+## Theorem 8.19
+
+Printed text (new in version 2 of the paper):
+
+> Let $P$ be a $d$-polytope, $d\ge1$, and let $s\in\operatorname{Aut}(P)$ be the automorphism by which an affine reflection permutes the vertices of some realization of $P$. Suppose that neither (i) nor (ii) of Theorem 8.1 holds for $s$. Let $\mathcal M(P)^s$ be the set of the classes that $s$ fixes. There is a homeomorphism $F$ from $\mathcal M(P)^s\times\mathbb R$ onto a closed subset of $\mathcal M(P)$ with
+> $$
+> F(c,0)=c,\qquad s\,F(c,t)=F(c,-t)\qquad(c\in\mathcal M(P)^s,\ t\in\mathbb R).
+> $$
+
+Status: proved. Lean: `NamelessShapes.Reflections.reversed_lines_fixed`.
+
+In `ReversedLinesFixedShapes.lean`:
+
+```lean
+def FixedShapes {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (s : Equiv.Perm V) : Set (ShapeSpace v) :=
+  {c | ∀ x x' : Realization v, cls x = c → IsRenamed s x x' → cls x' = c}
+theorem reversed_lines_fixed (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ) (hv : Challenge.IsPolytope v) (w : Realization v) (T : (Fin d → ℝ) →ᵃ[ℝ] (Fin d → ℝ)) (hT : IsAffineReflection T)
+    (s : Equiv.Perm V) (hs : ∀ a, T (w.1 a) = w.1 (s a)) (hE : ¬ IsExchange v s) :
+    s ∈ Aut v ∧ ∃ F : FixedShapes v s × ℝ → ShapeSpace v, Topology.IsClosedEmbedding F ∧ (∀ c, F (c, 0) = c.1) ∧
+      ∀ c t (x x' : Realization v), cls x = F (c, t) → IsRenamed s x x' → cls x' = F (c, -t)
+```
+
+Differences and notes:
+
+- Reader: `reversed_lines_fixed` SAME.
+- The remark after the theorem has no Lean statement. It says that, for the map $F$ of the printed proof, the line $t\mapsto F([w],t)$ through the class of the given realization is the line $[w^{e^t}]$ of the proof of Theorem 8.13, up to the sign of $t$. The Lean theorem says that there is a map $F$ with the printed properties; it does not describe the map. The remark is not a part of the numbered statement.
+- `w` is the realization and `T` the affine reflection of the first sentence. That `s` is an automorphism is a part of the conclusion. `IsExchange v s` is "(i) or (ii) of Theorem 8.1", as in Theorem 8.13.
+- `FixedShapes v s` is the set of the classes that `s` fixes, with the topology of a subspace. A homeomorphism onto a closed subset is `Topology.IsClosedEmbedding`.
+- `d ≥ 1` is no hypothesis: it follows, because there is an affine reflection.
+- The last clause is "s F(c,t) = F(c,-t)": if `x` is a realization with the class `F (c, t)` and `x'` is `x` with the names changed by `s`, then the class of `x'` is `F (c, -t)`.
+
 ## A sentence after Theorem E
 
 Printed text:
 
-> In Section 8 we prove the theorem and show by the group of the cube that (1.1) cannot be dropped in any dimension $d\ge4$.
+> In Section 8 we prove Theorem E and show by the group of the cube that (1.1) cannot be dropped in any dimension $d\ge4$.
 
 Status: proved. Lean: `NamelessShapes.condition_needed`; in `Challenge.lean`: `Condition_needed`.
 
@@ -1992,11 +2434,11 @@ Differences and notes:
 
 - Reader: SAME, both theorems, for each `d ≥ 1`. The vertices are `±c e_i` and `(±c, …, ±c)` with `c > 0`, and `mirrorMap i` is the reflection in the hyperplane `x_i = 0`.
 
-## The last sentence of the abstract
+## A sentence of the abstract: actions of finite groups
 
 Printed text:
 
-> Up to homeomorphism, every action of a finite group on one of these solution sets by polynomial maps with rational coefficients is the action of this automorphism group for some polytope.
+> Every action of a finite group by polynomial maps with rational coefficients on one of the above solution sets is, up to homeomorphism, the action of the automorphism group of some polytope on its realization space.
 
 Status: proved. Lean: `NamelessShapes.Remarks.polynomial_action`.
 
@@ -2015,7 +2457,7 @@ Differences and notes:
 
 - Reader: `polynomial_action` STRONGER: one polytope for each `d ≥ 4` with `d > |G|` and each `N`.
 - The Lean theorem says more: it holds for each `d ≥ 4` with `|G| < d` and for each `N`. The printed sentence says that one polytope exists.
-- "Is the action, up to homeomorphism" is: there is a homeomorphism from the shape space with names to `S` that takes the action of the group of automorphisms to the action of `G`.
+- The "realization space" of the abstract is the shape space with names. "Is, up to homeomorphism, the action" is: there is a homeomorphism from the shape space with names to `S` that takes the action of the group of automorphisms to the action of `G`.
 
 ## Text after Theorem A
 
@@ -2094,7 +2536,7 @@ Differences and notes:
 
 Printed text:
 
-> For the $4$-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity. It exchanges opposite legs and fixes only the centre. Hence the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names.
+> For the $4$-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity, written $-1$. It exchanges opposite legs, which are drawn in one line style, and fixes only the centre. Hence the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names.
 
 Status: proved. Lean: `NamelessShapes.Figure.figure_one`, `NamelessShapes.Figure.figure_one_of_proof`, `NamelessShapes.Figure.proof_polytope`, `NamelessShapes.Figure.open_circles`, `NamelessShapes.Figure.drawing_opposite`, `NamelessShapes.Figure.graph_star`, `NamelessShapes.Figure.cover_star`, `NamelessShapes.Figure.cover_basic`, `NamelessShapes.Figure.cover_orbits`.
 
@@ -2296,7 +2738,7 @@ Differences and notes:
 
 Printed text:
 
-> The group $\{1,-1\}^k$ embeds in $O(k+1)$ without reflections, and this is the reason for the bound $d\ge k+1$. For (ii) it is therefore important to describe $|\mathcal K|-|\mathcal L|$ by few weak inequalities. The elementary symmetric functions need only $\dim\mathcal K$ of them.
+> The group $\{1,-1\}^k$ embeds in $O(k+1)$ without reflections, and this is the reason for the bound $d\ge k+1$. For (ii) it is therefore important to describe $|\mathcal K|-|\mathcal L|$ by few weak inequalities. [...] So the elementary symmetric functions of higher degree vanish there. Besides the sum, only those of the degrees $2,\dots,\dim\mathcal K+1$ remain. We require that these $\dim\mathcal K$ functions are non-negative. Together with the equations of $|\mathcal K|$, these inequalities can take the place of the conditions $x_i\ge0$.
 
 Status: proved. Lean: `NamelessShapes.Remarks.signs_embed`, `NamelessShapes.Remarks.signs_embed_explicit`, `Short4.A.dg_inj`, `Short4.A.dg_prod`, `Short4.A.sg_noref`, `Short4.A.complex_system`.
 
@@ -2323,10 +2765,10 @@ theorem complex_system {ι : Type} [Fintype ι] (K L : Set (Finset ι)) (n : ℕ
 
 Differences and notes:
 
-- Reader: `complex_system` SAME as the last sentence. `dg_inj`, `dg_prod` and `sg_noref` each WEAKER than the sentence on the embedding: each is one step (the map is injective, the product of its signs is `1`, such a sign change is not a reflection). `signs_embed_explicit` has the whole sentence.
+- Reader: `complex_system` SAME as the sentence that version 1 had in the place of the last four: "The elementary symmetric functions need only $\dim\mathcal K$ of them." `dg_inj`, `dg_prod` and `sg_noref` each WEAKER than the sentence on the embedding: each is one step (the map is injective, the product of its signs is `1`, such a sign change is not a reflection). `signs_embed_explicit` has the whole sentence.
 - `signs_embed` is the first clause. `signs_embed_explicit` gives the diagonal map of the proof and each `O(n)` with `n ≥ k + 1`. That this is the reason for the bound is a comment, not a claim.
 - `dg_inj` alone says less: it is injective into the lists of signs, not into the isometries. `dg_prod` and `sg_noref` are the clauses that the product of all signs is `1` and that no such map is a reflection.
-- `complex_system` is the last sentence: `|K| - |L|` is given by equations, one strict inequality and `n` weak ones, where `n` bounds the dimension of `K`.
+- `complex_system` is what the last four sentences say together: `|K| - |L|` is given by equations, one strict inequality and `n` weak ones, where `n` bounds the dimension of `K`.
 
 ## Section 2.1: the automorphisms act by homeomorphisms
 
@@ -2370,6 +2812,32 @@ Differences and notes:
 
 - A form is an affine function `b + ∑ a_k x_k`. "Non-negative" and "`0` exactly on this facet" are said of the vertices. This is the same, because the polytope is their convex hull.
 
+## Section 2.1: the classes without names and the action, in the definitions of `Challenge.lean`
+
+Printed text:
+
+> They are *equivalent without names* if this holds after some bijection of the names, $A\hat w_a=c_a\hat w'_{\beta(a)}$. The sets of classes are $\mathcal M(P)$ and $\mathcal M_0(P)$, both with the quotient topology of $\mathrm{Real}(P)$. [...] It acts on $\mathrm{Real}(P)$ by $(\alpha w)_{\alpha(a)}=w_a$, and this induces an action on $\mathcal M(P)$ by homeomorphisms.
+
+Status: proved. Lean: `NamelessShapes.DefinitionTies.topology_unlabeled`, `NamelessShapes.DefinitionTies.same_class_unlabeled`, `NamelessShapes.DefinitionTies.clause_is_printed`.
+
+In `DefinitionTies.lean`:
+
+```lean
+theorem topology_unlabeled (v : V → Fin d → ℝ) : (inferInstance : TopologicalSpace (ShapeSpace₀ v)) =
+    TopologicalSpace.coinduced (cls₀ : Realization v → ShapeSpace₀ v) (TopologicalSpace.induced Subtype.val Pi.topologicalSpace)
+theorem same_class_unlabeled {v : V → Fin d → ℝ} (w w' : Realization v) : cls₀ w = cls₀ w' ↔ ∃ σ : V ≃ V, IsProjIso w.1 w'.1 σ
+theorem clause_is_printed {v : V → Fin d → ℝ} {G S : Type} [Group G] [MulAction G S] (s : G ≃* PT4.Grp.combAut v) (Θ : ShapeSpace v → S) :
+    (∀ (g : G) (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)) ↔
+      ∀ (g : G) (c : PT4.G.Cls v), Θ (s g • c) = g • Θ c
+```
+
+Differences and notes:
+
+- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper. They have no separate reading.
+- `topology_unlabeled`: the topology of `ShapeSpace₀ v` is the quotient topology of the subspace topology of the product topology on the lists of points. It is true by the definitions.
+- `same_class_unlabeled`: two realizations have the same class without names if and only if they are equivalent without names. So the quotient identifies no further points.
+- `clause_is_printed`: the clause of Theorems C and D that is written for realizations is the printed formula $\Theta(s(g)c)=g\,\Theta(c)$ for all classes $c$. It is `equivariant_iff` of `Solution.lean` in the words of `Challenge.lean`. `PT4.Grp.combAut v` and `PT4.G.Cls v` are the library names of `Aut v` and `ShapeSpace v`.
+
 ## Section 2.2: regular maps and the square root
 
 Printed text:
@@ -2389,6 +2857,31 @@ theorem sqrt_isBasicMap : IsBasicMap fun (y : positive) (_ : Fin 1) => √((y : 
 Differences and notes:
 
 - One theorem for each sentence.
+
+## Section 2.2: the map $e$ in the definition of a basic map
+
+Printed text:
+
+> The map $e$ must record these choices continuously. We need this because we later replace $S$ by such a basic set (Section 3.2). The projection from this basic set to $S$ is then a homeomorphism. Its inverse adds to each point the values of $e$ and $f$; if a choice could jump, this inverse would not be continuous.
+
+Status: proved. Lean: `NamelessShapes.DefinitionTies.graph_homeo`, `NamelessShapes.DefinitionTies.abs_not_basic`.
+
+In `DefinitionTies.lean`:
+
+```lean
+theorem graph_homeo {ν μ : Type} {S : Set (ν → ℝ)} {f : S → μ → ℝ} (h : IsBasicMap f) :
+    ∃ (κ : Type) (_ : Finite κ) (e : S → κ → ℝ) (B : Set (ν ⊕ (κ ⊕ μ) → ℝ)) (H : S ≃ₜ B), Continuous e ∧ IsBasic B ∧
+      (∀ y, (H y).1 = Sum.elim y.1 (Sum.elim (e y) (f y))) ∧ ∀ b : B, (H.symm b).1 = fun i => b.1 (.inl i)
+abbrev line : Set (Fin 1 → ℝ) := univ
+def absMap (y : line) (_ : Fin 1) : ℝ := |y.1 0|
+theorem abs_not_basic : ¬ IsBasicMap absMap
+```
+
+Differences and notes:
+
+- These theorems test the definition `IsBasicMap` of `Challenge.lean`. They have no separate reading.
+- `graph_homeo`: for a basic map $f$ the map $y\mapsto(y,e(y),f(y))$ is a homeomorphism from $S$ onto a basic set, and its inverse is the projection.
+- `abs_not_basic`: the function $y\mapsto|y|$ on the line is continuous, but it is not a basic map. This is not a claim of the paper.
 
 ## Text after Lemma 2.2
 
@@ -2705,7 +3198,7 @@ Differences and notes:
 
 Printed text:
 
-> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. These properties persist under sufficiently small changes of the vectors $a^r$. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near such vectors, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
+> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. [...] These properties persist under sufficiently small changes of the vectors $a^r$. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near such vectors, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
 >
 > $$\tag{3.5} a^{r_1}_{l,H}-2a^{r_2}_{l,H}+a^{r_3}_{l,H}\ne0\qquad\text{for all }H\supset l,$$
 >
@@ -3193,7 +3686,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $H$ be the group of the elements that fix $y$ and preserve a given marked face. Then $H$ fixes a vector other than $0$, namely the vector from the centre of mass of the vertices of $W(y)$ to that of the vertices of the face. Indeed, $H$ permutes the vertices of $W(y)$ and those of the face, so it fixes both centres. They are different, because some affine function is $0$ on the face and positive at all other vertices. For example, $-1$ is not in $H$. If the face is a facet, only $1\in H$ fixes each vertex of it, because such an element fixes also the first centre, which is not in the hyperplane of the facet.
+> Let $H$ be the group of the elements that fix $y$ and preserve a given marked face. Then $H$ fixes a vector other than $0$, namely the vector from the centre of mass of the vertices of $W(y)$ to that of the vertices of the face. Indeed, $H$ permutes the vertices of $W(y)$ and those of the face, so it fixes both centres. They are different, because some affine function is $0$ on the face and positive at all other vertices. For example, $-1$ is not in $H$. If the face is a facet, only $1\in H$ fixes each vertex of it, because such an element fixes also the centre of mass of all vertices, which is not in the hyperplane of the facet.
 
 Status: proved. Lean: `NamelessShapes.Reflections.kept_face_centres`, `NamelessShapes.Reflections.kept_facet_faithful`, `NamelessShapes.Reflections.kept_face`.
 

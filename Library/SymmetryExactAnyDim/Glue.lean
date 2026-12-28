@@ -17,7 +17,7 @@ Notes on the statements. Every realization with names; no nearness, no compactne
 === STATEMENTS
 * XS, HS, TS : The glueing for a core without a marked facet, with the two cases at an edge. WORDS: K = the states, A j p = the forms of the core in the state j, h j v = the cap of the corner v, r v i = the names of the forms of the star at v, x v j u and s v j sg = the vertices and the hidden facets of the host at v.
 * realS : EVERY REALIZATION is an image of one state
-* glue_endS : THE Library.Polytopes.AuxEndt FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j
+* glue_endS : THE END FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j
 -/
 
 /-! # Symmetry exact any dim: glue
@@ -275,7 +275,7 @@ theorem distS {j j' : K} (e : Eqv (XS x j) (XS x j')) : j = j' := by
     have := (glueS HH GG j').iv ⟨v', u'⟩ ⟨v, u⟩ (c ⟨v, u⟩ * k) (by show x v j' u = _ • x v' j' u'; rw [h1, hk, smul_smul])
     exact GG.irr v v' e (congrArg Sigma.fst this)
 
-/-- THE Library.Polytopes.AuxEndt FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j -/
+/-- THE END FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j -/
 theorem glue_endS [Nonempty K] (LK : LkS S Z x) (T : Eh (D + 1) ≃ₗ[ℝ] EV (D + 2)) (w : K → (Σ v, U v) → Fin (D + 1) → ℝ) (c : K → (Σ v, U v) → ℝ) (hT : ∀ j V, 0 < c j V ∧ T (hom (w j) V) = c j V • XS x j V) :
     (∀ j, PU6.IsPolytope (w j)) ∧ (∀ j j', PU6.IsCombIso (w j) (w j') (Equiv.refl _)) ∧ ∀ j (W : (Σ v, U v) → Fin (D + 1) → ℝ), PU6.IsCombIso (w j) W (Equiv.refl _) → ∃! j', PU6.IsProjIso (w j') W (Equiv.refl _) := by
   classical

@@ -8,7 +8,7 @@ import Library.Caps.Defs
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Lemma 3.1 of "Infinitely many projectively unique polytopes in every dimension at least four" (theorem cap_sign). The Lean statement has the bound n >= 7 and uses positive multiples of the homogeneous vectors (point, 1) of the five caps.
+Printed: Lemma 3.1 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" (theorem cap_sign). The Lean statement has the bound n >= 7 and uses positive multiples of the homogeneous vectors (point, 1) of the five caps.
 
 Objects. n >= 1 is an integer, th = 2 pi / n, and for a residue t modulo n, ang(t) = (the representative of t in 0, ..., n-1) times th. A cell is a pair s = (t, r) of residues. Its form on R^5 is
   T_s(x) = x4 - cos(ang t) x0 - sin(ang t) x1 - cos(ang r) x2 - sin(ang r) x3.

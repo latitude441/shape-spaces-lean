@@ -8,7 +8,7 @@ import Library.NumberFields.Layout
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Lemma 10.3 of "Infinitely many projectively unique polytopes in every dimension at least four", in the variant that Section 12 uses. The conclusions are those that the proof of uniqueness needs. The caps of the first kind may have common hole cells, and only some of them need to be rigid.
+Printed: Lemma 10.3 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", in the variant that Section 12 uses. The conclusions are those that the proof of uniqueness needs. The caps of the first kind may have common hole cells, and only some of them need to be rigid.
 
 Objects. N1 and M1 are natural numbers. X is a finite set of real numbers in (0, N1) that are not integers. The columns are the numbers in {0, 1, .., N1 + 100} and in X; there are n = N1 + |X| + 101 of them, and col(t), t = 0, .., n - 1, is the column number t in increasing order. The rows are 0, 1, .., m - 1 with m = M1 + 101. The indices t and r are taken cyclically, so n - 1 and 0 are neighbours. A cap is a function w(x, z) = l(x - c)^2 + u(z - d)^2 - q. A cell is a pair (t, r) and stands for the point (col(t), r). It is a rim cell of w if w is 0 there, and a hole cell if w < 0 there.
 The caps of the first kind are a given family C_i. The caps of the second kind, C0, are fixed:

@@ -10,7 +10,7 @@ import Library.NumberFields.System
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Proposition 11.2 (the systems of caps for a number field) of "Infinitely many projectively unique polytopes in every dimension at least four", in the form that the later files use.
+Printed: Proposition 11.2 (the systems of caps for a number field) of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", in the form that the later files use.
 
 Objects. A finite set X of real numbers and natural numbers N1, M1 give the columns {0, .., N1} together with X, and the rows 0, .., M1. The caps are ellipses F(x, z) = la (x - c)^2 + mu (z - d)^2 - rho. An arithmetic system satisfies: each x in X is not an integer and 0 < x < N1; la, mu, rho > 0 for each cap; (I1) each cap is positive at (x, z) for real x, z with x >= N1 or z >= M1; (I2) each cap is negative at some cell, and where one cap is negative each other cap is positive; (I3) each function e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 that is 0 at all cells where a cap is 0 is a multiple of this cap; (I4) let a_x be points of the plane for real x, different for different columns, with a_k = (k, k^2) for the integers 0 <= k <= N1. Suppose for each cap there are affine functions f, g with f(a_x) + g(z, z^2) = 0 at the cells where the cap is 0, and f(a_x) + g(z, z^2) > 0 at the cells where the cap is positive and no cap is negative. Then a_x = (x, x^2) for all x in X.
 

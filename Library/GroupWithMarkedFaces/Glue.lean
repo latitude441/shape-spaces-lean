@@ -92,7 +92,7 @@ omit HH GG in
 def LkG (Z' : ∀ v, Option (I v) ⊕ S v → U v → Prop) (x : ∀ v, K → U v → EV (D + 2)) : Prop := ∀ v (y : U v → EV (D + 2)) (t : S v → EV (D + 2)), (∀ σ u, 0 ≤ t σ ⬝ᵥ y u ∧ (t σ ⬝ᵥ y u = 0 ↔ Z' v (.inr σ) u)) →
     ∃ (j : K) (Ψ : EV (D + 2) ≃ₗ[ℝ] EV (D + 2)) (c : U v → ℝ), ∀ u, 0 < c u ∧ y u = c u • Ψ (x v j u)
 
-/-- THE Library.Polytopes.AuxEndt FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j -/
+/-- THE END FORM: polytopes w j with one lattice; each realization of the lattice is equivalent to exactly one w j -/
 theorem glue_endG [Nonempty K] (LK : LkG Z x) (T : Eh (D + 1) ≃ₗ[ℝ] EV (D + 2)) (w : K → (B ⊕ (Σ v, U v)) → Fin (D + 1) → ℝ) (c : K → (B ⊕ (Σ v, U v)) → ℝ) (hT : ∀ j V, 0 < c j V ∧ T (hom (w j) V) = c j V • XV f x j V) :
     (∀ j, PU6.IsPolytope (w j)) ∧ (∀ j j', PU6.IsCombIso (w j) (w j') (Equiv.refl _)) ∧ (∀ j (W : (B ⊕ (Σ v, U v)) → Fin (D + 1) → ℝ), PU6.IsCombIso (w j) W (Equiv.refl _) → ∃! j', PU6.IsProjIso (w j') W (Equiv.refl _)) ∧
       ∀ j F, PU6.IsFace (w j) {V | HF A s j F ⬝ᵥ XV f x j V = 0} := by

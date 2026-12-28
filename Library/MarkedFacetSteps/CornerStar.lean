@@ -17,7 +17,7 @@ starw. A tight cut of the edge a at a point with last coordinate t > 0 gives Σ 
 
 good_vectors. (As in the paper; it has a rational list p, and g_p takes this star to the star at v for the rational vectors a(p). Being good is an open condition on the vectors, so for finitely many v there is a common rational choice.
 
-Definitions. `Simp`: T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent. `lp`: The linear parts of the inequalities z_s ≥ 0, s in X, and ⟨a^r, z⟩ ≥ b_r, r in Y. `Tt`: a point where the inequalities X, Y are tight. `Tw`: What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet. `hw`: The form Σ z_H - ω. `Frw`: The frame of a list of forms. `ccw`: The numbers of the user: the cuts have no part at their axis. `ttw`: The table of a list of forms.
+Definitions. `Simp`: T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent. `lp`: The linear parts of the inequalities z_s ≥ 0, s in X, and ⟨a^r, z⟩ ≥ b_r, r in Y. `Tt`: a point where the inequalities X, Y are tight. `Tw`: What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet. `hw`: The form Σ z_H - ω. `Frw`: The frame of a list of forms. `ccw`: The numbers `c(p)` for the host lemma, chosen so that the cuts have no part at their axis. `ttw`: The table of a list of forms.
 
 === STATEMENTS
 * tw_near : Vectors near a corner list have the same properties
@@ -413,7 +413,7 @@ theorem Frw_LS (τ : Fin D → (Fin 3 ⊕ μ) → Fin D → ℝ) : (Frw ω) (LSR
     · rw [hw_c, Finset.sum_eq_single m (fun m' _ h => Pi.single_eq_of_ne (fun k => h (Fin.castSucc_injective _ k).symm) 1) (by simp), Pi.single_eq_same, sub_self, mul_zero, ite_eq_right (Fin.castSucc_lt_last m).ne']
   · rw [Frw_c]; simp [LSR, Matrix.one_apply, Pi.single_apply, eq_comm]
 
-/-- the numbers of the user: the cuts have no part at their axis -/
+/-- the numbers `c(p)` for the host lemma, chosen so that the cuts have no part at their axis -/
 noncomputable def ccw (ω : ℝ) (p : Fin (D + 1) ⊕ Fin D × (Fin 3 ⊕ μ) → EV (D + 2)) : Fin (D + 1) ⊕ Fin D × (Fin 3 ⊕ μ) → ℝ
   | .inl _ => 0
   | .inr (a, r) => -(p (.inr (a, r)) ⬝ᵥ fun i => iv ((Frw ω) p) i a.castSucc.castSucc)

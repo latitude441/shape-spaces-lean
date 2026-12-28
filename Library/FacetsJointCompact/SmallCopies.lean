@@ -82,7 +82,7 @@ theorem cv_mul {n : ℕ} {A : S → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ a b, C
 theorem cv_vmul {n : ℕ} {A : S → Matrix (Fin n) (Fin n) ℝ} (hA : ∀ a b, Continuous fun y => A y a b) {u : S → EV n} (hu : CV (Cn S) u) : CV (Cn S) fun y => u y ᵥ* A y := fun b =>
   show Continuous fun y => ∑ a, u y a * A y a b from cls_sum (cnF S) _ _ fun a _ => (hu a).mul (hA a b)
 
-/-- **THE SLAB, MOVED TO THE CONSTANT PLACE AND WITH A LARGER SECOND Library.Polytopes.AuxEndt, HAS (6.1)** -/
+/-- **THE SLAB, MOVED TO THE CONSTANT PLACE AND WITH A LARGER SECOND END, HAS (6.1)** -/
 theorem slab_grow {n : ℕ} {h : S → EV n} {V V' W Φ : Type} [Fintype W] [Fintype Φ] {D : S → V → EV n} {D' : S → V' → EV n} {x : S → W → EV (n + 1)} {l : S → Φ → EV (n + 1)} {Z : Φ → W → Prop} {e : V → W} {e' : V' → W} {f0 f1 : Φ}
     (Q : SlabD (Cn S) h D D' x l Z e e' f0 f1) (h1 : ∀ y v, h y ⬝ᵥ D' y v = 1) {A B : S → Matrix (Fin n) (Fin n) ℝ} (Ac : ∀ a b, Continuous fun y => A y a b) (Bc : ∀ a b, Continuous fun y => B y a b) (AB : ∀ y, A y * B y = 1) (BA : ∀ y, B y * A y = 1)
     {h0 c0 : EV n} {c : S → EV n} (hA : ∀ y, h0 ᵥ* A y = h y) (cA : ∀ y, A y *ᵥ c y = c0) (hc : ∀ y, h y ⬝ᵥ c y = 1) {s : ℝ} (s0 : 0 < s) (sp : ∀ y f, f ≠ f0 → f ≠ f1 → 0 < l y f ⬝ᵥ up 1 0 + (s - 1) * (l y f ⬝ᵥ up 1 (c y))) :

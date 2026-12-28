@@ -9,7 +9,7 @@ import Library.PolytopeCones.ProjectivelyUnique
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Written from the Lean proof. The file connects two definitions of projective uniqueness that are used for "Infinitely many projectively unique polytopes in every dimension at least four".
+Written from the Lean proof. The file connects two definitions of projective uniqueness that are used for "Projectively unique polytopes in every dimension at least four: their number and their fields of realization".
 
 Objects. A listed polytope is a family v = (v_i) of points of R^d, i in a finite set I, that spans R^d affinely and is convexly independent. A subset of I is an index face if it is the zero set of an affine function that is >= 0 at all v_i. v is projectively unique if for each listed polytope w (finite index set J) in R^d and each bijection sigma : I -> J that preserves index faces in both directions there are a linear bijection g of R x R^d and k_i > 0 with g(1, v_i) = k_i (1, w_{sigma(i)}). The second definition is for a convex set P in a normed space: any two convex hulls Q, R of finite sets in finite-dimensional normed spaces whose ordered sets of exposed faces are isomorphic to that of P are projectively equivalent. For a set Q let H(Q) be the span of the points (1, x), x in Q.
 

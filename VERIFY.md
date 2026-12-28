@@ -1,13 +1,14 @@
 # Verification guide: *Projective realization spaces of unlabeled polytopes and equivariant universality*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `shape-spaces-v1` of https://github.com/latitude441/shape-spaces-lean.
-The paper: W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, DOI [10.5281/zenodo.25703662](https://doi.org/10.5281/zenodo.25703662).
-The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `shape-spaces-v2` of https://github.com/latitude441/shape-spaces-lean.
+The paper: W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661).
+The statements and the axiom lists below were printed by Lean from the compiled files; "Look at one theorem yourself" in Section 5 names the options of the printer and prints the same text. `CORRESPONDENCE.md` compares each statement with the printed text.
+Version 2 of the paper adds nine statements: Theorem 4.3, Corollaries 4.4 to 4.6, Corollary 5.2, Theorem 8.16, Lemmas 8.17 and 8.18 and Theorem 8.19. They are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and `README.md` names their files.
 
 What you must trust, and what you need not:
 
 - **Read these.** The statement of a theorem and the definitions that it uses. Lean cannot tell you if they say what the paper says. For the main theorems all of this
-  is in one file, `NamelessShapes/Challenge.lean`, which imports Mathlib only. For the full printed forms of Theorems C and D and of Corollary 1.2, read also `NamelessShapes/PrintedStatements.lean`, which uses the definitions of `Challenge.lean` and one more. The library forms of these three also use `HasReflectionFree` (`TheoremCGroups.lean`), `NamesDetermine` (`ProjectiveStabilizer.lean`), `coordMap` (`ReflectionsCompact.lean`) and `projMap` (`ProjectiveSymmetriesIff.lean`); you need them only if you read those forms.
+  is in one file, `NamelessShapes/Challenge.lean`, which imports Mathlib only. For the full printed forms of Theorems C and D and of Corollary 1.2, and for Theorem 4.3 and Corollaries 4.4 to 4.6, read also `NamelessShapes/PrintedStatements.lean`, which uses the definitions of `Challenge.lean` and five more. The library forms of Theorems C and D and of Corollary 1.2 also use `HasReflectionFree` (`TheoremCGroups.lean`), `NamesDetermine` (`ProjectiveStabilizer.lean`), `coordMap` (`ReflectionsCompact.lean`) and `projMap` (`ProjectiveSymmetriesIff.lean`); you need them only if you read those forms.
 - **You need not read the proofs.** Lean checks them. Section 5 has the commands, and an independent comparison of the statements with the proved theorems.
 
 | Section | Content |
@@ -102,9 +103,9 @@ def NamelessShapes.Challenge.Theorem_A : Prop :=
 
 **Hand proof.** `NamelessShapes/TheoremAWithoutHypothesis.lean` (first comment, block HAND PROOF) for all four parts; `NamelessShapes/ShortProofs/TheoremA.lean` has a second proof, written along the printed one.
 
-**Note.** Lean proves all four parts without a hypothesis. The paper cites Łojasiewicz for the triangulation in part (iv); here it is proved (Theorem 6.1 in `VERIFY-STATEMENTS.md`). In part (iv) a topological space is a type `X : Type` of the lowest universe of Lean. This loses nothing: the points of a space that is homeomorphic to a subset of some `ℝ^n` can be named by the elements of a type in the lowest universe.
+**Note.** Lean proves all four parts without a hypothesis. The paper cites Łojasiewicz for the triangulation in part (iv); here it is proved (Theorem 6.1 in `VERIFY-STATEMENTS.md`); the triangulation of a compact semialgebraic set is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers), and the step from closed sets to the printed form is in `NamelessShapes/Triangulation.lean`. In part (iv) a topological space is a type `X : Type` of the lowest universe of Lean. This loses nothing: the points of a space that is homeomorphic to a subset of some `ℝ^n` can be named by the elements of a type in the lowest universe.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_A`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_A`; Section 5 has all commands.
 
 ### 1.2 Theorem B
 
@@ -170,7 +171,7 @@ def NamelessShapes.Challenge.Theorem_B : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_D` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_B`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_B`; Section 5 has all commands.
 
 ### 1.3 Corollary 1.1
 
@@ -224,7 +225,7 @@ def NamelessShapes.Challenge.Corollary_1_1 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_count` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_1`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_1`; Section 5 has all commands.
 
 ### 1.4 Theorem C
 
@@ -402,7 +403,7 @@ Hypotheses of `NamelessShapes.Reflections.theorem_C_printed`:
 
 **Hand proof.** `NamelessShapes/PrintedSolution.lean` (before `theorem_C_print`) and `NamelessShapes/TheoremCGroups.lean` (first comment, block HAND PROOF) for the printed form. `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_B` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_C`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_C`; Section 5 has all commands.
 
 ### 1.5 Theorem D
 
@@ -662,7 +663,7 @@ Hypotheses of `NamelessShapes.Reflections.theorem_D_basic_marks`:
 
 **Hand proof.** `NamelessShapes/ProjectiveStabilizer.lean` (clause (iv)) and `NamelessShapes/BasicMarks.lean` (basic coordinates), first comments, blocks HAND PROOF; `NamelessShapes/PrintedSolution.lean` (before `theorem_D_print`) has the last step. For the clauses (i) to (iii): `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_A` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_D`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_D`; Section 5 has all commands.
 
 ### 1.6 Corollary 1.2
 
@@ -830,7 +831,7 @@ Hypotheses of `NamelessShapes.Reflections.projMap_eq`:
 
 **Note.** The Lean forms have the data of Theorem D as conditions: the clauses (i) and (ii) (`IsEquivariant`) and the clause (iv). `theorem_D_print` gives polytopes with these properties, so the Lean corollary holds for all polytopes of Theorem D and for more.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_2`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_2`; Section 5 has all commands.
 
 ### 1.7 Corollary 1.3
 
@@ -888,7 +889,7 @@ def NamelessShapes.Challenge.Corollary_1_3 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_finite` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_3`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_3`; Section 5 has all commands.
 
 ### 1.8 Corollary 1.4
 
@@ -969,7 +970,7 @@ def NamelessShapes.Challenge.Corollary_1_4 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_exchange` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_4`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_4`; Section 5 has all commands.
 
 ### 1.9 Theorem E
 
@@ -1034,13 +1035,13 @@ def NamelessShapes.Challenge.Theorem_E : Prop :=
 
 **Note.** Lean says more than the print: the permutation `s` with `T(w_a) = w_(s(a))` exists, is unique, and is an automorphism. The print takes these three facts for granted. Lean does not ask `d ≥ 1`; for `d = 0` there is no affine reflection.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_E`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_E`; Section 5 has all commands.
 
 ### 1.10 The condition (1.1) is needed (text after Theorem E)
 
 **Informal statement.** (printed text)
 
-> In Section 8 we prove the theorem and show by the group of the cube that (1.1) cannot be dropped in any dimension $d\ge4$.
+> In Section 8 we prove Theorem E and show by the group of the cube that (1.1) cannot be dropped in any dimension $d\ge4$.
 
 **Lean theorem.** `NamelessShapes.Solution.condition_is_needed` (file `NamelessShapes/Solution.lean`). Further names for this entry: `NamelessShapes.condition_needed`.
 
@@ -1125,15 +1126,15 @@ fun (d : ℕ) (condition : Prop) ↦
 
 **Note.** Lean says more than the print in one point: Theorem D without (1.1) is false already in the weaker form of `Challenge.lean` (regular coordinates, no clause (iv)). The Lean statement does not name the group. The proof uses the group of all signed permutations of the coordinates, as the paper does.
 
-**Commit and toolchain.** Release `shape-spaces-v1`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.condition_is_needed`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.condition_is_needed`; Section 5 has all commands.
 
 ## 2. The other statements of the paper
 
-The 84 other rows of `CLAIMS.tsv` are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), in the same form: printed text, Lean name, exact statement, axioms and hypotheses. They include Theorems 8.9, 8.11 and 8.13 with their corollaries. Theorems C and D and Corollary 1.2 stand there once more, with all their Lean names, so that file has 87 entries. The definitions that only these statements use are in [VERIFY-DEFINITIONS.md](VERIFY-DEFINITIONS.md).
+The 95 other rows of `CLAIMS.tsv` are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), in the same form: printed text, Lean name, exact statement, axioms and hypotheses. They include the nine statements that version 2 of the paper adds (Theorem 4.3, Corollaries 4.4 to 4.6, Corollary 5.2, Theorem 8.16, Lemmas 8.17 and 8.18, Theorem 8.19), and Theorems 8.9, 8.11 and 8.13 with their corollaries. Theorems C and D and Corollary 1.2 stand there once more, with all their Lean names, so that file has 98 entries. The definitions that only these statements use are in [VERIFY-DEFINITIONS.md](VERIFY-DEFINITIONS.md).
 
 ## 3. The definitions that the main theorems use
 
-Each definition of the project that a statement of Section 1 uses, directly or through another definition. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
+Each definition of the project that a statement of Section 1 uses, directly or through another definition. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the paper, and for standard notions with the usual definition from general knowledge (no book page was opened), and gives examples on which you can test them.
 
 ### File `NamelessShapes/Challenge.lean`
 
@@ -1473,7 +1474,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-ispro
 ### File `NamelessShapes/PrintedStatements.lean`
 
 <a id="def-namelessshapes-challenge-theorem-c-printed"></a>
-**`NamelessShapes.Challenge.Theorem_C_printed`** (line 26). **Theorem C, as printed.** "Let `G` be a finite group that acts on a non-empty basic set `S` by basic maps, let `d ≥ 4`, and suppose that `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
+**`NamelessShapes.Challenge.Theorem_C_printed`** (line 28). **Theorem C, as printed.** "Let `G` be a finite group that acts on a non-empty basic set `S` by basic maps, let `d ≥ 4`, and suppose that `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
 
 ```lean
 def NamelessShapes.Challenge.Theorem_C_printed : Prop :=
@@ -1514,7 +1515,7 @@ def NamelessShapes.Challenge.Theorem_C_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ActsByBasicMaps`](#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.OrbitSpace`](#def-namelessshapes-challenge-orbitspace), [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.Aut`](#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsReflection`](#def-namelessshapes-challenge-isreflection), [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls₀`](#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.cls`](#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-challenge-vertexfixingisidentity"></a>
-**`NamelessShapes.Challenge.VertexFixingIsIdentity`** (line 47). Clause (iv) of Theorem D: "in every realization of `P` a projective map that fixes each vertex is the identity".
+**`NamelessShapes.Challenge.VertexFixingIsIdentity`** (line 49). Clause (iv) of Theorem D: "in every realization of `P` a projective map that fixes each vertex is the identity".
 
 ```lean
 def NamelessShapes.Challenge.VertexFixingIsIdentity : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -1526,7 +1527,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-theorem-d-printed"></a>
-**`NamelessShapes.Challenge.Theorem_D_printed`** (line 55). **Theorem D, as printed.** "Let `d ≥ 4`, let `G` be a finite subgroup of `O(d)` that acts on a non-empty basic set `S` by basic maps, and suppose that (1.1) no element of `G` that is a reflection in a hyperplane fixes a point of `S`.
+**`NamelessShapes.Challenge.Theorem_D_printed`** (line 57). **Theorem D, as printed.** "Let `d ≥ 4`, let `G` be a finite subgroup of `O(d)` that acts on a non-empty basic set `S` by basic maps, and suppose that (1.1) no element of `G` that is a reflection in a hyperplane fixes a point of `S`.
 
 ```lean
 def NamelessShapes.Challenge.Theorem_D_printed : Prop :=
@@ -1572,7 +1573,7 @@ def NamelessShapes.Challenge.Theorem_D_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ActsByBasicMaps`](#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.VertexFixingIsIdentity`](#def-namelessshapes-challenge-vertexfixingisidentity), [`NamelessShapes.Challenge.Aut`](#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsEquivariant`](#def-namelessshapes-challenge-isequivariant), [`NamelessShapes.Challenge.IsMarkedFace`](#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsReflection`](#def-namelessshapes-challenge-isreflection), [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.IsBasicMap`](#def-namelessshapes-challenge-isbasicmap), [`NamelessShapes.Challenge.cls`](#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-challenge-corollary-1-2-printed"></a>
-**`NamelessShapes.Challenge.Corollary_1_2_printed`** (line 83). **Corollary 1.2, as printed.** "Let `P` and `W(y)` be as in Theorem D.
+**`NamelessShapes.Challenge.Corollary_1_2_printed`** (line 85). **Corollary 1.2, as printed.** "Let `P` and `W(y)` be as in Theorem D.
 
 ```lean
 def NamelessShapes.Challenge.Corollary_1_2_printed : Prop :=
@@ -1649,7 +1650,7 @@ Uses: [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`Nameles
 
 | What | Value |
 |---|---|
-| Release tag | `shape-spaces-v1` |
+| Release tag | `shape-spaces-v2` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -1672,57 +1673,70 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'shape-spaces-v1^{commit}'
+git rev-parse 'shape-spaces-v2^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library NamelessShapes; do echo "$(git rev-parse "shape-spaces-v1:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library NamelessShapes; do echo "$(git rev-parse "shape-spaces-v2:$f")  $f"; done
 ```
 
 ```text
-4854c9b95b2f12a69223f0979633da9deeb13a05  check.sh
+9f38dfd6280d7eb989424fb7e211d7c2860fbc8f  check.sh
 8c88b110ab9633253b68d5426aa5ebf4bd60a8a0  lakefile.toml
 1dd297e35299aee7c5777c13f2ec818d603205b2  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-74a639539b55276854abcfa68bd497b3a7ae6517  Library
-5e58010c9407e04785f8a9bd29eb4c024d371c38  NamelessShapes
+f303a8e183e0d486e8e89b8849b36c85157b128a  Library
+ffb73b3a44ace2545fe0c6699b10b219001bb884  NamelessShapes
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline shape-spaces-v1` and the changes of this file show what is new. A later revision gets a new tag (`-v2`, `-v3`); a published tag is not moved.
+or a different revision was cited; `git log --oneline shape-spaces-v2` and the changes of this file show what is new. A later revision gets a new tag (`-v3`, `-v4`); a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. The step `lake comparator` below is optional; it needs Linux and the program `bwrap` (package `bubblewrap`).
+You need Linux (macOS not tested), `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. The step `lake comparator` below is optional; it needs Linux and the program `bwrap` (package `bubblewrap`).
 
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v1
-# now compare the hashes of Section 4
+git checkout shape-spaces-v2
+# now do step 2 of Section 4: compare the hashes
 lake exe cache get                          # compiled Mathlib
 bash check.sh NamelessShapes
 ```
 
-The last line must be `CHECK PASS: NamelessShapes`. The script builds the paper and its library, lists the axioms of 189 theorems, and compares the list with `NamelessShapes/AXIOMS.txt`.
+The last line must be `CHECK PASS: NamelessShapes`. The script builds the paper and its library, lists the axioms of 212 names (211 theorems and the proposition `SurfacesAreTriangulable`; the script calls them all theorems), and compares the list with `NamelessShapes/AXIOMS.txt`. It does not compare the statements of theorems with this guide; the hashes of Section 4 do. If a file has a changed statement together with a proof of it, the script can still pass.
 
-**What it costs.** We ran `check.sh` on these files from an empty build folder, on a busy shared Linux machine with 16 processors: 23 minutes of wall time (1401 seconds), 164 minutes of processor time, and 5.7 GB of disk for the build. We did not measure the memory. On top of this: 7.4 GB for the compiled Mathlib and its packages, and 3.1 GB for the Lean toolchain. In this measurement the compiled Mathlib was a copy of the same commit. On an earlier copy of this repository with the same Mathlib commit we also ran `lake exe cache get`: it took about 1 minute (9,072 files).
+**What it costs.** We measured `check.sh` from an empty build folder on an earlier copy, which had 872 of the 884 Lean files, on a busy shared Linux machine with 16 processors: 27 minutes of wall time (1616 seconds), 134 minutes of processor time, and 5.8 GB of disk for the build. The files here were then built on top of that build: Lean compiled 72 files, the new ones and those that depend on a changed file, in 99 seconds with 8 threads, and `check.sh` ended with `CHECK PASS`. After that we changed comments in one file; Lean compiled 31 files again, and `check.sh` ended with `CHECK PASS` again. Then we changed comments in three more files; Lean compiled 459 files again with 8 threads, and `check.sh` ended with `CHECK PASS` after 689 seconds. At the end we changed comments in 18 files (the title of a companion paper); Lean compiled 689 files again with 4 threads, and `check.sh` ended with `CHECK PASS` after 1369 seconds. We did not build all 884 files from an empty folder in one run. We did not measure the memory. The compiled Mathlib and its packages need 7.4 GB more, and the Lean toolchain 3.1 GB. The download cache of Mathlib, in `~/.cache/mathlib`, needs 0.5 GB more (465 MB). In these runs the compiled Mathlib was a copy of the same commit. On an earlier copy of this repository with the same Mathlib commit we also ran `lake exe cache get`: it took about 1 minute (9,072 files).
 
-**Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files:
+**Look at one theorem yourself.** This prints the theorem, its statement and its axioms from the compiled files, in the form of this guide:
 
 ```bash
 cat > .lake/look.lean <<'EOF'
 import NamelessShapes.Solution
-#check @NamelessShapes.Solution.theorem_A
+set_option pp.unicode.fun true
+set_option pp.funBinderTypes true
+set_option pp.deepTerms true
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+#check NamelessShapes.Solution.theorem_A
+open NamelessShapes.Challenge in
 #print NamelessShapes.Challenge.Theorem_A
 #print axioms NamelessShapes.Solution.theorem_A
 EOF
 lake env lean .lake/look.lean
 ```
+
+The five `set_option` lines are the options with which Lean printed the statements and definitions of this guide. Without them Lean leaves out types, for example `{x | ...}` in place of `{x : Fin n → ℝ | ...}`. The line `open NamelessShapes.Challenge in` gives the short names, such as `IsPolytope` in place of `NamelessShapes.Challenge.IsPolytope`. With these lines `#print` gives the text of Section 1.1, word for word and line for line.
+For another entry, change the import to the file that the entry names, and change the names:
+
+- `#check NAME` gives the text that the guide has after the word `theorem`. A long line can break at another place; the words are the same.
+- `#print NAME` gives a definition. Keep the line `open NamelessShapes.Challenge in` for the definitions in the file `NamelessShapes/Challenge.lean`, and leave it out for all others: the guide has the full names there.
+- Some definitions in `VERIFY-DEFINITIONS.md` have `_root_.Module` where the command prints `Module`. This is the same name.
 
 **Compare the solution with the challenge (optional).** The Lean toolchain has a program for this, `lake comparator`. It checks that each main theorem of `Solution.lean` and `PrintedSolution.lean` has exactly the statement in
 `Challenge.lean` or `PrintedStatements.lean`, that it uses only the three standard axioms, and that the kernel of Lean accepts the whole proof again from an export. The first file below states the main theorems again, from these two files only, without a proof.
@@ -1745,10 +1759,14 @@ theorem NamelessShapes.Solution.condition_is_needed : NamelessShapes.Challenge.C
 theorem NamelessShapes.Solution.theorem_C_print : NamelessShapes.Challenge.Theorem_C_printed := sorry
 theorem NamelessShapes.Solution.theorem_D_print : NamelessShapes.Challenge.Theorem_D_printed := sorry
 theorem NamelessShapes.Solution.corollary_1_2_print : NamelessShapes.Challenge.Corollary_1_2_printed := sorry
+theorem NamelessShapes.Solution.theorem_4_3_print : NamelessShapes.Challenge.Theorem_4_3_printed := sorry
+theorem NamelessShapes.Solution.corollary_4_4_print : NamelessShapes.Challenge.Corollary_4_4_printed := sorry
+theorem NamelessShapes.Solution.corollary_4_5_print : NamelessShapes.Challenge.Corollary_4_5_printed := sorry
+theorem NamelessShapes.Solution.corollary_4_6_print : NamelessShapes.Challenge.Corollary_4_6_printed := sorry
 EOF
 cat > .lake/compare/comparator.json <<'EOF'
 {"challenge_module": "VerifyChallenge", "solution_module": "NamelessShapes.PrintedSolution",
- "theorem_names": ["NamelessShapes.Solution.theorem_A", "NamelessShapes.Solution.theorem_B", "NamelessShapes.Solution.corollary_1_1", "NamelessShapes.Solution.theorem_C", "NamelessShapes.Solution.theorem_D", "NamelessShapes.Solution.corollary_1_2", "NamelessShapes.Solution.corollary_1_3", "NamelessShapes.Solution.corollary_1_4", "NamelessShapes.Solution.theorem_E", "NamelessShapes.Solution.condition_is_needed", "NamelessShapes.Solution.theorem_C_print", "NamelessShapes.Solution.theorem_D_print", "NamelessShapes.Solution.corollary_1_2_print"],
+ "theorem_names": ["NamelessShapes.Solution.theorem_A", "NamelessShapes.Solution.theorem_B", "NamelessShapes.Solution.corollary_1_1", "NamelessShapes.Solution.theorem_C", "NamelessShapes.Solution.theorem_D", "NamelessShapes.Solution.corollary_1_2", "NamelessShapes.Solution.corollary_1_3", "NamelessShapes.Solution.corollary_1_4", "NamelessShapes.Solution.theorem_E", "NamelessShapes.Solution.condition_is_needed", "NamelessShapes.Solution.theorem_C_print", "NamelessShapes.Solution.theorem_D_print", "NamelessShapes.Solution.corollary_1_2_print", "NamelessShapes.Solution.theorem_4_3_print", "NamelessShapes.Solution.corollary_4_4_print", "NamelessShapes.Solution.corollary_4_5_print", "NamelessShapes.Solution.corollary_4_6_print"],
  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]}
 EOF
 KERNEL="Quot Quot.mk Quot.lift Quot.ind propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam"
@@ -1762,7 +1780,7 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-Our run ended with `Your solution is okay!` after about 7 minutes on a busy machine. We also gave it a challenge with one changed statement; it refused it. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine did not allow `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean itself then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The files of this step need about 1 GB of disk. Lean itself also compared each theorem of `Solution.lean` with its statement in `Challenge.lean`: all 10 are identical.
+Our run ended with `Your solution is okay!` after about 5 minutes on a busy machine. We also gave it a challenge with one changed statement; it refused it. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine did not allow `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean itself then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The files of this step need about 1 GB of disk. Lean itself also compared each theorem of `Solution.lean` with its statement in `Challenge.lean`: all 10 are identical.
 
 **Run the kernel again on the compiled files:**
 
@@ -1773,7 +1791,7 @@ xargs -P 4 -I{} sh -c 'lake env leanchecker {} > /dev/null 2>&1 || echo FAIL {}'
 echo "leanchecker: end"                     # no line FAIL before this line: all modules passed
 ```
 
-We ran `leanchecker` on each of the 862 modules of this copy: all passed, no line `FAIL`. It took 24 minutes on a busy machine, 10 modules at a time, in part during the build.
+We ran `leanchecker` on each of the 884 modules of this copy: all passed, no line `FAIL`. After the change of comments in three files we ran it again on the 459 modules that Lean had compiled again: all passed. After the last change of comments, 52 of the 689 compiled files were different from before; we ran it again on these 52 modules: all passed. The other compiled files are, byte for byte, files that had passed before. The run on all 884 modules took 19 minutes on a busy machine, with 5 modules at a time (`-P 5`). We did not measure it with `-P 4`.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -1782,14 +1800,20 @@ This is the same kernel, not an independent one. It finds a file in which someth
 **No program checks the meaning.** Lean shows that the statements above follow from the definitions above. Whether they say what the paper says is a question for a reader. `CORRESPONDENCE.md` and `SpecificationAudit.md` are our answer; they are not a proof.
 
 **Who read the statements.** The comments of the Lean files have lines `Reader verdict:` and `Reader:` with the words FAITHFUL, SAME, STRONGER or WEAKER; the first part of `CORRESPONDENCE.md` explains them. The readers were AI systems. They compared the Lean statement with the printed text and did not see the proof.
-Each main theorem of Section 1 has such a verdict. SAME: Theorems A, B and E, Corollaries 1.1, 1.3 and 1.4, and the printed forms of Theorems C and D (`PrintedStatements.lean`). STRONGER: the printed form of Corollary 1.2, and the sentence that (1.1) is needed. WEAKER: the forms of Theorems C and D and of Corollary 1.2 in `Challenge.lean`; Section 1 says what they lack and which theorem has it. The notes in Section 1 say where a Lean statement has more than the print. This repository does not record a comparison of the main statements by a person. Compare them yourself.
+Each main theorem of Section 1 has such a verdict. SAME: Theorems A, B and E, Corollaries 1.1, 1.3 and 1.4, and the printed forms of Theorems C and D (`PrintedStatements.lean`). STRONGER: the printed form of Corollary 1.2, and the sentence that (1.1) is needed. WEAKER: the forms of Theorems C and D and of Corollary 1.2 in `Challenge.lean`; Section 1 says what they lack and which theorem has it. The notes in Section 1 say where a Lean statement has more than the print. The nine statements that version 2 of the paper adds have such verdicts too. SAME: Theorem 4.3, Corollaries 4.4, 4.5, 4.6 and 5.2 and Theorems 8.16 and 8.19. STRONGER: Lemmas 8.17 and 8.18. For Theorem 4.3 and Corollaries 4.4 to 4.6 the readers saw the theorems of the folder `Fields/`; the printed forms in `PrintedSolution.lean` were written later, and Lean derives them from those theorems. Nobody has read these four forms without their comments. The five theorems of `DefinitionTies.lean`, which test definitions, have no reader either. This repository does not record a comparison of the main statements by a person. Compare them yourself.
 
 **A published theorem that is assumed.** No main theorem uses it. The text after Theorem A says that every closed surface occurs. This entry (`NamelessShapes.Remarks.closed_surface`) has the hypothesis `rado`: closed surfaces can be triangulated (Radó 1925).
-The triangulation theorem of Łojasiewicz, in the form of Theorem 6.1, is proved here.
+The triangulation theorem of Łojasiewicz, in the form of Theorem 6.1, has a proof here, which is borrowed in part: the triangulation of a compact semialgebraic set is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers), and the step from closed sets to the printed form is in `NamelessShapes/Triangulation.lean`.
 
 **Results of the companion papers.** `Library/` also has theorems of the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets*, reference [15] of the paper ([MF] in these files; DOI 10.5281/zenodo.25703597). It also has steps of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, reference [14] of the paper ([PU] in these files; DOI 10.5281/zenodo.25703394). They are proved here because the proofs above use them. They are results of those papers.
 
-**Text without a Lean statement.** Credits to other papers, open questions and the steps inside a printed proof have no entry of their own, except those in `VERIFY-STATEMENTS.md`.
+**Text without a Lean statement.** Credits to other papers, open questions and the steps inside a printed proof have no entry of their own, except those in `VERIFY-STATEMENTS.md`. In the parts that version 2 of the paper adds, these passages have no Lean statement:
+
+- in the introduction, the short reason for Theorem 6.6 and the example of the circle with a reflection. The proof of Theorem 6.6 and Example 7.1 have their own Lean theorems;
+- the paragraph with equation (2.1), and the remark after Theorem 4.3 that the group must act by regular maps in (c);
+- the example of a group of order five after Corollary 4.5 (it is a case of the corollary);
+- the last paragraph on Theorem 8.16, after its proof: that the construction does not give clause (iv) of Theorem A, when $s(g)$ exchanges the two facets that contain the polygon, and the example with a group of order two and a finite set $S$;
+- the remark after Theorem 8.19 that the line of its proof is, up to the sign of the parameter, the line of the proof of Theorem 8.13.
 
 **Where Lean and print differ.**
 

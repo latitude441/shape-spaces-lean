@@ -266,7 +266,7 @@ theorem Fr_LS (τ : Fin (D + 1) → (Fin 3 ⊕ μ) → Fin D → ℝ) : Fr (LSs 
     · rw [hz_c, Finset.sum_eq_single m (fun m' _ h => Pi.single_eq_of_ne (fun k => h (Fin.castSucc_injective _ k).symm) 1) (by simp), Pi.single_eq_same, sub_self, mul_zero, ite_eq_right (Fin.castSucc_lt_last m).ne']
   · rw [Fr_c]; simp [LSs, Matrix.one_apply, Pi.single_apply, eq_comm]
 
-/-- the numbers of the user: the cuts have no part at their axis -/
+/-- the numbers `c(p)` for the host lemma, chosen so that the cuts have no part at their axis -/
 noncomputable def cc (p : Fin (D + 1) ⊕ Fin (D + 1) × (Fin 3 ⊕ μ) → EV (D + 2)) : Fin (D + 1) ⊕ Fin (D + 1) × (Fin 3 ⊕ μ) → ℝ
   | .inl _ => 0
   | .inr (a, r) => -(p (.inr (a, r)) ⬝ᵥ fun i => iv (Fr p) i a.castSucc)

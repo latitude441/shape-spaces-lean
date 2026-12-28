@@ -10,7 +10,7 @@ import Library.NumberFields.Down
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Proposition 12.6 of "Infinitely many projectively unique polytopes in every dimension at least four", the part on projective uniqueness, as a general criterion (theorem projUnique). The special polytopes of the paper are obtained elsewhere from this criterion and from Lemma 12.3.
+Printed: Proposition 12.6 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", the part on projective uniqueness, as a general criterion (theorem projUnique). The special polytopes of the paper are obtained elsewhere from this criterion and from Lemma 12.3.
 
 Objects. The grid, the caps C_i and C0, the open cells, the vertices v_i, u_j and the caps, their vectors vec(v) in R^5, the points pol(v) in R^4 and the special points are those of the file on the polytope. The columns are the integers 0, .., n - 1 with n = N1 + 101, the rows are 0, .., m - 1 with m = M1 + 101, and the indices are cyclic. The value of e in R^5 at ((x, x'), (z, z')) is e_0 + e_1 x + e_2 x' + e_3 z + e_4 z'.
 

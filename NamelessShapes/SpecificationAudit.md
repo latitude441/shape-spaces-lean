@@ -1,6 +1,6 @@
 # Specification audit: the definitions
 
-This file compares each definition of `Challenge.lean` with the definition in the paper or in the literature. It is a reading of definitions. It does not check proofs; Lean does
+This file compares each definition of `Challenge.lean` with the definition in the paper or, for a standard notion, with the usual definition from general knowledge; no book page was opened (Section 14). It is a reading of definitions. It does not check proofs; Lean does
 that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
 ## 1. Result
@@ -18,7 +18,7 @@ that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE
 | 9 | basic set, regular function, basic map | `IsBasic`, `IsRegular`, `IsBasicMap`, `ActsByBasicMaps` | Section 2.2 of the paper | SAME |
 | 10 | semialgebraic set over `ℚ` | `IsSemialgebraic` | textbook | SAME |
 | 11 | space of orbits | `OrbitSpace` | textbook | SAME |
-| 12 | `O(d)`, reflection, affine reflection | `O`, `IsReflection`, `IsAffineReflection` | Sections 1.4 and 2.3 of the paper | SAME |
+| 12 | `O(d)`, reflection, affine reflection | `O`, `IsReflection`, `IsAffineReflection` | Sections 1.1 and 2.3 of the paper | SAME |
 | 13 | complex, its space | `IsComplex`, `space` | Section 6.1 of the paper | SAME |
 | 14 | semialgebraic set over `ℝ` | `IsRealSemialgebraic` | textbook | SAME |
 | 15 | star with `m` legs | `Star` | Section 7 of the paper | SAME |
@@ -33,6 +33,15 @@ Three statements of `Challenge.lean` say less than the paper prints. The full fo
 - `Corollary_1_2` is for affine maps. The print has projective maps: `Corollary_1_2_printed`, from `projective_symmetries_iff` in `ProjectiveSymmetriesIff.lean`.
 
 `PrintedStatements.lean` has one more definition, `VertexFixingIsIdentity`, for the clause (iv) of Theorem D: a linear bijection of `ℝ × ℝ^d` that takes each vector `(1, w_a)` of a realization `w` to a multiple of itself is a multiple of the identity. This is the printed clause.
+
+The last part of `PrintedStatements.lean` states Theorem 4.3 and Corollaries 4.4 to 4.6. It has four more definitions, all from Section 4.3 of the paper:
+
+- `IsLinearReflection`: a linear bijection of `ℝ^d` other than the identity that fixes each point of a hyperplane through `0`. This is the printed word "reflection" for a finite group of matrices. The printed definition is for elements of a finite group; the Lean definition is for every linear bijection and is used only for elements of finite groups.
+- `IsRegularInRealization`: one quotient of two polynomials with rational coefficients in the coordinates of the realization, on all realizations, with a denominator that has no zero there. This is the printed definition.
+- `IsRegularInBothDirections`: the coordinates of `Θ([w])` are regular in this sense, and there are realizations `W(y)` in the classes of `y` whose coordinates are regular functions on `S`. This is the printed definition.
+- `HasLeastField`: for each subfield `L` of `ℝ` there is a realization with all coordinates in `L` if and only if `K ⊆ L`. This is the printed definition of the least field of realization.
+
+`DefinitionTies.lean` tests three of the definitions below in Lean: `IsBasicMap` (Section 7), `ShapeSpace₀` (Section 4) and the clause (i) of `IsEquivariant` (Section 12).
 
 ## 2. How to read the Lean text
 
@@ -225,7 +234,7 @@ def IsAffineReflection {d : ℕ} (T : (Fin d → ℝ) →ᵃ[ℝ] (Fin d → ℝ
 **In words.** `O d` is the group of the linear isometries of the Euclidean space `ℝ^d`. A finite subgroup of `O(d)` is a finite group `G` with an injective homomorphism `ρ : G →* O d`. A reflection is the orthogonal reflection in the hyperplane of all vectors
 that are orthogonal to some vector `a ≠ 0`. An affine reflection is an affine map `T`, not the identity, with `T(T(x)) = x`, that fixes each point of a hyperplane.
 
-**The paper.** Section 2.3 ("the orthogonal reflection in a hyperplane of `ℝ^d` through `0`") and Section 1.4 ("an affine map `T ≠ 1` of `ℝ^d` with `T² = 1` that fixes each point of a hyperplane"). Same.
+**The paper.** Section 2.3 ("the orthogonal reflection in a hyperplane of `ℝ^d` through `0`") and Section 1.1 ("an affine map `T ≠ 1` of `ℝ^d` with `T² = 1` that fixes each point of a hyperplane"). Same.
 
 **Conventions.** Mathlib has two types for `ℝ^d`: lists of numbers, and the Euclidean space with its norm. `point` takes a list to the same point of the Euclidean space.
 

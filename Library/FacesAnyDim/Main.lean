@@ -43,7 +43,7 @@ def TwoFacesFive : Prop := ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V �
     (∀ w : Real v, ∃ G : Real (PT4.Dim3.par 5), FaceAs G.1 w.1 e1 ∧ FaceAs (pyr (pyr G.1)) w.1 e2) ∧
     ∀ w w' : Real v, cl w ≠ cl w' → ¬ ∃ G : Real (PT4.Dim3.par 5), FaceAs G.1 w.1 e1 ∧ FaceAs G.1 w'.1 e1
 
-/-- THE THEOREM OF THE ROW: (1) for each d ≥ 4 the families of finitely many disjoint marked faces of dimensions < d are exactly the lists of regular families over non-empty basic sets; (2) clause (i) holds for d if and only if d ≥ 4; (3) a marked face of dimension d cannot be allowed; (4) a witness for d = 5 -/
+/-- THE MAIN THEOREM OF THIS FILE: (1) for each d ≥ 4 the families of finitely many disjoint marked faces of dimensions < d are exactly the lists of regular families over non-empty basic sets; (2) clause (i) holds for d if and only if d ≥ 4; (3) a marked face of dimension d cannot be allowed; (4) a witness for d = 5 -/
 theorem faces_any_dim : TheoremA ∧ TheoremARange ∧ WholeFaceFalse ∧ TwoFacesFive := ⟨theoremA, theoremA_range, false_whole, two_faces_five⟩
 
 end PT4.DmaT

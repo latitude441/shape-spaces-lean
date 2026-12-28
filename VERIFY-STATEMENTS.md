@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v1`. "Section 1", "Section 4" and "Section 5" are sections of that file.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2`. "Section 1", "Section 4" and "Section 5" are sections of that file.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
@@ -740,6 +740,38 @@ theorem NamelessShapes.cuts_well_defined {m n : ℕ} {G V : Type} [Group G] [Mul
 
 **Status:** proved.
 
+**Lean theorem** `NamelessShapes.SameCuts.lemma_3_4_rational` (file `NamelessShapes/SameCuts.lean`):
+
+```lean
+theorem NamelessShapes.SameCuts.lemma_3_4_rational {m n : ℕ} {G V : Type} [Group G] [Fintype G] [MulAction G V] [Fintype V]
+  {E0 H0 : Finset (MvPolynomial (Fin n) ℚ)} [MulAction G ↑(PT4.Ari.Basic E0 H0)]
+  {X : ↑(PT4.Ari.Basic E0 H0) → V → Fin (m + 1) → ℝ} {V0 : Set V} {ρ : G →* ↥(Matrix.orthogonalGroup (Fin (m + 1)) ℝ)}
+  (hm3 : 3 ≤ m) (cl : IsClosed (PT4.Ari.Basic E0 H0)) (hne : (PT4.Ari.Basic E0 H0).Nonempty)
+  (C : PL.N2.Carrier ρ X V0) (nf : PL.N2.NoFix ρ (PT4.Ari.Basic E0 H0))
+  (hn : ∀ (g : G) (y : ↑(PT4.Ari.Basic E0 H0)), PL.N2.nsq ↑(g • y) = PL.N2.nsq ↑y)
+  (ga : ∀ (g : G) (i : Fin n), PT4.Fp.Reg E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ ↑(g • y) i) :
+  ∃ (D : PL.N2.CutData G X V0) (ω : ℕ),
+    NamelessShapes.SameCuts.RationalCuts D ∧
+      (∀ v ∈ V0,
+          NamelessShapes.SameCuts.RegularCoefficients (PL.N2.hv D ω v) ∧
+            ∀ p ∈ PL.N2.IN D v, NamelessShapes.SameCuts.RegularCoefficients (PL.N2.fm ρ D p)) ∧
+        NamelessShapes.CarrierStars.ClaimsAB ρ D ω
+```
+
+```text
+'NamelessShapes.SameCuts.lemma_3_4_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `3 ≤ m` (named `hm3`)
+  - `IsClosed (PT4.Ari.Basic E0 H0)` (named `cl`)
+  - `(PT4.Ari.Basic E0 H0).Nonempty` (named `hne`)
+  - `PL.N2.Carrier ρ X V0` (named `C`)
+  - `PL.N2.NoFix ρ (PT4.Ari.Basic E0 H0)` (named `nf`)
+  - `∀ (g : G) (y : ↑(PT4.Ari.Basic E0 H0)), PL.N2.nsq ↑(g • y) = PL.N2.nsq ↑y` (named `hn`)
+  - `∀ (g : G) (i : Fin n), PT4.Fp.Reg E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ ↑(g • y) i` (named `ga`)
+
 **Lean theorem** `NamelessShapes.lem_star` (file `NamelessShapes/Statements.lean`):
 
 ```lean
@@ -796,26 +828,26 @@ theorem NamelessShapes.lem_star {D : ℕ} {G Q A Φ st : Type} [Group G] [Fintyp
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (V : A ⊕ G × Q), x y V 0 = 1` (named `x1`)
   - `PL.N2.St.GC Z` (named `S`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](VERIFY-DEFINITIONS.md#def-pt4-ari-basic), [`PT4.Dm.EV`](VERIFY-DEFINITIONS.md#def-pt4-dm-ev), [`PT4.Jc.TopFam`](VERIFY-DEFINITIONS.md#def-pt4-jc-topfam), [`PL.N2.St.GC`](VERIFY-DEFINITIONS.md#def-pl-n2-st-gc), [`PT4.Jc.CombJ`](VERIFY-DEFINITIONS.md#def-pt4-jc-combj), [`PT4.Jc.Edg`](VERIFY-DEFINITIONS.md#def-pt4-jc-edg), [`PT4.Syd.sh`](VERIFY-DEFINITIONS.md#def-pt4-syd-sh), [`PL.N2.St.orbO`](VERIFY-DEFINITIONS.md#def-pl-n2-st-orbo), [`PT4.Fp.Reg`](VERIFY-DEFINITIONS.md#def-pt4-fp-reg), [`PT4.Fdm.TabR`](VERIFY-DEFINITIONS.md#def-pt4-fdm-tabr), [`PL.N2.St.Concl`](VERIFY-DEFINITIONS.md#def-pl-n2-st-concl).
+**Definitions of the project:** [`PT4.Ari.Basic`](VERIFY-DEFINITIONS.md#def-pt4-ari-basic), [`PL.N2.Carrier`](VERIFY-DEFINITIONS.md#def-pl-n2-carrier), [`PL.N2.NoFix`](VERIFY-DEFINITIONS.md#def-pl-n2-nofix), [`PL.N2.nsq`](VERIFY-DEFINITIONS.md#def-pl-n2-nsq), [`PT4.Fp.Reg`](VERIFY-DEFINITIONS.md#def-pt4-fp-reg), [`PL.N2.CutData`](VERIFY-DEFINITIONS.md#def-pl-n2-cutdata), [`NamelessShapes.SameCuts.RationalCuts`](VERIFY-DEFINITIONS.md#def-namelessshapes-samecuts-rationalcuts), [`NamelessShapes.SameCuts.RegularCoefficients`](VERIFY-DEFINITIONS.md#def-namelessshapes-samecuts-regularcoefficients), [`PL.N2.hv`](VERIFY-DEFINITIONS.md#def-pl-n2-hv), [`PL.N2.FN`](VERIFY-DEFINITIONS.md#def-pl-n2-fn), [`PL.N2.IN`](VERIFY-DEFINITIONS.md#def-pl-n2-in), [`PL.N2.fm`](VERIFY-DEFINITIONS.md#def-pl-n2-fm), [`NamelessShapes.CarrierStars.ClaimsAB`](VERIFY-DEFINITIONS.md#def-namelessshapes-carrierstars-claimsab), [`PT4.Dm.EV`](VERIFY-DEFINITIONS.md#def-pt4-dm-ev), [`PT4.Jc.TopFam`](VERIFY-DEFINITIONS.md#def-pt4-jc-topfam), [`PL.N2.St.GC`](VERIFY-DEFINITIONS.md#def-pl-n2-st-gc), [`PT4.Jc.CombJ`](VERIFY-DEFINITIONS.md#def-pt4-jc-combj), [`PT4.Jc.Edg`](VERIFY-DEFINITIONS.md#def-pt4-jc-edg), [`PT4.Syd.sh`](VERIFY-DEFINITIONS.md#def-pt4-syd-sh), [`PL.N2.St.orbO`](VERIFY-DEFINITIONS.md#def-pl-n2-st-orbo), [`PT4.Fdm.TabR`](VERIFY-DEFINITIONS.md#def-pt4-fdm-tabr), [`PL.N2.St.Concl`](VERIFY-DEFINITIONS.md#def-pl-n2-st-concl).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- `lemma_3_4_rational` in `SameCuts.lean` is the full printed lemma, for any `G`-carrier. Reader: SAME. Its Lean text is in the entry "Lemma 3.4 for a $G$-carrier" in the last part of this file.
 - Reader: `lem_star` WEAKER: missing are the sentence that `K_y = X_y` near the vertices outside `V_0`, the sentence that the cells `U_v` are `d`-polytopes with `U_v ∩ K_y = Q_v`, and the form for a `G`-carrier. `lemma_3_4_rational` has all of them.
 - Holds for all regular slopes in `[-1, 1]` and all regular forms with the values `-1` and `1` at the ends, which is more general than the print. The cuts are in the notation of the carrier.
 - The depth in the Lean statement is one explicit function: `ε(y) = 1/(c(1 + |y|²)^m)` with natural numbers `c, m ≥ 1`. The conclusion is stated for this function. The library also has the statement for each regular positive function below a bound (`star` in `CutStarC.lean`).
 - The integer `ω` in the form `h_v` is 40 in Lean.
 - "Hosts" in (b) are hosts for each number `N`, with at least `N` vertices.
-- The text applies the lemma to a `G`-carrier. The statement for a `G`-carrier is in the entry "Lemma 3.4 for a $G$-carrier" in the last part of this file.
 
 ### 3.5, lemma
 
 **Informal statement** (printed text):
 
-> Let $l$ be an edge of $\Gamma_0$, let $y',y"\in S$, and let $A$ be a linear bijection of $E$ such that $p[y"]\circ A\approx p[y']$ for each of the forms $p=H$, $H\supset l$, and $p=E^r_l$, $1\le r\le R$.
+> Let $l$ be an edge of $\Gamma_0$, let $y',y''\in S$, and let $A$ be a linear bijection of $E$ such that $p[y'']\circ A\approx p[y']$ for each of the forms $p=H$, $H\supset l$, and $p=E^r_l$, $1\le r\le R$.
 >
-> **(a)** If $l$ is free, then $y"=y'$ and $A$ is a positive multiple of the identity.
+> **(a)** If $l$ is free, then $y''=y'$ and $A$ is a positive multiple of the identity.
 >
-> **(b)** If $l$ is a mirror edge with the reflection $s$, then either $y"=y'$ and $A$ is a positive multiple of the identity, or $y"=sy'$ and $A$ is a positive multiple of $s$.
+> **(b)** If $l$ is a mirror edge with the reflection $s$, then either $y''=y'$ and $A$ is a positive multiple of the identity, or $y''=sy'$ and $A$ is a positive multiple of $s$.
 
 **Status:** proved.
 
@@ -1673,6 +1705,448 @@ theorem NamelessShapes.Reflections.pairOrbits_retract {G : Type} [Group G] {d : 
 - Reader: `affine_classes_printed` SAME, with the last sentence. `affine_classes` has the statement without the last sentence, and `pairOrbits_retract` is a step for that sentence.
 - The hypotheses are the properties (i), (ii) and (iv) of Theorem D. `NamesDetermine` (in `ProjectiveStabilizer.lean`) is (iv), written with linear maps of `ℝ × ℝ^d`.
 
+### 4.3, theorem
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge4$, let $K=\mathbb Q(\kappa_1)$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$. Let $G$ act on a non-empty basic set $S$ by regular maps, such that no reflection in $G$ fixes a point of $S$. Let $J$, $\Phi_j$ and $F_j(y)$ be as in Theorem D, where the coordinates of the $F_j(y)$ are regular functions on $S$. For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ in the classes $\Theta^{-1}(y)$, $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ with the properties (i) to (iv) of Theorem D, where in (ii) the linear map $g$ takes the place of the isometry, and with the following properties.
+>
+> **(a)** The coordinates of $\Theta([w])$ and the constant $\kappa_1$ are regular in the coordinates of the realization $w$ of $P$. The coordinates of $W(y)$ are regular functions of the point $(y,\kappa_1)$ of the basic set $S\times\{\kappa_1\}$.
+>
+> **(b)** For each subfield $L$ of $\mathbb R$ and each $y\in S$ the class $\Theta^{-1}(y)$ is over $L$ if and only if $K(y)\subseteq L$. The same is true for its image in $\mathcal M_0(P)$, and $K(gy)=K(y)$ for all $g\in G$.
+>
+> **(c)** If the constant function $\kappa_1$ is regular on $S$, for example if $K=\mathbb Q$, then $\Theta$ is regular in both directions.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Solution.theorem_4_3_print` (file `NamelessShapes/PrintedSolution.lean`):
+
+```lean
+theorem NamelessShapes.Solution.theorem_4_3_print : NamelessShapes.Challenge.Theorem_4_3_printed
+```
+
+```text
+'NamelessShapes.Solution.theorem_4_3_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d`
+  - `Finite G` (instance)
+  - `IsAlgebraic ℚ κ`
+  - `Function.Injective ⇑A`
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯`
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.IsBasic S`
+  - `S.Nonempty`
+  - `∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k`
+  - `∀ (g : G), NamelessShapes.Challenge.IsLinearReflection (A g) → ∀ (y : ↑S), g • y ≠ y`
+  - `Finite J` (instance)
+  - `∀ (h : G) (j : J), h • j = j → h = 1`
+  - `∀ (j : J), Finite (I j)` (instance)
+  - `∀ (j : J), r j < d`
+  - `∀ (j : J), NamelessShapes.Challenge.IsPolytope (φ j)`
+  - `∀ (j : J) (i : I j) (a : Fin (r j)), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(F j y) i a`
+  - `∀ (h : G) (j : J), I (h • j) = I j` (named `eI`)
+  - `∀ (h : G) (j : J), r (h • j) = r j` (named `er`)
+  - `∀ (h : G) (j : J) (i : I (h • j)) (a : Fin (r (h • j))), φ (h • j) i a = φ j (cast (eI h j) i) (Fin.cast (er h j) a)`
+  - `∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))), ↑(F (h • j) (h • y)) i a = ↑(F j y) (cast (eI h j) i) (Fin.cast (er h j) a)`
+
+**Lean theorem** `NamelessShapes.Fields.theorem_F` (file `NamelessShapes/Fields/TheoremF.lean`):
+
+```lean
+theorem NamelessShapes.Fields.theorem_F {d : ℕ} (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ) (hκ : IsAlgebraic ℚ κ)
+  (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) (hA : Function.Injective ⇑A)
+  (hK : ∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯) (ν : Type) [Finite ν] (S : Set (ν → ℝ))
+  [MulAction G ↑S] (hS : NamelessShapes.Challenge.IsBasic S) (hn : S.Nonempty)
+  (hG : ∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k)
+  (hr : ∀ (g : G), NamelessShapes.Fields.FixesHyperplane (A g) → ∀ (y : ↑S), g • y ≠ y) (J : Type) [Finite J]
+  [MulAction G J] (free : ∀ (h : G) (j : J), h • j = j → h = 1) (I : J → Type) [∀ (j : J), Finite (I j)] (r : J → ℕ)
+  (φ : (j : J) → I j → Fin (r j) → ℝ) (hrd : ∀ (j : J), r j < d)
+  (hφ : ∀ (j : J), NamelessShapes.Challenge.IsPolytope (φ j))
+  (F : (j : J) → ↑S → NamelessShapes.Challenge.Realization (φ j))
+  (hF : ∀ (j : J) (i : I j) (a : Fin (r j)), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(F j y) i a)
+  (eI : ∀ (h : G) (j : J), I (h • j) = I j) (er : ∀ (h : G) (j : J), r (h • j) = r j)
+  (eF :
+    ∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))),
+      ↑(F (h • j) (h • y)) i a = ↑(F j y) (cast (eI h j) i) (Fin.cast (er h j) a))
+  (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)) (Θ :
+    NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S) (W : ↑S → NamelessShapes.Challenge.Realization v) (e :
+    (j : J) → I j → V),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        ((∀ (g : G) (w w' : NamelessShapes.Challenge.Realization v),
+              NamelessShapes.Challenge.IsRenamed (↑(s g)) w w' →
+                Θ (NamelessShapes.Challenge.cls w') = g • Θ (NamelessShapes.Challenge.cls w)) ∧
+            (∀ (y : ↑S), Θ (NamelessShapes.Challenge.cls (W y)) = y) ∧
+              ∀ (g : G) (y : ↑S) (a : V), (A g) (↑(W y) a) = ↑(W (g • y)) (↑(s g) a)) ∧
+          ((∀ (i j : J), i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧
+              (∀ (h : G) (j : J) (i : I (h • j)), e (h • j) i = ↑(s h) (e j (cast (eI h j) i))) ∧
+                (∀ (w : NamelessShapes.Challenge.Realization v) (j : J),
+                    NamelessShapes.Challenge.IsMarkedFace (↑(F j (Θ (NamelessShapes.Challenge.cls w)))) (↑w) (e j)) ∧
+                  NamelessShapes.Reflections.NamesDetermine v) ∧
+            ((∀ (k : ν),
+                  NamelessShapes.Fields.IsRegularOfRealization v fun (w : NamelessShapes.Challenge.Realization v) ↦
+                    ↑(Θ (NamelessShapes.Challenge.cls w)) k) ∧
+                (NamelessShapes.Fields.IsRegularOfRealization v fun (x : NamelessShapes.Challenge.Realization v) ↦
+                    κ) ∧
+                  ∀ (a : V) (k : Fin d),
+                    ∃ (p : MvPolynomial (ν ⊕ Unit) ℚ) (q : MvPolynomial (ν ⊕ Unit) ℚ),
+                      ∀ (y : ↑S),
+                        (MvPolynomial.aeval (Sum.elim ↑y fun (x : Unit) ↦ κ)) q ≠ 0 ∧
+                          ↑(W y) a k =
+                            (MvPolynomial.aeval (Sum.elim ↑y fun (x : Unit) ↦ κ)) p /
+                              (MvPolynomial.aeval (Sum.elim ↑y fun (x : Unit) ↦ κ)) q) ∧
+              (∀ (L : Subfield ℝ),
+                  (∀ (w₀ : NamelessShapes.Challenge.Realization v),
+                      (∃ (w : NamelessShapes.Challenge.Realization v),
+                          NamelessShapes.Challenge.cls w = NamelessShapes.Challenge.cls w₀ ∧
+                            ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔
+                        κ ∈ L ∧ ∀ (k : ν), ↑(Θ (NamelessShapes.Challenge.cls w₀)) k ∈ L) ∧
+                    (∀ (w₀ : NamelessShapes.Challenge.Realization v),
+                        (∃ (w : NamelessShapes.Challenge.Realization v),
+                            NamelessShapes.Challenge.cls₀ w = NamelessShapes.Challenge.cls₀ w₀ ∧
+                              ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔
+                          κ ∈ L ∧ ∀ (k : ν), ↑(Θ (NamelessShapes.Challenge.cls w₀)) k ∈ L) ∧
+                      ∀ (g : G) (y : ↑S), (∀ (k : ν), ↑(g • y) k ∈ L) ↔ ∀ (k : ν), ↑y k ∈ L) ∧
+                ((NamelessShapes.Challenge.IsRegular fun (x : ↑S) ↦ κ) →
+                  NamelessShapes.RegularMaps.IsRegularBothWays Θ)
+```
+
+```text
+'NamelessShapes.Fields.theorem_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Finite G` (instance)
+  - `IsAlgebraic ℚ κ` (named `hκ`)
+  - `Function.Injective ⇑A` (named `hA`)
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯` (named `hK`)
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `hn`)
+  - `∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k` (named `hG`)
+  - `∀ (g : G), NamelessShapes.Fields.FixesHyperplane (A g) → ∀ (y : ↑S), g • y ≠ y` (named `hr`)
+  - `Finite J` (instance)
+  - `∀ (h : G) (j : J), h • j = j → h = 1` (named `free`)
+  - `∀ (j : J), Finite (I j)` (instance)
+  - `∀ (j : J), r j < d` (named `hrd`)
+  - `∀ (j : J), NamelessShapes.Challenge.IsPolytope (φ j)` (named `hφ`)
+  - `∀ (j : J) (i : I j) (a : Fin (r j)), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(F j y) i a` (named `hF`)
+  - `∀ (h : G) (j : J), I (h • j) = I j` (named `eI`)
+  - `∀ (h : G) (j : J), r (h • j) = r j` (named `er`)
+  - `∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))), ↑(F (h • j) (h • y)) i a = ↑(F j y) (cast (eI h j) i) (Fin.cast (er h j) a)` (named `eF`)
+
+**Lean theorem** `NamelessShapes.Fields.fields_with_group` (file `NamelessShapes/Fields/FieldsWithGroup.lean`):
+
+```lean
+theorem NamelessShapes.Fields.fields_with_group (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ)
+  (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) (hA : Function.Injective ⇑A)
+  (hK : ∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯) (ν : Type) [Finite ν] (S : Set (ν → ℝ))
+  [MulAction G ↑S] (hS : NamelessShapes.Challenge.IsBasic S) (hn : S.Nonempty)
+  (hG : ∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k)
+  (hκS : NamelessShapes.Challenge.IsRegular fun (x : ↑S) ↦ κ)
+  (hr : ∀ (g : G), NamelessShapes.Fields.FixesHyperplane (A g) → ∀ (y : ↑S), g • y ≠ y) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)) (Θ :
+    NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S) (W : ↑S → NamelessShapes.Challenge.Realization v),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        NamelessShapes.RegularMaps.IsRegularBothWays Θ ∧
+          (∀ (y : ↑S), Θ (NamelessShapes.Challenge.cls (W y)) = y) ∧
+            (∀ (a : V) (k : Fin d), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(W y) a k) ∧
+              (∀ (g : G) (y : ↑S) (a : V), (A g) (↑(W y) a) = ↑(W (g • y)) (↑(s g) a)) ∧
+                ∀ (g : G) (w w' : NamelessShapes.Challenge.Realization v),
+                  NamelessShapes.Challenge.IsRenamed (↑(s g)) w w' →
+                    Θ (NamelessShapes.Challenge.cls w') = g • Θ (NamelessShapes.Challenge.cls w)
+```
+
+```text
+'NamelessShapes.Fields.fields_with_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Finite G` (instance)
+  - `Function.Injective ⇑A` (named `hA`)
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯` (named `hK`)
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `hn`)
+  - `∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k` (named `hG`)
+  - `NamelessShapes.Challenge.IsRegular fun (x : ↑S) ↦ κ` (named `hκS`)
+  - `∀ (g : G), NamelessShapes.Fields.FixesHyperplane (A g) → ∀ (y : ↑S), g • y ≠ y` (named `hr`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.Theorem_4_3_printed`](VERIFY-DEFINITIONS.md#def-namelessshapes-challenge-theorem-4-3-printed), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Fields.FixesHyperplane`](VERIFY-DEFINITIONS.md#def-namelessshapes-fields-fixeshyperplane), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Reflections.NamesDetermine`](VERIFY.md#def-namelessshapes-reflections-namesdetermine), [`NamelessShapes.Fields.IsRegularOfRealization`](VERIFY-DEFINITIONS.md#def-namelessshapes-fields-isregularofrealization), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.RegularMaps.IsRegularBothWays`](VERIFY-DEFINITIONS.md#def-namelessshapes-regularmaps-isregularbothways).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `theorem_F` SAME. Its clause (iv) says more: it is for each linear map that has all vectors `(1, w_a)` as eigenvectors, with any eigenvalues (`NamesDetermine`), and not only for projective maps.
+- Reader: `fields_with_group` STRONGER than the case of (c) with `J` empty: the hypothesis that `κ` is algebraic is not there, and the realizations with regular coordinates are the ones that the group moves.
+- `theorem_4_3_print` is the printed form, with Mathlib, the definitions of `Challenge.lean` and four more definitions in `PrintedStatements.lean`. It was written after the reading and has no reading of its own. It has the text of `theorem_F` with two changes: the hypothesis $\Phi_{hj}=\Phi_j$ of Theorem D is there, and clause (iv) is `VertexFixingIsIdentity`, as in `Theorem_D_printed`. Lean derives it from `theorem_F`.
+- The number `κ` is $\kappa_1$, a real algebraic number, and $K$ is `IntermediateField.adjoin ℚ {κ}`. The finite subgroup of $GL_d(K)$ is a finite group with an injective homomorphism `A` into the linear bijections of $\mathbb R^d$ whose matrices have entries in $K$. `IsLinearReflection` and `FixesHyperplane` are the word "reflection" of Section 4.3; no inner product is used.
+- In (a), "regular in the coordinates of the realization" is `IsRegularInRealization`: one quotient of two polynomials with rational coefficients, whose denominator has no zero. The coordinates of `W(y)` are regular functions of the point $(y,\kappa_1)$, not of $y$ alone.
+- In (b), $K(y)\subseteq L$ is: `κ` and all coordinates of $y$ are in `L`. The class is that of a realization `w₀`, and $y=\Theta([w_0])$. $K(gy)=K(y)$ is: for each `L`, the coordinates of $gy$ are in `L` if and only if those of $y$ are.
+- The remark after the theorem that the group must act by regular maps in (c) has no Lean statement.
+- The Lean proof finds the invariant polytope in another way than the print (`Fields/InvariantPolytope.lean`): its vertices are the images of the first unit vector under explicit reflections. The statements do not depend on this.
+
+### 4.4, corollary
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge4$, let $K$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$ that contains no reflection. For each $N$ there are a projectively unique $d$-polytope $P$ with more than $N$ vertices and with the least field of realization $K$, and an isomorphism $s\colon G\to\operatorname{Aut}(P)$. Some realization $w$ of $P$ has all its coordinates in $K$, and each $g\in G$ takes the vertex $w_a$ to the vertex $w_{s(g)a}$, for all names $a$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Solution.corollary_4_4_print` (file `NamelessShapes/PrintedSolution.lean`):
+
+```lean
+theorem NamelessShapes.Solution.corollary_4_4_print : NamelessShapes.Challenge.Corollary_4_4_printed
+```
+
+```text
+'NamelessShapes.Solution.corollary_4_4_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d`
+  - `Finite G` (instance)
+  - `FiniteDimensional ℚ ↥K` (instance)
+  - `Function.Injective ⇑A`
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ K`
+  - `∀ (g : G), ¬NamelessShapes.Challenge.IsLinearReflection (A g)`
+
+**Lean theorem** `NamelessShapes.Fields.corollary_F1` (file `NamelessShapes/Fields/OnePoint.lean`):
+
+```lean
+theorem NamelessShapes.Fields.corollary_F1 (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (K : Subfield ℝ)
+  [FiniteDimensional ℚ ↥K] (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) (hA : Function.Injective ⇑A)
+  (hK : ∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ K)
+  (hr : ∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+          (∀ (L : Subfield ℝ),
+              (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ K ≤ L) ∧
+            ∃ (w : NamelessShapes.Challenge.Realization v),
+              (∀ (a : V) (k : Fin d), ↑w a k ∈ K) ∧ ∀ (g : G) (a : V), (A g) (↑w a) = ↑w (↑(s g) a)
+```
+
+```text
+'NamelessShapes.Fields.corollary_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Finite G` (instance)
+  - `FiniteDimensional ℚ ↥K` (instance)
+  - `Function.Injective ⇑A` (named `hA`)
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ K` (named `hK`)
+  - `∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)` (named `hr`)
+
+**Lean theorem** `NamelessShapes.Fields.one_point` (file `NamelessShapes/Fields/OnePoint.lean`):
+
+```lean
+theorem NamelessShapes.Fields.one_point (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ) (hκ : IsAlgebraic ℚ κ)
+  (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) (hA : Function.Injective ⇑A)
+  (hK : ∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯)
+  (hr : ∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+          (∀ (L : Subfield ℝ),
+              (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ κ ∈ L) ∧
+            ∃ (w : NamelessShapes.Challenge.Realization v),
+              (∀ (L : Subfield ℝ), κ ∈ L → ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ∧
+                ∀ (g : G) (a : V), (A g) (↑w a) = ↑w (↑(s g) a)
+```
+
+```text
+'NamelessShapes.Fields.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Finite G` (instance)
+  - `IsAlgebraic ℚ κ` (named `hκ`)
+  - `Function.Injective ⇑A` (named `hA`)
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯` (named `hK`)
+  - `∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)` (named `hr`)
+
+**Lean theorem** `NamelessShapes.Fields.fields_one_point` (file `NamelessShapes/Fields/OnePoint.lean`):
+
+```lean
+theorem NamelessShapes.Fields.fields_one_point (d : ℕ) (hd : 4 ≤ d) (G : Type) [Group G] [Finite G] (κ : ℝ)
+  (hκ : IsAlgebraic ℚ κ) (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) (hA : Function.Injective ⇑A)
+  (hK : ∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯)
+  (hr : ∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+          Nonempty (G ≃* ↥(NamelessShapes.Challenge.Aut v)) ∧
+            ∀ (L : Subfield ℝ),
+              (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ κ ∈ L
+```
+
+```text
+'NamelessShapes.Fields.fields_one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Finite G` (instance)
+  - `IsAlgebraic ℚ κ` (named `hκ`)
+  - `Function.Injective ⇑A` (named `hA`)
+  - `∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯` (named `hK`)
+  - `∀ (g : G), ¬NamelessShapes.Fields.FixesHyperplane (A g)` (named `hr`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.Corollary_4_4_printed`](VERIFY-DEFINITIONS.md#def-namelessshapes-challenge-corollary-4-4-printed), [`NamelessShapes.Fields.FixesHyperplane`](VERIFY-DEFINITIONS.md#def-namelessshapes-fields-fixeshyperplane), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `corollary_F1` SAME. `one_point` SAME, for $K=\mathbb Q(\kappa_1)$. `fields_one_point` is a part of `one_point`, without the realization that the group keeps.
+- `corollary_4_4_print` is `corollary_F1` in the words of `PrintedStatements.lean`; Lean accepts one for the other after the definitions are unfolded. It was written after the reading and has no reading of its own.
+- A real number field is a subfield `K` of `ℝ` of finite degree over `ℚ`. "Projectively unique" is `Subsingleton (ShapeSpace v)`: the space of the classes with names has at most one point, and it is not empty, because `v` is a realization. "The least field of realization $K$" is `HasLeastField v K`.
+
+### 4.5, corollary
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $G$ be a finite group, let $K$ be a real number field, and let $d\ge\max(4,|G|-1)$. For each $N$ there is a projectively unique $d$-polytope with more than $N$ vertices, with an automorphism group isomorphic to $G$ and with the least field of realization $K$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Solution.corollary_4_5_print` (file `NamelessShapes/PrintedSolution.lean`):
+
+```lean
+theorem NamelessShapes.Solution.corollary_4_5_print : NamelessShapes.Challenge.Corollary_4_5_printed
+```
+
+```text
+'NamelessShapes.Solution.corollary_4_5_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `FiniteDimensional ℚ ↥K` (instance)
+  - `max 4 (Nat.card G - 1) ≤ d`
+
+**Lean theorem** `NamelessShapes.Fields.corollary_F2` (file `NamelessShapes/Fields/EveryGroup.lean`):
+
+```lean
+theorem NamelessShapes.Fields.corollary_F2 (G : Type) [Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ ↥K] (d : ℕ)
+  (hd : 4 ≤ d) (hG : Nat.card G ≤ d + 1) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+          Nonempty (G ≃* ↥(NamelessShapes.Challenge.Aut v)) ∧
+            ∀ (L : Subfield ℝ),
+              (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ K ≤ L
+```
+
+```text
+'NamelessShapes.Fields.corollary_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `FiniteDimensional ℚ ↥K` (instance)
+  - `4 ≤ d` (named `hd`)
+  - `Nat.card G ≤ d + 1` (named `hG`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.Corollary_4_5_printed`](VERIFY-DEFINITIONS.md#def-namelessshapes-challenge-corollary-4-5-printed), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `corollary_F2` SAME. Its hypotheses `4 ≤ d` and `Nat.card G ≤ d + 1` are $d\ge\max(4,|G|-1)$.
+- `corollary_4_5_print` has this inequality as printed. It was written after the reading and has no reading of its own. `HasLeastField` is in the entry for Corollary 4.4.
+- The example of order five after the corollary has no Lean statement of its own. It is the case $|G|=5$, $d=4$, $K=\mathbb Q$ of the corollary.
+- The Lean proof uses the functions on the group modulo the constants in place of the vectors with the sum of coordinates $0$ (`Fields/RationalMatrices.lean`).
+
+### 4.6, corollary
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $r\ge3$, and let $K$ be a real number field. The least dimension of a projectively unique polytope with the least field of realization $K$ whose automorphism group contains $(\mathbb Z/2)^r$ is $r+1$. In dimension $r+1$ there are such polytopes with arbitrarily many vertices whose automorphism group is isomorphic to $(\mathbb Z/2)^r$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Solution.corollary_4_6_print` (file `NamelessShapes/PrintedSolution.lean`):
+
+```lean
+theorem NamelessShapes.Solution.corollary_4_6_print : NamelessShapes.Challenge.Corollary_4_6_printed
+```
+
+```text
+'NamelessShapes.Solution.corollary_4_6_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `3 ≤ r`
+  - `FiniteDimensional ℚ ↥K` (instance)
+
+**Lean theorem** `NamelessShapes.Fields.corollary_F3` (file `NamelessShapes/Fields/EveryGroup.lean`):
+
+```lean
+theorem NamelessShapes.Fields.corollary_F3 (r : ℕ) (hr : 3 ≤ r) (K : Subfield ℝ) [FiniteDimensional ℚ ↥K] :
+  IsLeast
+      {d : ℕ |
+        ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+          NamelessShapes.Challenge.IsPolytope v ∧
+            Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+              (∃ (φ : (Fin r → ℤˣ) →* ↥(NamelessShapes.Challenge.Aut v)), Function.Injective ⇑φ) ∧
+                ∀ (L : Subfield ℝ),
+                  (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ K ≤ L}
+      (r + 1) ∧
+    ∀ (N : ℕ),
+      ∃ (V : Type) (x : Fintype V) (v : V → Fin (r + 1) → ℝ),
+        N < Fintype.card V ∧
+          NamelessShapes.Challenge.IsPolytope v ∧
+            Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+              Nonempty ((Fin r → ℤˣ) ≃* ↥(NamelessShapes.Challenge.Aut v)) ∧
+                ∀ (L : Subfield ℝ),
+                  (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin (r + 1)), ↑w a k ∈ L) ↔ K ≤ L
+```
+
+```text
+'NamelessShapes.Fields.corollary_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `3 ≤ r` (named `hr`)
+  - `FiniteDimensional ℚ ↥K` (instance)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.Corollary_4_6_printed`](VERIFY-DEFINITIONS.md#def-namelessshapes-challenge-corollary-4-6-printed), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `corollary_F3` STRONGER than the first sentence of the corollary: it has a second part, on the polytopes of dimension `r + 1` with more than `N` vertices. This second part is the second sentence of the print, so the theorem says the same as the two sentences together.
+- `corollary_4_6_print` is `corollary_F3` in the words of `PrintedStatements.lean`; Lean accepts one for the other after the definitions are unfolded. It was written after the reading and has no reading of its own. `HasLeastField` is in the entry for Corollary 4.4.
+- $(\mathbb Z/2)^r$ is the group `Fin r → ℤˣ` of the lists of `r` signs. "Contains" is an injective homomorphism. "The least dimension is" is `IsLeast`. The lower bound is Corollary 8.8 (`least_dimension`), which needs no condition on the field.
+
 ### 5.1, corollary
 
 **Informal statement** (printed text):
@@ -1802,6 +2276,40 @@ theorem NamelessShapes.Reflections.orbit_homeo {V : Type} {d : ℕ} {v : V → F
 
 - Reader: the three theorems together cover the statement.
 
+### 5.2, corollary
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $d\ge5$, let $f\colon S\to T$ be a regular map between non-empty basic sets, and let $N$ be a natural number. There are a $d$-polytope $P$ and a $(d-1)$-polytope $Q$, each with more than $N$ vertices and with no automorphism other than $1$, a marked facet $e$ of $P$ of the type of $Q$, and homeomorphisms $\Theta\colon\mathcal M(P)\to S$ and $\Psi\colon\mathcal M(Q)\to T$, regular in both directions, such that in every realization $w$ of $P$ the shape of the facet $e$ is the point $\Psi^{-1}(f(\Theta([w])))$ of $\mathcal M(Q)$. Since $\mathcal M_0(P)=\mathcal M(P)$ and $\mathcal M_0(Q)=\mathcal M(Q)$, the same holds for the shapes without names. For $d\le4$ the statement is false.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.RegularMaps.regular_maps_without_names` (file `NamelessShapes/RegularMapsWithoutNames.lean`):
+
+```lean
+theorem NamelessShapes.RegularMaps.regular_maps_without_names (d : ℕ) : NamelessShapes.RegularMaps.EveryRegularMap d ↔ 5 ≤ d
+```
+
+```text
+'NamelessShapes.RegularMaps.regular_maps_without_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`NamelessShapes.RegularMaps.EveryRegularMap`](VERIFY-DEFINITIONS.md#def-namelessshapes-regularmaps-everyregularmap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `regular_maps_without_names` SAME: the equivalence is the claim for `d ≥ 5` together with the last sentence of the print.
+- `5 ≤ d` from right to left is the first part of the print; from left to right it is the last sentence, that the statement is false for `d ≤ 4`.
+- `Θ` and `Ψ` are regular in both directions: `Θ([w])` is regular in the coordinates of `w`, and some choice of one realization in each class is regular on `S`.
+- `HasFaceShape Q w e c` says that the list `e` is a marked face of `w` whose shape is the point `c` of the shape space of `Q`. A fixed list that is a facet of `P` is a facet of each realization of `P`.
+- The equality of the spaces with and without names is the equality `Θ₀ (cls₀ w) = Θ (cls w)` for homeomorphisms `Θ₀` and `Θ`, and the same for `Ψ`.
+- The print proves the case `d ≤ 4` with a space of two points: the shape space of a polytope of dimension at most 3 is connected. The Lean proof uses the same two points and the library theorem that such a polytope never has a shape space with exactly two points. It has no hypothesis.
+
 ### 6.1, theorem
 
 **Informal statement** (printed text):
@@ -1829,8 +2337,8 @@ theorem NamelessShapes.Triangulation.theorem_6_1 : NamelessShapes.Triangulation.
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- The paper cites this theorem (Łojasiewicz 1964, Theorem 3) and does not prove it. The Lean proof has two parts. The triangulation of a compact semialgebraic set with finitely many closed semialgebraic subsets is a third-party proof
-  in `Library/ThirdParty/Semialgebraic/`. The step from closed sets to a set `B` that is not closed is in `Triangulation.lean`.
+- The paper cites this theorem (Łojasiewicz 1964, Theorem 3) and does not prove it. The Lean proof has two parts. The triangulation of a compact semialgebraic set with finitely many closed semialgebraic subsets is a third-party proof,
+  a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers); it is in `Library/ThirdParty/Semialgebraic/`. The step from closed sets to a set `B` that is not closed is in `Triangulation.lean`.
 - A finite simplicial complex is an abstract complex on a finite vertex set. The open simplex of `F` is the set of the points of its space with the support `F`. "Semialgebraic" is over `ℝ`.
 - The original theorem of Łojasiewicz says more than the printed Theorem 6.1: it treats finitely many sets at the same time, the complex lies in the same space as the set, the homeomorphism is semialgebraic, and it is an analytic
   isomorphism on each open simplex. These claims have no Lean proof here, and the paper does not use them.
@@ -2212,13 +2720,14 @@ theorem NamelessShapes.Reflections.odd_group {d : ℕ} {V : Type} [Finite V] {v 
 
 **Informal statement** (printed text):
 
-> The simplest case is the interval $[0,1]$, or $[0,1)$. By Theorem B it is the shape space of no polytope with names. The proof of Theorem A(i) shows how it occurs without names. Write $[0,1)$ as $\{x:x\ge0,\ x<1\}$. The space with names is the parabola arc $\{(x,z):z^2=x,\ x<1\}$, an open interval. The group with two elements acts by $z\mapsto-z$. The polytope has exactly two automorphisms. For $d=4$ the matrix $\rho=\mathrm{diag}(-1,-1,1,1)$ takes the chosen realization $W(x,z)$ to $W(x,-z)$, and the vertices are permuted by the second automorphism. For $z\ne0$ these are two classes with names and one class without names. For $z=0$ the realization $W(0,0)$ has the symmetry $\rho$. The end point $0$ of $[0,1)$ is thus the class of a symmetric polytope.
+> The simplest case is the interval $[0,1]$, or $[0,1)$. By Theorem B it is the shape space of no polytope with names. The proof of Theorem A(i) shows how it occurs without names. Write $[0,1)$ as $\{x:x\ge0,\ x<1\}$. The space with names is the parabola arc $\{(x,z):z^2=x,\ x<1\}$, an open interval. The group with two elements acts by $z\mapsto-z$. The polytope has exactly two automorphisms. For $d=4$ the matrix $\rho=\mathrm{diag}(-1,-1,1,1)$, by which this proof represents the group, takes the chosen realization $W(x,z)$ to $W(x,-z)$, and the vertices are permuted by the second automorphism. For $z\ne0$ these are two classes with names and one class without names. For $z=0$ the realization $W(0,0)$ has the symmetry $\rho$. The end point $0$ of $[0,1)$ is thus the class of a symmetric polytope.
 >
 > The closed interval occurs in the same way (Figure 15). Write $[-1,1]$ as $\{x:1-x^2\ge0\}$. The space with names is the circle $x^2+z^2=1$, and both end points are classes of symmetric polytopes. The group with two elements can also act on the circle by $(x,z)\mapsto(-x,-z)$. By Theorem C this action occurs too. Then the space without names is again a circle, and no realization has a projective symmetry that moves a vertex.
 >
 > Two kinds of reflections must be kept apart. The map $(x,z)\mapsto(x,-z)$ is a reflection of the *space of shapes*. The matrix $\rho$, which acts on the *polytopes*, is a rotation of $\mathbb R^4$ and not a reflection. Condition (1.1) and Theorem E are about reflections of the second kind only.
 >
-> Caption of Figure 15: A circle becomes an interval. Theorem A(i) with the inequality $1-x^2\ge0$ gives a $4$-polytope with exactly two automorphisms. Its shape space with names is a circle (left). The second automorphism exchanges the upper and the lower half and fixes two classes, the black points. So the shape space without names is a closed interval (right), and its end points are the classes with a symmetric realization.
+> Caption of Figure 15: A circle becomes an interval. Theorem A(i) with the inequality $1-x^2\ge0$ gives a $4$-polytope with exactly two automorphisms, $1$ and $-1$. Its shape space with names is a circle (left). The second automorphism exchanges the upper half (solid) and the lower half (dashed), as the double arrows show. It fixes two classes, the black points on the dotted axis. So the shape space without names is a closed interval (right), and its end points are the classes with a symmetric realization.
+>
 
 **Status:** proved.
 
@@ -2768,6 +3277,7 @@ theorem NamelessShapes.Reflections.nine_attained :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- The introduction prints this theorem too, without a number and in the same words ("mirrors").
 - Reader: `mirror_compact_four` SAME as the first two sentences, `nine_attained` SAME as the last one.
 - "Projectively unique" is stated in both senses of the paper: each isomorphism of the face lattice to that of a polytope comes from a projective map, and the shape space with names has one point.
 - `triTri` is the product of the triangle `(0,0), (1,0), (0,1)` with itself. All triangles are affinely equivalent.
@@ -3154,6 +3664,283 @@ theorem NamelessShapes.KeptPolygon.kept_polygon {G : Type} [Group G] {S : Type} 
 - `Dih(n)` is `DihedralGroup n` of Mathlib, and `dact` is its action on the names: `r i` is `k ↦ k + i`, and the reflection `sr i` is `k ↦ -k - i`.
 - The last printed sentence has no clause of its own. It is the clause `th g ≠ 1`, because the vertices `e_k` are different and `n ≥ 3`.
 
+### 8.16, theorem
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $n\ge3$, let a finite group $G$ act by basic maps on a non-empty basic set $S$, and let $\theta\colon G\to\mathrm{Dih}(n)$ be a homomorphism. For $y\in S$ let $p(y)$ be a convex $n$-gon in the plane with the vertices $p_k(y)$, $k\in\mathbb Z/n$, in cyclic order. Suppose that $y\mapsto(p_k(y))_{k\in\mathbb Z/n}$ is a basic map from $S$ to $\mathbb R^{2n}$ and that for all $g\in G$ and $y\in S$ a projective map takes $p(y)$ to $p(gy)$ and each vertex $p_k(y)$ to $p_{\theta(g)k}(gy)$. Consider the following two conditions.
+>
+> (a) For each $N$ there are a $4$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$ with $\Theta(s(g)c)=g\,\Theta(c)$, and a list $e=(e_k)_{k\in\mathbb Z/n}$ of vertices of $P$ with $s(g)e_k=e_{\theta(g)k}$, such that in every realization $w$ of $P$ the list $e$ is a marked face with the shape $p(\Theta([w]))$.
+>
+> (b) There is a homomorphism $\chi\colon G\to\{1,-1\}$ such that $(\theta,\chi)$ is injective and such that each $g\ne1$ that fixes a point of $S$ has the following two properties: $\theta(g)\ne1$; and if $\theta(g)$ is a reflection of the $n$-gon, then $\chi(g)=-1$.
+>
+> Then (b) implies (a). If $S$ is compact, the two conditions are equivalent, and it is enough to have (a) for one $N\ge9$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.KeptExact.kept_if` (file `NamelessShapes/KeptExact.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.kept_if {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)}
+  [MulAction G ↑S] (hS : NamelessShapes.Challenge.IsBasic S) (ne : S.Nonempty)
+  (hG : NamelessShapes.Challenge.ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n) (th : G →* DihedralGroup n)
+  (p : ↑S → ZMod n → Fin 2 → ℝ)
+  (hp : NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (q : ZMod n × Fin 2) ↦ p y q.1 q.2)
+  (hF : ∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y))
+  (eqv :
+    ∀ (g : G) (y : ↑S),
+      NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g)))
+  (cd : NamelessShapes.KeptExact.Condition (↑S) th) (N : ℕ) : NamelessShapes.KeptExact.PreservedPolygon (↑S) th p N
+```
+
+```text
+'NamelessShapes.KeptExact.kept_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `ne`)
+  - `NamelessShapes.Challenge.ActsByBasicMaps G S` (named `hG`)
+  - `3 ≤ n` (named `hn`)
+  - `NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (q : ZMod n × Fin 2) ↦ p y q.1 q.2` (named `hp`)
+  - `∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y)` (named `hF`)
+  - `∀ (g : G) (y : ↑S), NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g))` (named `eqv`)
+  - `NamelessShapes.KeptExact.Condition (↑S) th` (named `cd`)
+
+**Lean theorem** `NamelessShapes.KeptExact.kept_iff` (file `NamelessShapes/KeptExact.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.kept_iff {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)}
+  [MulAction G ↑S] (hS : NamelessShapes.Challenge.IsBasic S) (ne : S.Nonempty) (cS : IsCompact S)
+  (hG : NamelessShapes.Challenge.ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n) (th : G →* DihedralGroup n)
+  (p : ↑S → ZMod n → Fin 2 → ℝ)
+  (hp : NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (q : ZMod n × Fin 2) ↦ p y q.1 q.2)
+  (hF : ∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y))
+  (eqv :
+    ∀ (g : G) (y : ↑S),
+      NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g))) :
+  ((∀ (N : ℕ), NamelessShapes.KeptExact.PreservedPolygon (↑S) th p N) ↔ NamelessShapes.KeptExact.Condition (↑S) th) ∧
+    ((∃ (N : ℕ), 9 ≤ N ∧ NamelessShapes.KeptExact.PreservedPolygon (↑S) th p N) ↔
+      NamelessShapes.KeptExact.Condition (↑S) th)
+```
+
+```text
+'NamelessShapes.KeptExact.kept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `ne`)
+  - `IsCompact S` (named `cS`)
+  - `NamelessShapes.Challenge.ActsByBasicMaps G S` (named `hG`)
+  - `3 ≤ n` (named `hn`)
+  - `NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (q : ZMod n × Fin 2) ↦ p y q.1 q.2` (named `hp`)
+  - `∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y)` (named `hF`)
+  - `∀ (g : G) (y : ↑S), NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g))` (named `eqv`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.ActsByBasicMaps`](VERIFY.md#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.IsBasicMap`](VERIFY.md#def-namelessshapes-challenge-isbasicmap), [`NamelessShapes.KeptPolygon.IsPolygon`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-ispolygon), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.KeptPolygon.dact`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-dact), [`NamelessShapes.KeptExact.Condition`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptexact-condition), [`NamelessShapes.KeptExact.PreservedPolygon`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptexact-preservedpolygon).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `kept_if` SAME, `kept_iff` SAME. `kept_if` is the clause "(b) implies (a)", for each `N` and for `S` compact or not; `kept_iff` has the two clauses for compact `S`.
+- `PreservedPolygon S th p N` is condition (a) for one number `N`, and `Condition S th` is condition (b).
+- `IsPolygon` and `dact` are those of Corollary 8.15: the points are the vertices of a convex polygon and each set `{k, k+1}` is an edge; the reflections of the `n`-gon are the elements `sr i`.
+- The hypothesis `hS` is printed; the Lean proof does not use it.
+- The Lean proof takes other weights than the print. The sentences after the proof (the exchange of the two facets and the example with two elements) have no theorem of their own.
+
+### 8.17, lemma
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $p(y)$, $y\in S$, be as in Theorem 8.16. There are convex $n$-gons $q(y)$ with the vertices $q_k(y)\in\mathbb R^2$, $k\in\mathbb Z/n$, whose coordinates are basic maps on $S$, such that $q(y)$ is projectively equivalent to $p(y)$, vertex by vertex, and
+> $$
+> q_{\theta(g)k}(gy)=t(\theta(g))\,q_k(y)\qquad(g\in G,\ k\in\mathbb Z/n,\ y\in S).
+> $$
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.KeptExact.normal_form` (file `NamelessShapes/KeptLemmas.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.normal_form {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)}
+  [MulAction G ↑S] (hG : NamelessShapes.Challenge.ActsByBasicMaps G S) {n : ℕ} (hn : 3 ≤ n)
+  (th : G →* DihedralGroup n) (p : ↑S → ZMod n → Fin 2 → ℝ)
+  (hp : NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (a : ZMod n × Fin 2) ↦ p y a.1 a.2)
+  (hF : ∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y))
+  (eqv :
+    ∀ (g : G) (y : ↑S),
+      NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g))) :
+  ∃ (t : DihedralGroup n → ↥(Matrix.orthogonalGroup (Fin 2) ℝ)) (q : ↑S → ZMod n → Fin 2 → ℝ),
+    (∀ (σ : DihedralGroup n) (k : ZMod n),
+        (↑(t σ)).mulVec (NamelessShapes.KeptExact.regPoint n k) =
+          NamelessShapes.KeptExact.regPoint n (((NamelessShapes.KeptPolygon.dact n) σ) k)) ∧
+      (NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (a : ZMod n × Fin 2) ↦ q y a.1 a.2) ∧
+        (∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (q y)) ∧
+          (∀ (y : ↑S), NamelessShapes.Challenge.IsProjIso (p y) (q y) (Equiv.refl (ZMod n))) ∧
+            ∀ (g : G) (k : ZMod n) (y : ↑S),
+              q (g • y) (((NamelessShapes.KeptPolygon.dact n) (th g)) k) = (↑(t (th g))).mulVec (q y k)
+```
+
+```text
+'NamelessShapes.KeptExact.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `Finite ν` (instance)
+  - `NamelessShapes.Challenge.ActsByBasicMaps G S` (named `hG`)
+  - `3 ≤ n` (named `hn`)
+  - `NamelessShapes.Challenge.IsBasicMap fun (y : ↑S) (a : ZMod n × Fin 2) ↦ p y a.1 a.2` (named `hp`)
+  - `∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (p y)` (named `hF`)
+  - `∀ (g : G) (y : ↑S), NamelessShapes.Challenge.IsProjIso (p y) (p (g • y)) ((NamelessShapes.KeptPolygon.dact n) (th g))` (named `eqv`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.ActsByBasicMaps`](VERIFY.md#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.IsBasicMap`](VERIFY.md#def-namelessshapes-challenge-isbasicmap), [`NamelessShapes.KeptPolygon.IsPolygon`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-ispolygon), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.KeptPolygon.dact`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-dact), [`NamelessShapes.KeptExact.regPoint`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptexact-regpoint).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `normal_form` STRONGER: `S` is any subset of `ℝ^ν` on which the group acts by basic maps; it need not be a basic set, and it can be empty. The rest agrees.
+- `regPoint n k` is the point `u_k = (cos 2πk/n, sin 2πk/n)`, and `t` is the map `σ ↦ t(σ) ∈ O(2)` with `t(σ) u_k = u_(σk)`; both are defined in the text before the lemma.
+- "As in Theorem 8.16" are the hypotheses `hG`, `hn`, `hp`, `hF`, `eqv`. That `S` is a basic set and not empty is not needed.
+- `IsProjIso (p y) (q y) (Equiv.refl _)` says "projectively equivalent, vertex by vertex". All coordinates of `q` together are one basic map.
+
+### 8.18, lemma
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> There is a $G$-carrier $X_y$ over $S$ with vertices $e_k$, $k\in\mathbb Z/n$, outside $V_0$ such that $ge_k=e_{\theta(g)k}$ and $(X_y)_{e_k}=(q_k(y),0,0)$, and with two facets $A$ and $B$ such that $A\cap B=\{e_k:k\in\mathbb Z/n\}$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.KeptExact.carrier_of_polygons` (file `NamelessShapes/KeptLemmas.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.carrier_of_polygons {G ν : Type} [Group G] [Finite G] {S : Set (ν → ℝ)} [MulAction G ↑S]
+  {n : ℕ} [NeZero n] (hn : 3 ≤ n) (th : G →* DihedralGroup n) (ch : G →* ℤˣ)
+  (hi : Function.Injective fun (g : G) ↦ (th g, ch g)) (q : ↑S → ZMod n → Fin 2 → ℝ)
+  (hq : ∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (q y))
+  (rq : ∀ (k : ZMod n) (i : Fin 2), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ q y k i)
+  (eq :
+    ∀ (g : G) (k : ZMod n) (y : ↑S),
+      q (g • y) (((NamelessShapes.KeptPolygon.dact n) (th g)) k) =
+        (NamelessShapes.KeptExact.turnM (th g)).mulVec (q y k)) :
+  ∃ (V : Type) (x : Fintype V) (pm : G →* Equiv.Perm V) (X : ↑S → V → Fin 4 → ℝ) (V0 : Set V) (e : ZMod n → V) (A :
+    Set V) (B : Set V),
+    PL.N1.GCarrier (PL.N2.isoM (NamelessShapes.KeptExact.rho.comp (th.prod ch))) S pm X V0 ∧
+      Function.Injective e ∧
+        (∀ (k : ZMod n), e k ∉ V0) ∧
+          (∀ (g : G) (k : ZMod n), (pm g) (e k) = e (((NamelessShapes.KeptPolygon.dact n) (th g)) k)) ∧
+            (∀ (y : ↑S) (k : ZMod n), X y (e k) = ![q y k 0, q y k 1, 0, 0]) ∧
+              (∀ (y : ↑S), NamelessShapes.Challenge.IsFacet (X y) A ∧ NamelessShapes.Challenge.IsFacet (X y) B) ∧
+                A ∩ B = Set.range e
+```
+
+```text
+'NamelessShapes.KeptExact.carrier_of_polygons' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite G` (instance)
+  - `NeZero n` (instance)
+  - `3 ≤ n` (named `hn`)
+  - `Function.Injective fun (g : G) ↦ (th g, ch g)` (named `hi`)
+  - `∀ (y : ↑S), NamelessShapes.KeptPolygon.IsPolygon n (q y)` (named `hq`)
+  - `∀ (k : ZMod n) (i : Fin 2), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ q y k i` (named `rq`)
+  - `∀ (g : G) (k : ZMod n) (y : ↑S), q (g • y) (((NamelessShapes.KeptPolygon.dact n) (th g)) k) = (NamelessShapes.KeptExact.turnM (th g)).mulVec (q y k)` (named `eq`)
+
+**Lean theorem** `NamelessShapes.KeptExact.alpha_apply` (file `NamelessShapes/KeptLemmas.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.alpha_apply {n : ℕ} [NeZero n] (σ : DihedralGroup n) (e : ℤˣ) (x : Fin 2 → ℝ) (a b : ℝ) :
+  (↑(NamelessShapes.KeptExact.rho (σ, e))).mulVec ![x 0, x 1, a, b] =
+    ![(NamelessShapes.KeptExact.turnM σ).mulVec x 0, (NamelessShapes.KeptExact.turnM σ).mulVec x 1,
+      if e = 1 then a else b, if e = 1 then b else a]
+```
+
+```text
+'NamelessShapes.KeptExact.alpha_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+
+**Definitions of the project:** [`NamelessShapes.KeptPolygon.IsPolygon`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-ispolygon), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.KeptPolygon.dact`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptpolygon-dact), [`NamelessShapes.KeptExact.turnM`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptexact-turnm), [`PL.N1.GCarrier`](VERIFY-DEFINITIONS.md#def-pl-n1-gcarrier), [`PL.N2.isoM`](VERIFY-DEFINITIONS.md#def-pl-n2-isom), [`NamelessShapes.KeptExact.rho`](VERIFY-DEFINITIONS.md#def-namelessshapes-keptexact-rho), [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challenge-isfacet).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `carrier_of_polygons` STRONGER: `S` is any subset of `ℝ^ν` with any action of the group, and of condition (b) only the clause that `(θ, χ)` is injective is used. `alpha_apply` SAME as the display before the lemma that defines `α(g)`.
+- The polygons `q(y)` are those of the text at this place: convex, with regular coordinates and with the equation of Lemma 8.17. `GCarrier` is the word "G-carrier", with the clauses (P1) to (P3) and (G1) to (G4), as in Lemma 3.4.
+- The group acts on `ℝ⁴` by `α(g)`: `alpha_apply` writes out `rho (θ(g), χ(g))`, which is `t(θ(g))` on the first two coordinates and keeps or exchanges the last two. `turnM σ` is the matrix of `t(σ)` (`turnM_u`, `turnM_orth`).
+- Of condition (b) only the clause that `(θ, χ)` is injective is needed here. That no reflection of the group fixes a point of `S` is `kept_nofix` in `KeptCarrier.lean`.
+- `S` is any set of points on which the coordinates of `q` are regular; the text has a closed set there.
+
+### 8.19, theorem
+
+**Informal statement** (printed text):
+
+Printed text (new in version 2 of the paper):
+
+> Let $P$ be a $d$-polytope, $d\ge1$, and let $s\in\operatorname{Aut}(P)$ be the automorphism by which an affine reflection permutes the vertices of some realization of $P$. Suppose that neither (i) nor (ii) of Theorem 8.1 holds for $s$. Let $\mathcal M(P)^s$ be the set of the classes that $s$ fixes. There is a homeomorphism $F$ from $\mathcal M(P)^s\times\mathbb R$ onto a closed subset of $\mathcal M(P)$ with
+> $$
+> F(c,0)=c,\qquad s\,F(c,t)=F(c,-t)\qquad(c\in\mathcal M(P)^s,\ t\in\mathbb R).
+> $$
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Reflections.reversed_lines_fixed` (file `NamelessShapes/ReversedLinesFixedShapes.lean`):
+
+```lean
+theorem NamelessShapes.Reflections.reversed_lines_fixed (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ)
+  (hv : NamelessShapes.Challenge.IsPolytope v) (w : NamelessShapes.Challenge.Realization v)
+  (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) (hT : NamelessShapes.Challenge.IsAffineReflection T) (s : Equiv.Perm V)
+  (hs : ∀ (a : V), T (↑w a) = ↑w (s a)) (hE : ¬NamelessShapes.Reflections.IsExchange v s) :
+  s ∈ NamelessShapes.Challenge.Aut v ∧
+    ∃ (F : ↑(NamelessShapes.Reflections.FixedShapes v s) × ℝ → NamelessShapes.Challenge.ShapeSpace v),
+      Topology.IsClosedEmbedding F ∧
+        (∀ (c : ↑(NamelessShapes.Reflections.FixedShapes v s)), F (c, 0) = ↑c) ∧
+          ∀ (c : ↑(NamelessShapes.Reflections.FixedShapes v s)) (t : ℝ)
+            (x x' : NamelessShapes.Challenge.Realization v),
+            NamelessShapes.Challenge.cls x = F (c, t) →
+              NamelessShapes.Challenge.IsRenamed s x x' → NamelessShapes.Challenge.cls x' = F (c, -t)
+```
+
+```text
+'NamelessShapes.Reflections.reversed_lines_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `NamelessShapes.Challenge.IsPolytope v` (named `hv`)
+  - `NamelessShapes.Challenge.IsAffineReflection T` (named `hT`)
+  - `∀ (a : V), T (↑w a) = ↑w (s a)` (named `hs`)
+  - `¬NamelessShapes.Reflections.IsExchange v s` (named `hE`)
+
+**Definitions of the project:** [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsAffineReflection`](VERIFY.md#def-namelessshapes-challenge-isaffinereflection), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Reflections.IsExchange`](VERIFY-DEFINITIONS.md#def-namelessshapes-reflections-isexchange), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Reflections.FixedShapes`](VERIFY-DEFINITIONS.md#def-namelessshapes-reflections-fixedshapes), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `reversed_lines_fixed` SAME.
+- The remark after the theorem has no Lean statement. It says that, for the map $F$ of the printed proof, the line $t\mapsto F([w],t)$ through the class of the given realization is the line $[w^{e^t}]$ of the proof of Theorem 8.13, up to the sign of $t$. The Lean theorem says that there is a map $F$ with the printed properties; it does not describe the map. The remark is not a part of the numbered statement.
+- `w` is the realization and `T` the affine reflection of the first sentence. That `s` is an automorphism is a part of the conclusion. `IsExchange v s` is "(i) or (ii) of Theorem 8.1", as in Theorem 8.13.
+- `FixedShapes v s` is the set of the classes that `s` fixes, with the topology of a subspace. A homeomorphism onto a closed subset is `Topology.IsClosedEmbedding`.
+- `d ≥ 1` is no hypothesis: it follows, because there is an affine reflection.
+- The last clause is "s F(c,t) = F(c,-t)": if `x` is a realization with the class `F (c, t)` and `x'` is `x` with the names changed by `s`, then the class of `x'` is `F (c, -t)`.
+
 ### text after Theorem E: the two alternatives are polar
 
 **Informal statement** (printed text):
@@ -3403,7 +4190,7 @@ theorem NamelessShapes.Remarks.infinitely_many {d : ℕ} (hd : 4 ≤ d) (G : Sub
 
 **Informal statement** (printed text):
 
-> So the loci of symmetric shapes can be prescribed. Let $Z\subseteq X$ be the set of zeros of a polynomial $f$ with rational coefficients, where $X$ is a non-empty basic set. We add the inequality $f^2\ge0$. It holds everywhere, so it does not change $X$, but by Corollary 6.3 the symmetric classes are those over its zeros. This gives a $4$-polytope with two automorphisms and $\mathcal M_0(P)\cong X$, whose classes over $Z$ are the symmetric ones. With the inequalities $f_i^2\ge0$ for $k$ polynomials $f_1,\dots,f_k$ we prescribe $k$ loci at the same time, for each dimension $d\ge\max(4,k+1)$. For example, let $X$ be the circle $x_1^2+x_2^2=1$. Take $f=1$, or the product of the polynomials $(x_1-p_1)^2+(x_2-p_2)^2$ for three rational points $p$ of $X$, or $f=0$. Then there are $4$-polytopes with two automorphisms and $\mathcal M_0(P)\cong X$ for which no class, exactly three classes, or all classes are symmetric.
+> So the loci of symmetric shapes can be prescribed. Let $Z\subseteq X$ be the set of zeros of a polynomial $f$ with rational coefficients, where $X$ is a non-empty basic set. We add the inequality $f^2\ge0$. It holds everywhere, so it does not change $X$, but by Corollary 6.3 the symmetric classes are those over its zeros. This gives a $4$-polytope with two automorphisms and $\mathcal M_0(P)\cong X$, whose classes over $Z$ are the symmetric ones. With the inequalities $f_i^2\ge0$ for $k$ polynomials $f_1,\dots,f_k$ we prescribe $k$ loci at the same time, for each dimension $d\ge\max(4,k+1)$. For example, let $X$ be the circle $x_1^2+x_2^2=1$. Take $f=1$, or the product of the polynomials $(x_1-p_1)^2+(x_2-p_2)^2$ for three rational points $p$ of $X$, or $f=0$. Then there are $4$-polytopes with two automorphisms and $\mathcal M_0(P)\cong X$ for which, in this order, no class, exactly three classes, or all classes are symmetric.
 
 **Status:** proved.
 
@@ -3493,11 +4280,11 @@ theorem NamelessShapes.Reflections.circle_examples (d : ℕ) (hd : 4 ≤ d) (N :
 - Reader: `prescribed_zero_sets` SAME as the words "for each dimension `d ≥ max(4, k+1)`".
 - Reader: `prescribed_zero_sets` SAME: `k` sets of zeros at the same time. `prescribed_zero_set` STRONGER: one polynomial, for each `d ≥ 4` and more than `N` vertices. `circle_examples` STRONGER in the same way: no class, exactly three classes, or all classes. It does not name the polynomials of the text; `prescribed_zero_set` gives them.
 
-### last sentence of the abstract
+### sentence of the abstract: actions of finite groups
 
 **Informal statement** (printed text):
 
-> Up to homeomorphism, every action of a finite group on one of these solution sets by polynomial maps with rational coefficients is the action of this automorphism group for some polytope.
+> Every action of a finite group by polynomial maps with rational coefficients on one of the above solution sets is, up to homeomorphism, the action of the automorphism group of some polytope on its realization space.
 
 **Status:** proved.
 
@@ -3536,7 +4323,7 @@ theorem NamelessShapes.Remarks.polynomial_action {G : Type} [Group G] [Finite G]
 
 - Reader: `polynomial_action` STRONGER: one polytope for each `d ≥ 4` with `d > |G|` and each `N`.
 - The Lean theorem says more: it holds for each `d ≥ 4` with `|G| < d` and for each `N`. The printed sentence says that one polytope exists.
-- "Is the action, up to homeomorphism" is: there is a homeomorphism from the shape space with names to `S` that takes the action of the group of automorphisms to the action of `G`.
+- The "realization space" of the abstract is the shape space with names. "Is, up to homeomorphism, the action" is: there is a homeomorphism from the shape space with names to `S` that takes the action of the group of automorphisms to the action of `G`.
 
 ### text after Theorem A
 
@@ -3769,7 +4556,7 @@ theorem NamelessShapes.Remarks.dimension_four_complex {ι : Type} [Fintype ι] (
 
 **Informal statement** (printed text):
 
-> For the $4$-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity. It exchanges opposite legs and fixes only the centre. Hence the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names.
+> For the $4$-polytope that the proof of Theorem A gives for the star with three legs, the shape space with names is a star with six legs (left). The polytope has one automorphism other than the identity, written $-1$. It exchanges opposite legs, which are drawn in one line style, and fixes only the centre. Hence the shape space without names is a star with three legs (right). The open circles are not in the spaces. By Theorem B the space on the right is the shape space of no polytope with names.
 
 **Status:** proved.
 
@@ -4197,7 +4984,7 @@ theorem NamelessShapes.Remarks.prescribed {V : Type} {d : ℕ} {v : V → Fin d 
 
 **Informal statement** (printed text):
 
-> The group $\{1,-1\}^k$ embeds in $O(k+1)$ without reflections, and this is the reason for the bound $d\ge k+1$. For (ii) it is therefore important to describe $|\mathcal K|-|\mathcal L|$ by few weak inequalities. The elementary symmetric functions need only $\dim\mathcal K$ of them.
+> The group $\{1,-1\}^k$ embeds in $O(k+1)$ without reflections, and this is the reason for the bound $d\ge k+1$. For (ii) it is therefore important to describe $|\mathcal K|-|\mathcal L|$ by few weak inequalities. [...] So the elementary symmetric functions of higher degree vanish there. Besides the sum, only those of the degrees $2,\dots,\dim\mathcal K+1$ remain. We require that these $\dim\mathcal K$ functions are non-negative. Together with the equations of $|\mathcal K|$, these inequalities can take the place of the conditions $x_i\ge0$.
 
 **Status:** proved.
 
@@ -4300,10 +5087,10 @@ theorem Short4.A.complex_system {ι : Type} [Fintype ι] (K L : Set (Finset ι))
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `complex_system` SAME as the last sentence. `dg_inj`, `dg_prod` and `sg_noref` each WEAKER than the sentence on the embedding: each is one step (the map is injective, the product of its signs is `1`, such a sign change is not a reflection). `signs_embed_explicit` has the whole sentence.
+- Reader: `complex_system` SAME as the sentence that version 1 had in the place of the last four: "The elementary symmetric functions need only $\dim\mathcal K$ of them." `dg_inj`, `dg_prod` and `sg_noref` each WEAKER than the sentence on the embedding: each is one step (the map is injective, the product of its signs is `1`, such a sign change is not a reflection). `signs_embed_explicit` has the whole sentence.
 - `signs_embed` is the first clause. `signs_embed_explicit` gives the diagonal map of the proof and each `O(n)` with `n ≥ k + 1`. That this is the reason for the bound is a comment, not a claim.
 - `dg_inj` alone says less: it is injective into the lists of signs, not into the isometries. `dg_prod` and `sg_noref` are the clauses that the product of all signs is `1` and that no such map is a reflection.
-- `complex_system` is the last sentence: `|K| - |L|` is given by equations, one strict inequality and `n` weak ones, where `n` bounds the dimension of `K`.
+- `complex_system` is what the last four sentences say together: `|K| - |L|` is given by equations, one strict inequality and `n` weak ones, where `n` bounds the dimension of `K`.
 
 ### Section 2.1, second paragraph
 
@@ -4444,6 +5231,73 @@ theorem NamelessShapes.Remarks.facet_form_unique {V : Type} {d : ℕ} {v : V →
 
 - A form is an affine function `b + ∑ a_k x_k`. "Non-negative" and "`0` exactly on this facet" are said of the vertices. This is the same, because the polytope is their convex hull.
 
+### Section 2.1: the classes without names and the action, in the definitions of Challenge.lean
+
+**Informal statement** (printed text):
+
+> They are *equivalent without names* if this holds after some bijection of the names, $A\hat w_a=c_a\hat w'_{\beta(a)}$. The sets of classes are $\mathcal M(P)$ and $\mathcal M_0(P)$, both with the quotient topology of $\mathrm{Real}(P)$. [...] It acts on $\mathrm{Real}(P)$ by $(\alpha w)_{\alpha(a)}=w_a$, and this induces an action on $\mathcal M(P)$ by homeomorphisms.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.DefinitionTies.topology_unlabeled` (file `NamelessShapes/DefinitionTies.lean`):
+
+```lean
+theorem NamelessShapes.DefinitionTies.topology_unlabeled {V : Type} {d : ℕ} (v : V → Fin d → ℝ) :
+  inferInstance =
+    TopologicalSpace.coinduced NamelessShapes.Challenge.cls₀
+      (TopologicalSpace.induced Subtype.val Pi.topologicalSpace)
+```
+
+```text
+'NamelessShapes.DefinitionTies.topology_unlabeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `NamelessShapes.DefinitionTies.same_class_unlabeled` (file `NamelessShapes/DefinitionTies.lean`):
+
+```lean
+theorem NamelessShapes.DefinitionTies.same_class_unlabeled {V : Type} {d : ℕ} {v : V → Fin d → ℝ}
+  (w w' : NamelessShapes.Challenge.Realization v) :
+  NamelessShapes.Challenge.cls₀ w = NamelessShapes.Challenge.cls₀ w' ↔
+    ∃ (σ : V ≃ V), NamelessShapes.Challenge.IsProjIso (↑w) (↑w') σ
+```
+
+```text
+'NamelessShapes.DefinitionTies.same_class_unlabeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `NamelessShapes.DefinitionTies.clause_is_printed` (file `NamelessShapes/DefinitionTies.lean`):
+
+```lean
+theorem NamelessShapes.DefinitionTies.clause_is_printed {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {G S : Type} [Group G]
+  [MulAction G S] (s : G ≃* ↥(PT4.Grp.combAut v)) (Θ : NamelessShapes.Challenge.ShapeSpace v → S) :
+  (∀ (g : G) (w w' : NamelessShapes.Challenge.Realization v),
+      NamelessShapes.Challenge.IsRenamed (↑(s g)) w w' →
+        Θ (NamelessShapes.Challenge.cls w') = g • Θ (NamelessShapes.Challenge.cls w)) ↔
+    ∀ (g : G) (c : PT4.G.Cls v), Θ (s g • c) = g • Θ c
+```
+
+```text
+'NamelessShapes.DefinitionTies.clause_is_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`PT4.Grp.combAut`](VERIFY-DEFINITIONS.md#def-pt4-grp-combaut), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`PT4.G.Cls`](VERIFY-DEFINITIONS.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY-DEFINITIONS.md#def-pl-n1-clsact).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper. They have no separate reading.
+- `topology_unlabeled`: the topology of `ShapeSpace₀ v` is the quotient topology of the subspace topology of the product topology on the lists of points. It is true by the definitions.
+- `same_class_unlabeled`: two realizations have the same class without names if and only if they are equivalent without names. So the quotient identifies no further points.
+- `clause_is_printed`: the clause of Theorems C and D that is written for realizations is the printed formula $\Theta(s(g)c)=g\,\Theta(c)$ for all classes $c$. It is `equivariant_iff` of `Solution.lean` in the words of `Challenge.lean`. `PT4.Grp.combAut v` and `PT4.G.Cls v` are the library names of `Aut v` and `ShapeSpace v`.
+
 ### Section 2.2, first paragraph
 
 **Informal statement** (printed text):
@@ -4490,6 +5344,56 @@ theorem NamelessShapes.Remarks.sqrt_isBasicMap :
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - One theorem for each sentence.
+
+### Section 2.2: the map e in the definition of a basic map
+
+**Informal statement** (printed text):
+
+> The map $e$ must record these choices continuously. We need this because we later replace $S$ by such a basic set (Section 3.2). The projection from this basic set to $S$ is then a homeomorphism. Its inverse adds to each point the values of $e$ and $f$; if a choice could jump, this inverse would not be continuous.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.DefinitionTies.graph_homeo` (file `NamelessShapes/DefinitionTies.lean`):
+
+```lean
+theorem NamelessShapes.DefinitionTies.graph_homeo {ν μ : Type} {S : Set (ν → ℝ)} {f : ↑S → μ → ℝ}
+  (h : NamelessShapes.Challenge.IsBasicMap f) :
+  ∃ (κ : Type) (_ : Finite κ) (e : ↑S → κ → ℝ) (B : Set (ν ⊕ κ ⊕ μ → ℝ)) (H : ↑S ≃ₜ ↑B),
+    Continuous e ∧
+      NamelessShapes.Challenge.IsBasic B ∧
+        (∀ (y : ↑S), ↑(H y) = Sum.elim (↑y) (Sum.elim (e y) (f y))) ∧
+          ∀ (b : ↑B), ↑(H.symm b) = fun (i : ν) ↦ ↑b (Sum.inl i)
+```
+
+```text
+'NamelessShapes.DefinitionTies.graph_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NamelessShapes.Challenge.IsBasicMap f` (named `h`)
+
+**Lean theorem** `NamelessShapes.DefinitionTies.abs_not_basic` (file `NamelessShapes/DefinitionTies.lean`):
+
+```lean
+theorem NamelessShapes.DefinitionTies.abs_not_basic :
+  ¬NamelessShapes.Challenge.IsBasicMap NamelessShapes.DefinitionTies.absMap
+```
+
+```text
+'NamelessShapes.DefinitionTies.abs_not_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`NamelessShapes.Challenge.IsBasicMap`](VERIFY.md#def-namelessshapes-challenge-isbasicmap), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.DefinitionTies.line`](VERIFY-DEFINITIONS.md#def-namelessshapes-definitionties-line), [`NamelessShapes.DefinitionTies.absMap`](VERIFY-DEFINITIONS.md#def-namelessshapes-definitionties-absmap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- These theorems test the definition `IsBasicMap` of `Challenge.lean`. They have no separate reading.
+- `graph_homeo`: for a basic map $f$ the map $y\mapsto(y,e(y),f(y))$ is a homeomorphism from $S$ onto a basic set, and its inverse is the projection.
+- `abs_not_basic`: the function $y\mapsto|y|$ on the line is continuous, but it is not a basic map. This is not a claim of the paper.
 
 ### text after Lemma 2.2
 
@@ -5205,7 +6109,7 @@ theorem NamelessShapes.SlopesAndTable.ends_and_epsilon {m n : ℕ} {G V : Type} 
 
 **Informal statement** (printed text):
 
-> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. These properties persist under sufficiently small changes of the vectors $a^r$. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near such vectors, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
+> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. [...] These properties persist under sufficiently small changes of the vectors $a^r$. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near such vectors, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
 >
 > $$\tag{3.5} a^{r_1}_{l,H}-2a^{r_2}_{l,H}+a^{r_3}_{l,H}\ne0\qquad\text{for all }H\supset l,$$
 >
@@ -6179,7 +7083,7 @@ theorem NamelessShapes.Remarks.cross_polytope_or_cube {V : Type} [Finite V] {d :
 
 **Informal statement** (printed text):
 
-> Let $H$ be the group of the elements that fix $y$ and preserve a given marked face. Then $H$ fixes a vector other than $0$, namely the vector from the centre of mass of the vertices of $W(y)$ to that of the vertices of the face. Indeed, $H$ permutes the vertices of $W(y)$ and those of the face, so it fixes both centres. They are different, because some affine function is $0$ on the face and positive at all other vertices. For example, $-1$ is not in $H$. If the face is a facet, only $1\in H$ fixes each vertex of it, because such an element fixes also the first centre, which is not in the hyperplane of the facet.
+> Let $H$ be the group of the elements that fix $y$ and preserve a given marked face. Then $H$ fixes a vector other than $0$, namely the vector from the centre of mass of the vertices of $W(y)$ to that of the vertices of the face. Indeed, $H$ permutes the vertices of $W(y)$ and those of the face, so it fixes both centres. They are different, because some affine function is $0$ on the face and positive at all other vertices. For example, $-1$ is not in $H$. If the face is a facet, only $1\in H$ fixes each vertex of it, because such an element fixes also the centre of mass of all vertices, which is not in the hyperplane of the facet.
 
 **Status:** proved.
 

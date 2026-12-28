@@ -9,7 +9,7 @@ import Library.Caps.Levels
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Written from the Lean proof. This is a step in the proof of projective uniqueness for the polytopes over two regular n-gons in Section 5 of "Infinitely many projectively unique polytopes in every dimension at least four".
+Written from the Lean proof. This is a step in the proof of projective uniqueness for the polytopes over two regular n-gons in Section 5 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization".
 
 Objects. Let n >= 10, h = 2 pi/n, and A(k) = cos(h/2) - cos(kh - h/2) for k in Z/n. E is a real vector space of dimension 5, V_i and U_j (i, j in Z/n) are vectors of E, and F_(t,r) (t, r in Z/n) are linear forms on E. Some cells (t, r) are called valid. The side condition for V says the following. (1) For a valid cell (t, r) the values F_(t,r)(V_i) are >= 0, with the value 0 exactly for t = i or t = i + 1, and the values F_(t,r)(U_j) are >= 0, with the value 0 exactly for r = j or r = j + 1. (2) For each j there is an i' such that there are two domino caps with the centres (i', j) and (i' + 3, j). (3) For each i there is a domino cap with the centre (i, j) for some j. (4) For each i there is a plus cap with the centre (i, j) for some j. A domino cap with the centre (i, j) is a vector W such that the cells (i-1, j), (i+2, j), (i, j+-1), (i+1, j+-1) are valid, and at the valid cells F_(t,r)(W) >= 0 with the value 0 exactly at these six cells. A plus cap is the same with the six cells (i-2, j), (i+2, j), (i-1, j+-1), (i+1, j+-1). The side condition for U is the same with the columns and the rows exchanged.
 

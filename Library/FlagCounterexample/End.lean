@@ -9,7 +9,7 @@ import Library.FlagCounterexample.Gadget
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Lemma 12.2 (the parts that the uniqueness proof uses), the end of the proof of Lemma 12.3, and Proposition 12.6 (projective uniqueness) of "Infinitely many projectively unique polytopes in every dimension at least four".
+Printed: Lemma 12.2 (the parts that the uniqueness proof uses), the end of the proof of Lemma 12.3, and Proposition 12.6 (projective uniqueness) of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization".
 
 The six caps. For kappa = 0..5 (in the paper R1, R2, R3, R4, W1, W2) let P_kappa(x, z) = al x^2 + be z^2 + p x + q z + s with the integer coefficients (al, be, p, q, s) = (17, 78, 201, -612, 1444), (19, 81, 39, -1047, 3212), (7, 8, -41, 30, 52), (18, 5, 84, 19, 66), (120, 289, -240, -1141, 12), (40, 21, 0, -105, -4). Pz is this function on integers with integer values and Pr the same on real numbers; they agree on integers (Pr_int). al and be are positive in all six rows (co_pos). mk(kappa, x0, z0) is the cap P_kappa(x - x0, z - z0), written as al (x - c)^2 + be (z - d)^2 - rho by completing the squares; mk_vec lists its coefficients in the basis 1, x, x^2, z, z^2, which one gets by expanding P_kappa(x - x0, z - z0).
 

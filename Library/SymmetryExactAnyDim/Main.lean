@@ -69,7 +69,7 @@ def ConditionNeeded : Prop :=
     ∃ (G : Type) (_ : Group G) (_ : Finite G) (ρ : G →* (Ed 4 ≃ₗᵢ[ℝ] Ed 4)) (S : Set (Unit → ℝ)) (_ : MulAction G S),
       Function.Injective ρ ∧ Basic S ∧ S.Nonempty ∧ (∀ g : G, PT4.Equi.BasicMap (S := S) fun y => ((g • y : S) : Unit → ℝ)) ∧ ¬ SymPoly ρ S 9
 
-/-- THE THEOREM OF THE ROW: prescribed symmetry group and class space in every dimension d >= 4, with the exact group; the three statements in one conjunction -/
+/-- THE MAIN THEOREM OF THIS FILE: prescribed symmetry group and class space in every dimension d >= 4, with the exact group; the three statements in one conjunction -/
 theorem exact_any_dim : ExactGroup ∧ HypothesesMet ∧ ConditionNeeded :=
   ⟨fun d hd G _ _ ρ hρ ν _ S _ a b c e N => sym_all d hd G ρ hρ ν S a b c e N,
    met,

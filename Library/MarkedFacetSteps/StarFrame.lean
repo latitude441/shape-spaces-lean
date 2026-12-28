@@ -13,7 +13,7 @@ good_near. A family at distance < ε/2 from the second star is at distance < ε/
 
 good_image. Carry the family back by the inverse bijection and the inverse factors, take the hosts, and carry them forward; matrices and factors are rational and do not depend on y, so regular coordinates stay regular.
 
-corner_many. (Library, `tab_open`.) Library.MarkedFacetSteps.WindowStart with a^r = (10 - x_r, 1 + x_r^2, 1, .., 1) with different numbers x_r in (0,1]; at z = (2 x_r, 1, .., 1) the vector a^r alone gives the least value, so each inequality gives a facet, also after a small change. The conditions for a simple T and for (B) are that finitely many determinants, not identically 0, do not vanish; they hold on an open dense set. So the lists with all properties contain a non-empty open set, and this contains a rational list. No induction on R is needed.
+corner_many. (Library, `tab_open`.) Start with a^r = (10 - x_r, 1 + x_r^2, 1, .., 1) with different numbers x_r in (0,1]; at z = (2 x_r, 1, .., 1) the vector a^r alone gives the least value, so each inequality gives a facet, also after a small change. The conditions for a simple T and for (B) are that finitely many determinants, not identically 0, do not vanish; they hold on an open dense set. So the lists with all properties contain a non-empty open set, and this contains a rational list. No induction on R is needed.
 
 frame_bracket. Modulo the span of the H_s the form E^r is -ε(1 + κ η_r θ). So [E^r, E^r'] = ε² κ (η_r' - η_r) det(H_1, .., H_D, 1, θ), and the last determinant is not 0, because 1 and θ are independent on the line through v and w.
 
@@ -149,7 +149,7 @@ theorem cornerOK_of_tab {D : ℕ} (hD : 2 ≤ D) {μ : Type} [Fintype μ] {η : 
   B := h.dt
 
 /-- SOURCE. st:corner: there are rational vectors a^1..a^R in R^D with positive entries with (A) and (B), and all lists of vectors near them have the same properties.
-HAND PROOF. (Library, `tab_open`.) Library.MarkedFacetSteps.WindowStart with a^r = (10 - x_r, 1 + x_r^2, 1, .., 1) with different numbers x_r in (0,1]; at z = (2 x_r, 1, .., 1) the vector a^r alone gives the least value, so each inequality gives a facet, also after a small change.
+HAND PROOF. (Library, `tab_open`.) Start with a^r = (10 - x_r, 1 + x_r^2, 1, .., 1) with different numbers x_r in (0,1]; at z = (2 x_r, 1, .., 1) the vector a^r alone gives the least value, so each inequality gives a facet, also after a small change.
 The conditions for a simple T and for (B) are that finitely many determinants, not identically 0, do not vanish; they hold on an open dense set. So the lists with all properties contain a non-empty open set, and this contains a rational list. No induction on R is needed.
 FIDELITY. R = 3 + |μ| is any number ≥ 3 (the paper has R = n + 4, that is |μ| = n + 1); D ≥ 2 (the paper has D ≥ 3). "Simple" and "facet" are written out in `CornerOK`. The proof is not the induction of the paper. -/
 theorem corner_many (D : ℕ) (hD : 2 ≤ D) (μ : Type) [Fintype μ] : ∃ a : Fin 3 ⊕ μ → Fin D → ℚ, ∃ δ : ℝ, 0 < δ ∧

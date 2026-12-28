@@ -1,8 +1,8 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v1`.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2`.
 
-The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
+The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the paper, and for standard notions with the usual definition from general knowledge (no book page was opened), and gives examples on which you can test them.
 
 ### File `NamelessShapes/Challenge.lean`
 
@@ -3954,6 +3954,29 @@ fun (d : ℕ) ↦
 
 Uses: [`PT4.Grp.combAut`](#def-pt4-grp-combaut), [`PT4.Equi.BasicMap`](#def-pt4-equi-basicmap), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.Abs.Ed`](#def-pt4-abs-ed), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Syd.Geo`](#def-pt4-syd-geo), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
+### File `Library/NamelessSpaces/SetupExists.lean`
+
+<a id="def-pl-n2-isom"></a>
+**`PL.N2.isoM`** (line 53). The matrices as isometries of the Euclidean space.
+
+```lean
+def PL.N2.isoM : {m : ℕ} →
+  {G : Type} →
+    [inst : Group G] →
+      (G →* ↥(Matrix.orthogonalGroup (Fin (m + 1)) ℝ)) → G →* PT4.Abs.Ed (m + 1) ≃ₗᵢ[ℝ] PT4.Abs.Ed (m + 1) :=
+fun {m : ℕ} {G : Type} [Group G] (ρ : G →* ↥(Matrix.orthogonalGroup (Fin (m + 1)) ℝ)) ↦
+  {
+    toFun := fun (g : G) ↦
+      { toFun := fun (x : PT4.Abs.Ed (m + 1)) ↦ PT4.Syd.pE ((↑(ρ g)).mulVec x.ofLp),
+        map_add' := PL.N2.isoM._proof_1 ρ g, map_smul' := PL.N2.isoM._proof_2 ρ g,
+        invFun := fun (x : PT4.Abs.Ed (m + 1)) ↦ PT4.Syd.pE ((↑(ρ g⁻¹)).mulVec x.ofLp),
+        left_inv := PL.N2.isoM._proof_3 ρ g, right_inv := PL.N2.isoM._proof_4 ρ g,
+        norm_map' := PL.N2.isoM._proof_5 ρ g },
+    map_one' := PL.N2.isoM._proof_11 ρ, map_mul' := PL.N2.isoM._proof_17 ρ }
+```
+
+Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed), [`PT4.Syd.pE`](#def-pt4-syd-pe).
+
 ### File `Library/NamelessSpaces/StarOwn.lean`
 
 <a id="def-pl-n2-st-fservedx"></a>
@@ -5874,6 +5897,26 @@ fun {D : ℕ} {ι : Type} (a : ι → Fin D → ℝ) ↦
 
 Uses: [`NamelessShapes.CutVectors.Tight`](#def-namelessshapes-cutvectors-tight), [`NamelessShapes.CutVectors.cutPolyhedron`](#def-namelessshapes-cutvectors-cutpolyhedron).
 
+### File `NamelessShapes/DefinitionTies.lean`
+
+<a id="def-namelessshapes-definitionties-line"></a>
+**`NamelessShapes.DefinitionTies.line`** (line 72). The real line, as a set of points with one coordinate.
+
+```lean
+@[reducible] def NamelessShapes.DefinitionTies.line : Set (Fin 1 → ℝ) :=
+Set.univ
+```
+
+<a id="def-namelessshapes-definitionties-absmap"></a>
+**`NamelessShapes.DefinitionTies.absMap`** (line 75). The absolute value on the line.
+
+```lean
+def NamelessShapes.DefinitionTies.absMap : ↑NamelessShapes.DefinitionTies.line → Fin 1 → ℝ :=
+fun (y : ↑NamelessShapes.DefinitionTies.line) (x : Fin 1) ↦ |↑y 0|
+```
+
+Uses: [`NamelessShapes.DefinitionTies.line`](#def-namelessshapes-definitionties-line).
+
 ### File `NamelessShapes/ExampleInterval.lean`
 
 <a id="def-namelessshapes-examples-arc"></a>
@@ -6048,6 +6091,36 @@ def NamelessShapes.Examples.Example_6_2 : Prop :=
 ```
 
 Uses: [`NamelessShapes.Challenge.IsSemialgebraic`](VERIFY.md#def-namelessshapes-challenge-issemialgebraic), [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRealSemialgebraic`](#def-namelessshapes-challenge-isrealsemialgebraic), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Examples.triangleWithCorner`](#def-namelessshapes-examples-trianglewithcorner), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Examples.corner`](#def-namelessshapes-examples-corner), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
+
+### File `NamelessShapes/Fields/HyperplaneElements.lean`
+
+<a id="def-namelessshapes-fields-fixeshyperplane"></a>
+**`NamelessShapes.Fields.FixesHyperplane`** (line 27). A linear bijection A of R^d, not the identity, that fixes each point of a hyperplane through 0: the hyperplane is the set of the zeros of the linear form with the coefficients a, a ≠ 0.
+
+```lean
+def NamelessShapes.Fields.FixesHyperplane : {d : ℕ} → ((Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) → Prop :=
+fun {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) ↦
+  A ≠ 1 ∧ ∃ (a : Fin d → ℝ), a ≠ 0 ∧ ∀ (x : Fin d → ℝ), ∑ k : Fin d, a k * x k = 0 → A x = x
+```
+
+### File `NamelessShapes/Fields/TheoremF.lean`
+
+<a id="def-namelessshapes-fields-isregularofrealization"></a>
+**`NamelessShapes.Fields.IsRegularOfRealization`** (line 38). `f w` is a regular function of the realization `w` of `v`: one quotient of two polynomials with rational coefficients in the coordinates of `w` whose denominator has no zero on the realizations.
+
+```lean
+def NamelessShapes.Fields.IsRegularOfRealization : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (NamelessShapes.Challenge.Realization v → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (f : NamelessShapes.Challenge.Realization v → ℝ) ↦
+  ∃ (p : MvPolynomial (V × Fin d) ℚ) (q : MvPolynomial (V × Fin d) ℚ),
+    ∀ (w : NamelessShapes.Challenge.Realization v),
+      (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q ≠ 0 ∧
+        f w =
+          (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) p /
+            (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 ### File `NamelessShapes/FigureOne.lean`
 
@@ -6412,6 +6485,102 @@ fun {d : ℕ} (G : Subgroup (NamelessShapes.Challenge.O d)) {V : Type} (v : V �
 
 Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Remarks.ProjectivelyUnique`](#def-namelessshapes-remarks-projectivelyunique), [`NamelessShapes.Challenge.O`](VERIFY.md#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.point`](VERIFY.md#def-namelessshapes-challenge-point).
 
+### File `NamelessShapes/KeptCarrier.lean`
+
+<a id="def-namelessshapes-keptexact-cu"></a>
+**`NamelessShapes.KeptExact.cu`** (line 41). The number `cos(2πk/n)`: the real part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
+
+```lean
+def NamelessShapes.KeptExact.cu : {n : ℕ} → [NeZero n] → ZMod n → ℝ :=
+fun {n : ℕ} [NeZero n] (k : ZMod n) ↦ (↑(ZMod.toCircle k)).re
+```
+
+<a id="def-namelessshapes-keptexact-su"></a>
+**`NamelessShapes.KeptExact.su`** (line 42). The number `sin(2πk/n)`: the imaginary part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
+
+```lean
+def NamelessShapes.KeptExact.su : {n : ℕ} → [NeZero n] → ZMod n → ℝ :=
+fun {n : ℕ} [NeZero n] (k : ZMod n) ↦ (↑(ZMod.toCircle k)).im
+```
+
+<a id="def-namelessshapes-keptexact-bm"></a>
+**`NamelessShapes.KeptExact.BM`** (line 63). The `4 × 4` matrix with the block `(a, b; c, d)` on the first two coordinates and the block `(p, q; q, p)` on the last two.
+
+```lean
+def NamelessShapes.KeptExact.BM : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ :=
+fun (a b c d p q : ℝ) ↦ !![a, b, 0, 0; c, d, 0, 0; 0, 0, p, q; 0, 0, q, p]
+```
+
+<a id="def-namelessshapes-keptexact-tt"></a>
+**`NamelessShapes.KeptExact.tt`** (line 86). The matrix of a pair `(σ, e)` of a symmetry of the regular `n`-gon and a sign: `t(σ)` on the first two coordinates; the last two coordinates are kept for `e = 1` and exchanged for `e = -1`.
+
+```lean
+def NamelessShapes.KeptExact.tt : {n : ℕ} → [NeZero n] → DihedralGroup n × ℤˣ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ :=
+fun {n : ℕ} [NeZero n] (x : DihedralGroup n × ℤˣ) ↦
+  match x with
+  | (DihedralGroup.r i, e) =>
+    NamelessShapes.KeptExact.BM (NamelessShapes.KeptExact.cu i) (-NamelessShapes.KeptExact.su i)
+      (NamelessShapes.KeptExact.su i) (NamelessShapes.KeptExact.cu i) (NamelessShapes.KeptExact.sa e)
+      (NamelessShapes.KeptExact.sb e)
+  | (DihedralGroup.sr i, e) =>
+    NamelessShapes.KeptExact.BM (NamelessShapes.KeptExact.cu i) (-NamelessShapes.KeptExact.su i)
+      (-NamelessShapes.KeptExact.su i) (-NamelessShapes.KeptExact.cu i) (NamelessShapes.KeptExact.sa e)
+      (NamelessShapes.KeptExact.sb e)
+```
+
+Uses: [`NamelessShapes.KeptExact.su`](#def-namelessshapes-keptexact-su), [`NamelessShapes.KeptExact.cu`](#def-namelessshapes-keptexact-cu), [`NamelessShapes.KeptExact.sa`](#def-namelessshapes-keptexact-sa), [`NamelessShapes.KeptExact.sb`](#def-namelessshapes-keptexact-sb), [`NamelessShapes.KeptExact.BM`](#def-namelessshapes-keptexact-bm).
+
+<a id="def-namelessshapes-keptexact-rho"></a>
+**`NamelessShapes.KeptExact.rho`** (line 119). The group `Dih(n) × {1, -1}` as orthogonal matrices.
+
+```lean
+def NamelessShapes.KeptExact.rho : {n : ℕ} →
+  [NeZero n] → DihedralGroup n × ℤˣ →* ↥(Matrix.orthogonalGroup (Fin (3 + 1)) ℝ) :=
+fun {n : ℕ} [NeZero n] ↦
+  { toFun := fun (w : DihedralGroup n × ℤˣ) ↦ ⟨NamelessShapes.KeptExact.tt w, NamelessShapes.KeptExact.tt_orth w⟩,
+    map_one' := NamelessShapes.KeptExact.rho._proof_2, map_mul' := NamelessShapes.KeptExact.rho._proof_4 }
+```
+
+Uses: [`NamelessShapes.KeptExact.tt`](#def-namelessshapes-keptexact-tt).
+
+### File `NamelessShapes/KeptExact.lean`
+
+<a id="def-namelessshapes-keptexact-preservedpolygon"></a>
+**`NamelessShapes.KeptExact.PreservedPolygon`** (line 135). **Condition (a) for one number `N`.** There is a 4-polytope `P` with more than `N` vertices, an isomorphism `s` from `G` to `Aut(P)`, a homeomorphism `Θ` from the shape space with names of `P` to `S` with `Θ(s(g) c) = g Θ(c)`, and a list `e_k` (`k` in `ℤ/n`) of `n` different vertices of `P` with `s(g) e_k = e_(θ(g) k)`, such that in each realization `w` of `P` the points `w(e_k)` are the vertices of one face, and this face is projectively equivalent to `p(Θ[w])` with the names.
+
+```lean
+def NamelessShapes.KeptExact.PreservedPolygon : {G : Type} →
+  [inst : Group G] →
+    (S : Type) →
+      [TopologicalSpace S] → [MulAction G S] → {n : ℕ} → (G →* DihedralGroup n) → (S → ZMod n → Fin 2 → ℝ) → ℕ → Prop :=
+fun {G : Type} [Group G] (S : Type) [TopologicalSpace S] [MulAction G S] {n : ℕ} (th : G →* DihedralGroup n)
+    (p : S → ZMod n → Fin 2 → ℝ) (N : ℕ) ↦
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)) (Θ :
+    NamelessShapes.Challenge.ShapeSpace v ≃ₜ S) (e : ZMod n → V),
+    N < Fintype.card V ∧
+      NamelessShapes.Challenge.IsPolytope v ∧
+        (∀ (g : G) (w w' : NamelessShapes.Challenge.Realization v),
+            NamelessShapes.Challenge.IsRenamed (↑(s g)) w w' →
+              Θ (NamelessShapes.Challenge.cls w') = g • Θ (NamelessShapes.Challenge.cls w)) ∧
+          (∀ (g : G) (k : ZMod n), ↑(s g) (e k) = e (((NamelessShapes.KeptPolygon.dact n) (th g)) k)) ∧
+            ∀ (w : NamelessShapes.Challenge.Realization v),
+              NamelessShapes.Challenge.IsMarkedFace (p (Θ (NamelessShapes.Challenge.cls w))) (↑w) e
+```
+
+Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.KeptPolygon.dact`](#def-namelessshapes-keptpolygon-dact).
+
+<a id="def-namelessshapes-keptexact-condition"></a>
+**`NamelessShapes.KeptExact.Condition`** (line 142). **Condition (b).** There is a homomorphism `χ : G → {1, -1}` such that `(θ, χ)` is injective and each `g ≠ 1` that fixes a point of `S` has `θ(g) ≠ 1`, and `χ(g) = -1` if `θ(g)` is a reflection of the `n`-gon.
+
+```lean
+def NamelessShapes.KeptExact.Condition : {G : Type} →
+  [inst : Group G] → (S : Type) → [MulAction G S] → {n : ℕ} → (G →* DihedralGroup n) → Prop :=
+fun {G : Type} [Group G] (S : Type) [MulAction G S] {n : ℕ} (th : G →* DihedralGroup n) ↦
+  ∃ (χ : G →* ℤˣ),
+    (Function.Injective fun (g : G) ↦ (th g, χ g)) ∧
+      ∀ (g : G), g ≠ 1 → ∀ (y : S), g • y = y → th g ≠ 1 ∧ ∀ (i : ZMod n), th g = DihedralGroup.sr i → χ g = -1
+```
+
 ### File `NamelessShapes/KeptFaceCentres.lean`
 
 <a id="def-namelessshapes-reflections-centre"></a>
@@ -6423,6 +6592,33 @@ fun {V : Type} {d : ℕ} (w : V → Fin d → ℝ) (Z : Finset V) ↦ (↑Z.card
 ```
 
 Uses: [`NamelessShapes.Challenge.point`](VERIFY.md#def-namelessshapes-challenge-point).
+
+### File `NamelessShapes/KeptLemmas.lean`
+
+<a id="def-namelessshapes-keptexact-regpoint"></a>
+**`NamelessShapes.KeptExact.regPoint`** (line 121). The point `u_k = (cos 2πk/n, sin 2πk/n)`, a vertex of the regular `n`-gon.
+
+```lean
+def NamelessShapes.KeptExact.regPoint : (n : ℕ) → ZMod n → Fin 2 → ℝ :=
+fun (n : ℕ) (k : ZMod n) ↦ ![Real.cos (2 * Real.pi * ↑k.val / ↑n), Real.sin (2 * Real.pi * ↑k.val / ↑n)]
+```
+
+<a id="def-namelessshapes-keptexact-turnm"></a>
+**`NamelessShapes.KeptExact.turnM`** (line 132). The matrix of the isometry `t(σ)`.
+
+```lean
+def NamelessShapes.KeptExact.turnM : {n : ℕ} → [NeZero n] → DihedralGroup n → Matrix (Fin 2) (Fin 2) ℝ :=
+fun {n : ℕ} [NeZero n] (x : DihedralGroup n) ↦
+  match x with
+  | DihedralGroup.r i =>
+    !![NamelessShapes.KeptExact.cu i, -NamelessShapes.KeptExact.su i;
+      NamelessShapes.KeptExact.su i, NamelessShapes.KeptExact.cu i]
+  | DihedralGroup.sr i =>
+    !![NamelessShapes.KeptExact.cu i, -NamelessShapes.KeptExact.su i;
+      -NamelessShapes.KeptExact.su i, -NamelessShapes.KeptExact.cu i]
+```
+
+Uses: [`NamelessShapes.KeptExact.su`](#def-namelessshapes-keptexact-su), [`NamelessShapes.KeptExact.cu`](#def-namelessshapes-keptexact-cu).
 
 ### File `NamelessShapes/KeptPolygon.lean`
 
@@ -6450,6 +6646,24 @@ fun (n : ℕ) (F : ZMod n → Fin 2 → ℝ) ↦
 ```
 
 Uses: [`NamelessShapes.Challenge.IsFace`](VERIFY.md#def-namelessshapes-challenge-isface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
+
+### File `NamelessShapes/KeptTable.lean`
+
+<a id="def-namelessshapes-keptexact-sa"></a>
+**`NamelessShapes.KeptExact.sa`** (line 40). The number `1` for the sign `1` and `0` for the sign `-1`.
+
+```lean
+def NamelessShapes.KeptExact.sa : ℤˣ → ℝ :=
+fun (e : ℤˣ) ↦ if e = 1 then 1 else 0
+```
+
+<a id="def-namelessshapes-keptexact-sb"></a>
+**`NamelessShapes.KeptExact.sb`** (line 41). The number `0` for the sign `1` and `1` for the sign `-1`.
+
+```lean
+def NamelessShapes.KeptExact.sb : ℤˣ → ℝ :=
+fun (e : ℤˣ) ↦ if e = 1 then 0 else 1
+```
 
 ### File `NamelessShapes/LargeLayoutHosts.lean`
 
@@ -6715,6 +6929,232 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {E0 H0 : Fins
 
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`NamelessShapes.PolytopeIsUnion.hostForm`](#def-namelessshapes-polytopeisunion-hostform), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.IN`](#def-pl-n2-in), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
+### File `NamelessShapes/PrintedStatements.lean`
+
+<a id="def-namelessshapes-challenge-islinearreflection"></a>
+**`NamelessShapes.Challenge.IsLinearReflection`** (line 101). The word "reflection" of Section 4.3, for a finite group of matrices that need not be orthogonal: a linear bijection `A` of `ℝ^d`, not the identity, that fixes each point of a hyperplane through `0`.
+
+```lean
+def NamelessShapes.Challenge.IsLinearReflection : {d : ℕ} → ((Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) → Prop :=
+fun {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) ↦
+  A ≠ 1 ∧ ∃ (a : Fin d → ℝ), a ≠ 0 ∧ ∀ (x : Fin d → ℝ), ∑ k : Fin d, a k * x k = 0 → A x = x
+```
+
+<a id="def-namelessshapes-challenge-isregularinrealization"></a>
+**`NamelessShapes.Challenge.IsRegularInRealization`** (line 106). "Regular in the coordinates of the realization": the function `f` is on all realizations of `v` one quotient of two polynomials with rational coefficients in the coordinates of the realization, and the denominator has no zero there.
+
+```lean
+def NamelessShapes.Challenge.IsRegularInRealization : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (NamelessShapes.Challenge.Realization v → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (f : NamelessShapes.Challenge.Realization v → ℝ) ↦
+  ∃ (p : MvPolynomial (V × Fin d) ℚ) (q : MvPolynomial (V × Fin d) ℚ),
+    ∀ (w : NamelessShapes.Challenge.Realization v),
+      (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q ≠ 0 ∧
+        f w =
+          (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) p /
+            (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
+
+<a id="def-namelessshapes-challenge-isregularinbothdirections"></a>
+**`NamelessShapes.Challenge.IsRegularInBothDirections`** (line 112). "Regular in both directions": the coordinates of `Θ([w])` are regular in the coordinates of the realization `w`, and there are realizations `W(y)` in the classes `Θ⁻¹(y)` whose coordinates are regular functions of `y ∈ S`.
+
+```lean
+def NamelessShapes.Challenge.IsRegularInBothDirections : {V ν : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S → Prop :=
+fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S) ↦
+  (∀ (k : ν),
+      NamelessShapes.Challenge.IsRegularInRealization v fun (w : NamelessShapes.Challenge.Realization v) ↦
+        ↑(Θ (NamelessShapes.Challenge.cls w)) k) ∧
+    ∃ (W : ↑S → NamelessShapes.Challenge.Realization v),
+      (∀ (y : ↑S), NamelessShapes.Challenge.cls (W y) = Θ.symm y) ∧
+        ∀ (a : V) (k : Fin d), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(W y) a k
+```
+
+Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsRegularInRealization`](#def-namelessshapes-challenge-isregularinrealization), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
+
+<a id="def-namelessshapes-challenge-hasleastfield"></a>
+**`NamelessShapes.Challenge.HasLeastField`** (line 117). "The least field of realization `K`": for each subfield `L` of `ℝ` there is a realization with all coordinates in `L` if and only if `K ⊆ L`.
+
+```lean
+def NamelessShapes.Challenge.HasLeastField : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subfield ℝ → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (K : Subfield ℝ) ↦
+  ∀ (L : Subfield ℝ), (∃ (w : NamelessShapes.Challenge.Realization v), ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔ K ≤ L
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
+
+<a id="def-namelessshapes-challenge-theorem-4-3-printed"></a>
+**`NamelessShapes.Challenge.Theorem_4_3_printed`** (line 121). **Theorem 4.3, as printed.** "Let `d ≥ 4`, let `K = ℚ(κ₁)` be a real number field, and let `G` be a finite subgroup of `GL_d(K)`.
+
+```lean
+def NamelessShapes.Challenge.Theorem_4_3_printed : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (G : Type) [inst : Group G] [Finite G] (κ : ℝ),
+      IsAlgebraic ℚ κ →
+        ∀ (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ),
+          Function.Injective ⇑A →
+            (∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ ℚ⟮κ⟯) →
+              ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [inst_3 : MulAction G ↑S],
+                NamelessShapes.Challenge.IsBasic S →
+                  S.Nonempty →
+                    (∀ (g : G) (k : ν), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(g • y) k) →
+                      (∀ (g : G), NamelessShapes.Challenge.IsLinearReflection (A g) → ∀ (y : ↑S), g • y ≠ y) →
+                        ∀ (J : Type) [Finite J] [inst_5 : MulAction G J],
+                          (∀ (h : G) (j : J), h • j = j → h = 1) →
+                            ∀ (I : J → Type) [∀ (j : J), Finite (I j)] (r : J → ℕ) (φ : (j : J) → I j → Fin (r j) → ℝ),
+                              (∀ (j : J), r j < d) →
+                                (∀ (j : J), NamelessShapes.Challenge.IsPolytope (φ j)) →
+                                  ∀ (F : (j : J) → ↑S → NamelessShapes.Challenge.Realization (φ j)),
+                                    (∀ (j : J) (i : I j) (a : Fin (r j)),
+                                        NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(F j y) i a) →
+                                      ∀ (eI : ∀ (h : G) (j : J), I (h • j) = I j)
+                                        (er : ∀ (h : G) (j : J), r (h • j) = r j),
+                                        (∀ (h : G) (j : J) (i : I (h • j)) (a : Fin (r (h • j))),
+                                            φ (h • j) i a = φ j (cast (eI h j) i) (Fin.cast (er h j) a)) →
+                                          (∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))),
+                                              ↑(F (h • j) (h • y)) i a =
+                                                ↑(F j y) (cast (eI h j) i) (Fin.cast (er h j) a)) →
+                                            ∀ (N : ℕ),
+                                              ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s :
+                                                G ≃* ↥(NamelessShapes.Challenge.Aut v)) (Θ :
+                                                NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S) (W :
+                                                ↑S → NamelessShapes.Challenge.Realization v) (e : (j : J) → I j → V),
+                                                N < Fintype.card V ∧
+                                                  NamelessShapes.Challenge.IsPolytope v ∧
+                                                    ((∀ (g : G) (w w' : NamelessShapes.Challenge.Realization v),
+                                                          NamelessShapes.Challenge.IsRenamed (↑(s g)) w w' →
+                                                            Θ (NamelessShapes.Challenge.cls w') =
+                                                              g • Θ (NamelessShapes.Challenge.cls w)) ∧
+                                                        (∀ (y : ↑S), Θ (NamelessShapes.Challenge.cls (W y)) = y) ∧
+                                                          ∀ (g : G) (y : ↑S) (a : V),
+                                                            (A g) (↑(W y) a) = ↑(W (g • y)) (↑(s g) a)) ∧
+                                                      ((∀ (i j : J),
+                                                            i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧
+                                                          (∀ (h : G) (j : J) (i : I (h • j)),
+                                                              e (h • j) i = ↑(s h) (e j (cast (eI h j) i))) ∧
+                                                            (∀ (w : NamelessShapes.Challenge.Realization v) (j : J),
+                                                                NamelessShapes.Challenge.IsMarkedFace
+                                                                  (↑(F j (Θ (NamelessShapes.Challenge.cls w)))) (↑w)
+                                                                  (e j)) ∧
+                                                              NamelessShapes.Challenge.VertexFixingIsIdentity v) ∧
+                                                        ((∀ (k : ν),
+                                                              NamelessShapes.Challenge.IsRegularInRealization v
+                                                                fun (w : NamelessShapes.Challenge.Realization v) ↦
+                                                                ↑(Θ (NamelessShapes.Challenge.cls w)) k) ∧
+                                                            (NamelessShapes.Challenge.IsRegularInRealization v
+                                                                fun (x : NamelessShapes.Challenge.Realization v) ↦ κ) ∧
+                                                              ∀ (a : V) (k : Fin d),
+                                                                ∃ (p : MvPolynomial (ν ⊕ Unit) ℚ) (q :
+                                                                  MvPolynomial (ν ⊕ Unit) ℚ),
+                                                                  ∀ (y : ↑S),
+                                                                    (MvPolynomial.aeval
+                                                                            (Sum.elim ↑y fun (x : Unit) ↦ κ))
+                                                                          q ≠
+                                                                        0 ∧
+                                                                      ↑(W y) a k =
+                                                                        (MvPolynomial.aeval
+                                                                              (Sum.elim ↑y fun (x : Unit) ↦ κ))
+                                                                            p /
+                                                                          (MvPolynomial.aeval
+                                                                              (Sum.elim ↑y fun (x : Unit) ↦ κ))
+                                                                            q) ∧
+                                                          (∀ (L : Subfield ℝ),
+                                                              (∀ (w₀ : NamelessShapes.Challenge.Realization v),
+                                                                  (∃ (w : NamelessShapes.Challenge.Realization v),
+                                                                      NamelessShapes.Challenge.cls w =
+                                                                          NamelessShapes.Challenge.cls w₀ ∧
+                                                                        ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔
+                                                                    κ ∈ L ∧
+                                                                      ∀ (k : ν),
+                                                                        ↑(Θ (NamelessShapes.Challenge.cls w₀)) k ∈ L) ∧
+                                                                (∀ (w₀ : NamelessShapes.Challenge.Realization v),
+                                                                    (∃ (w : NamelessShapes.Challenge.Realization v),
+                                                                        NamelessShapes.Challenge.cls₀ w =
+                                                                            NamelessShapes.Challenge.cls₀ w₀ ∧
+                                                                          ∀ (a : V) (k : Fin d), ↑w a k ∈ L) ↔
+                                                                      κ ∈ L ∧
+                                                                        ∀ (k : ν),
+                                                                          ↑(Θ (NamelessShapes.Challenge.cls w₀)) k ∈
+                                                                            L) ∧
+                                                                  ∀ (g : G) (y : ↑S),
+                                                                    (∀ (k : ν), ↑(g • y) k ∈ L) ↔ ∀ (k : ν), ↑y k ∈ L) ∧
+                                                            ((NamelessShapes.Challenge.IsRegular fun (x : ↑S) ↦ κ) →
+                                                              NamelessShapes.Challenge.IsRegularInBothDirections Θ)
+```
+
+Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.VertexFixingIsIdentity`](VERIFY.md#def-namelessshapes-challenge-vertexfixingisidentity), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.IsRegularInBothDirections`](#def-namelessshapes-challenge-isregularinbothdirections), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.IsLinearReflection`](#def-namelessshapes-challenge-islinearreflection), [`NamelessShapes.Challenge.IsRegularInRealization`](#def-namelessshapes-challenge-isregularinrealization), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
+
+<a id="def-namelessshapes-challenge-corollary-4-4-printed"></a>
+**`NamelessShapes.Challenge.Corollary_4_4_printed`** (line 162). **Corollary 4.4, as printed.** "Let `d ≥ 4`, let `K` be a real number field, and let `G` be a finite subgroup of `GL_d(K)` that contains no reflection.
+
+```lean
+def NamelessShapes.Challenge.Corollary_4_4_printed : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (G : Type) [inst : Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ ↥K]
+      (A : G →* (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ),
+      Function.Injective ⇑A →
+        (∀ (g : G) (k i : Fin d), (A g) (Pi.single k 1) i ∈ K) →
+          (∀ (g : G), ¬NamelessShapes.Challenge.IsLinearReflection (A g)) →
+            ∀ (N : ℕ),
+              ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : G ≃* ↥(NamelessShapes.Challenge.Aut v)),
+                N < Fintype.card V ∧
+                  NamelessShapes.Challenge.IsPolytope v ∧
+                    Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+                      NamelessShapes.Challenge.HasLeastField v K ∧
+                        ∃ (w : NamelessShapes.Challenge.Realization v),
+                          (∀ (a : V) (k : Fin d), ↑w a k ∈ K) ∧ ∀ (g : G) (a : V), (A g) (↑w a) = ↑w (↑(s g) a)
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.HasLeastField`](#def-namelessshapes-challenge-hasleastfield), [`NamelessShapes.Challenge.IsLinearReflection`](#def-namelessshapes-challenge-islinearreflection).
+
+<a id="def-namelessshapes-challenge-corollary-4-5-printed"></a>
+**`NamelessShapes.Challenge.Corollary_4_5_printed`** (line 174). **Corollary 4.5, as printed.** "Let `G` be a finite group, let `K` be a real number field, and let `d ≥ max(4, |G| - 1)`.
+
+```lean
+def NamelessShapes.Challenge.Corollary_4_5_printed : Prop :=
+∀ (G : Type) [inst : Group G] [Finite G] (K : Subfield ℝ) [FiniteDimensional ℚ ↥K] (d : ℕ),
+  max 4 (Nat.card G - 1) ≤ d →
+    ∀ (N : ℕ),
+      ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+        N < Fintype.card V ∧
+          NamelessShapes.Challenge.IsPolytope v ∧
+            Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+              Nonempty (G ≃* ↥(NamelessShapes.Challenge.Aut v)) ∧ NamelessShapes.Challenge.HasLeastField v K
+```
+
+Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.HasLeastField`](#def-namelessshapes-challenge-hasleastfield).
+
+<a id="def-namelessshapes-challenge-corollary-4-6-printed"></a>
+**`NamelessShapes.Challenge.Corollary_4_6_printed`** (line 183). **Corollary 4.6, as printed.** "Let `r ≥ 3`, and let `K` be a real number field.
+
+```lean
+def NamelessShapes.Challenge.Corollary_4_6_printed : Prop :=
+∀ (r : ℕ),
+  3 ≤ r →
+    ∀ (K : Subfield ℝ) [FiniteDimensional ℚ ↥K],
+      IsLeast
+          {d : ℕ |
+            ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+              NamelessShapes.Challenge.IsPolytope v ∧
+                Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+                  (∃ (φ : (Fin r → ℤˣ) →* ↥(NamelessShapes.Challenge.Aut v)), Function.Injective ⇑φ) ∧
+                    NamelessShapes.Challenge.HasLeastField v K}
+          (r + 1) ∧
+        ∀ (N : ℕ),
+          ∃ (V : Type) (x : Fintype V) (v : V → Fin (r + 1) → ℝ),
+            N < Fintype.card V ∧
+              NamelessShapes.Challenge.IsPolytope v ∧
+                Subsingleton (NamelessShapes.Challenge.ShapeSpace v) ∧
+                  Nonempty ((Fin r → ℤˣ) ≃* ↥(NamelessShapes.Challenge.Aut v)) ∧
+                    NamelessShapes.Challenge.HasLeastField v K
+```
+
+Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.HasLeastField`](#def-namelessshapes-challenge-hasleastfield).
+
 ### File `NamelessShapes/PyramidsOverMarkedFaces.lean`
 
 <a id="def-namelessshapes-remarks-pyrs"></a>
@@ -6771,6 +7211,109 @@ fun (d : ℕ) (condition : Prop) ↦
 ```
 
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ActsByBasicMaps`](VERIFY.md#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.O`](VERIFY.md#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsEquivariant`](VERIFY.md#def-namelessshapes-challenge-isequivariant), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsReflection`](VERIFY.md#def-namelessshapes-challenge-isreflection), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
+
+### File `NamelessShapes/RegularMapsWithoutNames.lean`
+
+<a id="def-namelessshapes-regularmaps-isregularmap"></a>
+**`NamelessShapes.RegularMaps.IsRegularMap`** (line 40). A map between two sets of points is regular: each coordinate is a regular function.
+
+```lean
+def NamelessShapes.RegularMaps.IsRegularMap : {ν μ : Type} → {S : Set (ν → ℝ)} → {T : Set (μ → ℝ)} → (↑S → ↑T) → Prop :=
+fun {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : ↑S → ↑T) ↦
+  ∀ (k : μ), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(f y) k
+```
+
+Uses: [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular).
+
+<a id="def-namelessshapes-regularmaps-isregularbothways"></a>
+**`NamelessShapes.RegularMaps.IsRegularBothWays`** (line 43). The homeomorphism `Θ` from the shape space with names to `S` is regular in both directions: the point `Θ [w]` is a regular function of the coordinates of the realization `w`, and some choice `W` of one realization in each class has coordinates that are regular functions on `S`.
+
+```lean
+def NamelessShapes.RegularMaps.IsRegularBothWays : {V ν : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S → Prop :=
+fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : NamelessShapes.Challenge.ShapeSpace v ≃ₜ ↑S) ↦
+  (∀ (k : ν),
+      ∃ (p : MvPolynomial (V × Fin d) ℚ) (q : MvPolynomial (V × Fin d) ℚ),
+        ∀ (w : NamelessShapes.Challenge.Realization v),
+          (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q ≠ 0 ∧
+            ↑(Θ (NamelessShapes.Challenge.cls w)) k =
+              (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) p /
+                (MvPolynomial.aeval fun (a : V × Fin d) ↦ ↑w a.1 a.2) q) ∧
+    ∃ (W : ↑S → NamelessShapes.Challenge.Realization v),
+      (∀ (y : ↑S), NamelessShapes.Challenge.cls (W y) = Θ.symm y) ∧
+        ∀ (a : V) (k : Fin d), NamelessShapes.Challenge.IsRegular fun (y : ↑S) ↦ ↑(W y) a k
+```
+
+Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
+
+<a id="def-namelessshapes-regularmaps-hasfaceshape"></a>
+**`NamelessShapes.RegularMaps.HasFaceShape`** (line 49). The list `e` is a marked face of `w` with the shape of a realization of `Q`, and each realization of `Q` with this shape is in the class `c`.
+
+```lean
+def NamelessShapes.RegularMaps.HasFaceShape : {I V : Type} →
+  {r d : ℕ} → (Q : I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → NamelessShapes.Challenge.ShapeSpace Q → Prop :=
+fun {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V)
+    (c : NamelessShapes.Challenge.ShapeSpace Q) ↦
+  (∃ (F : NamelessShapes.Challenge.Realization Q), NamelessShapes.Challenge.IsMarkedFace (↑F) w e) ∧
+    ∀ (F : NamelessShapes.Challenge.Realization Q),
+      NamelessShapes.Challenge.IsMarkedFace (↑F) w e → NamelessShapes.Challenge.cls F = c
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
+
+<a id="def-namelessshapes-regularmaps-hasfaceshape-sub0"></a>
+**`NamelessShapes.RegularMaps.HasFaceShape₀`** (line 53). The same for the classes without names.
+
+```lean
+def NamelessShapes.RegularMaps.HasFaceShape₀ : {I V : Type} →
+  {r d : ℕ} → (Q : I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → NamelessShapes.Challenge.ShapeSpace₀ Q → Prop :=
+fun {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V)
+    (c : NamelessShapes.Challenge.ShapeSpace₀ Q) ↦
+  (∃ (F : NamelessShapes.Challenge.Realization Q), NamelessShapes.Challenge.IsMarkedFace (↑F) w e) ∧
+    ∀ (F : NamelessShapes.Challenge.Realization Q),
+      NamelessShapes.Challenge.IsMarkedFace (↑F) w e → NamelessShapes.Challenge.cls₀ F = c
+```
+
+Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
+
+<a id="def-namelessshapes-regularmaps-everyregularmap"></a>
+**`NamelessShapes.RegularMaps.EveryRegularMap`** (line 57). The statement for one dimension `d`.
+
+```lean
+def NamelessShapes.RegularMaps.EveryRegularMap : ℕ → Prop :=
+fun (d : ℕ) ↦
+  ∀ (ν μ : Type) [Finite ν] [Finite μ] (S : Set (ν → ℝ)) (T : Set (μ → ℝ)),
+    NamelessShapes.Challenge.IsBasic S →
+      S.Nonempty →
+        NamelessShapes.Challenge.IsBasic T →
+          T.Nonempty →
+            ∀ (f : ↑S → ↑T),
+              NamelessShapes.RegularMaps.IsRegularMap f →
+                ∀ (N : ℕ),
+                  ∃ (I : Type) (V : Type) (x : Fintype I) (x_1 : Fintype V) (r : ℕ) (Q : I → Fin r → ℝ) (P :
+                    V → Fin d → ℝ) (e : I → V) (Θ : NamelessShapes.Challenge.ShapeSpace P ≃ₜ ↑S) (Ψ :
+                    NamelessShapes.Challenge.ShapeSpace Q ≃ₜ ↑T) (Θ₀ : NamelessShapes.Challenge.ShapeSpace₀ P ≃ₜ ↑S) (Ψ₀
+                    : NamelessShapes.Challenge.ShapeSpace₀ Q ≃ₜ ↑T),
+                    (r + 1 = d ∧
+                        NamelessShapes.Challenge.IsPolytope P ∧
+                          NamelessShapes.Challenge.IsPolytope Q ∧ N < Fintype.card V ∧ N < Fintype.card I) ∧
+                      (NamelessShapes.Challenge.Aut P = ⊥ ∧ NamelessShapes.Challenge.Aut Q = ⊥) ∧
+                        NamelessShapes.Challenge.IsFacet P (Set.range e) ∧
+                          (NamelessShapes.RegularMaps.IsRegularBothWays Θ ∧
+                              NamelessShapes.RegularMaps.IsRegularBothWays Ψ) ∧
+                            (∀ (w : NamelessShapes.Challenge.Realization P),
+                                NamelessShapes.RegularMaps.HasFaceShape Q (↑w) e
+                                  (Ψ.symm (f (Θ (NamelessShapes.Challenge.cls w))))) ∧
+                              (∀ (w : NamelessShapes.Challenge.Realization P),
+                                  Θ₀ (NamelessShapes.Challenge.cls₀ w) = Θ (NamelessShapes.Challenge.cls w)) ∧
+                                (∀ (w : NamelessShapes.Challenge.Realization Q),
+                                    Ψ₀ (NamelessShapes.Challenge.cls₀ w) = Ψ (NamelessShapes.Challenge.cls w)) ∧
+                                  ∀ (w : NamelessShapes.Challenge.Realization P),
+                                    NamelessShapes.RegularMaps.HasFaceShape₀ Q (↑w) e
+                                      (Ψ₀.symm (f (Θ₀ (NamelessShapes.Challenge.cls₀ w))))
+```
+
+Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challenge-isfacet), [`NamelessShapes.RegularMaps.HasFaceShape₀`](#def-namelessshapes-regularmaps-hasfaceshape-sub0), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.RegularMaps.IsRegularBothWays`](#def-namelessshapes-regularmaps-isregularbothways), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0), [`NamelessShapes.RegularMaps.IsRegularMap`](#def-namelessshapes-regularmaps-isregularmap), [`NamelessShapes.RegularMaps.HasFaceShape`](#def-namelessshapes-regularmaps-hasfaceshape).
 
 ### File `NamelessShapes/RemarkTetrahedral.lean`
 
@@ -6873,6 +7416,23 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (s : Equiv.Perm V) ↦
 ```
 
 Uses: [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challenge-isfacet).
+
+### File `NamelessShapes/ReversedLinesFixedShapes.lean`
+
+<a id="def-namelessshapes-reflections-fixedshapes"></a>
+**`NamelessShapes.Reflections.FixedShapes`** (line 44). `M(P)^s`: the classes with names that the permutation `s` fixes.
+
+```lean
+def NamelessShapes.Reflections.FixedShapes : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → Equiv.Perm V → Set (NamelessShapes.Challenge.ShapeSpace v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (s : Equiv.Perm V) ↦
+  {c : NamelessShapes.Challenge.ShapeSpace v |
+    ∀ (x x' : NamelessShapes.Challenge.Realization v),
+      NamelessShapes.Challenge.cls x = c →
+        NamelessShapes.Challenge.IsRenamed s x x' → NamelessShapes.Challenge.cls x' = c}
+```
+
+Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
 
 ### File `NamelessShapes/SameCuts.lean`
 

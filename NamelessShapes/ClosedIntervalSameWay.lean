@@ -25,7 +25,7 @@ open NamelessShapes.Challenge NamelessShapes.Solution
 
 /-- **Example 7.1, the closed interval, at every point of the circle.**
 
-PRINTED WORDS. "For `d = 4` the matrix `ρ = diag(-1,-1,1,1)` takes the chosen realization `W(x,z)` to
+PRINTED WORDS. "For `d = 4` the matrix `ρ = diag(-1,-1,1,1)`, by which this proof represents the group, takes the chosen realization `W(x,z)` to
 `W(x,-z)`, and the vertices are permuted by the second automorphism. For `z ≠ 0` these are two classes
 with names and one class without names. For `z = 0` the realization `W(0,0)` has the symmetry `ρ`. [...]
 The closed interval occurs in the same way [...]. Write `[-1,1]` as `{x : 1 - x² ≥ 0}`. The space with names

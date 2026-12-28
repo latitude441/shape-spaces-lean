@@ -8,7 +8,7 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Lemma 11.1 and Proposition 11.2 of "Infinitely many projectively unique polytopes in every dimension at least four" (chord caps, square caps, and the systems of caps for a number field).
+Printed: Lemma 11.1 and Proposition 11.2 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" (chord caps, square caps, and the systems of caps for a number field).
 
 Objects. pt(t) = (t, t^2). An ellipse is F(x, z) = la (x - c)^2 + mu (z - d)^2 - rho. First all caps have the centre row d = 0. A realization of a set A of columns is a map a: A -> R^2. It respects a cap (Loc) if there are an affine function f and numbers q, r with f(a_x) + q m + r m^2 = 0 for all x in A and all integers m with F(x, m) = 0, and f(a_x) > 0 for all x in A with F(x, 0) > 0. OK(w, B) says: la, mu, rho > 0, d = 0, F(x, 0) < 0 for some x in B, F(n, 0) > 0 for some integer n in B, and each e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 that is 0 at the zeros of F with x in B and z an integer is a multiple of F. Hyp(S, B, A, a) says: B is in A, a is injective on A, a_k = pt(k) for the integers k in A, and a respects all caps of the list S.
 

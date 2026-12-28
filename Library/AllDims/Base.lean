@@ -8,7 +8,7 @@ import Library.Universal.Map
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Written from the Lean proof. The file holds the facts on pyramids that are behind Lemma 2.1 of "Infinitely many projectively unique polytopes in every dimension at least four"; it does not state that lemma itself.
+Written from the Lean proof. The file holds the facts on pyramids that are behind Lemma 2.1 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization"; it does not state that lemma itself.
 
 Objects. Polytope, face and projective isomorphism are meant for labelled point families v : V -> R^d: a polytope spans R^d affinely and is convexly independent; a set Z of labels is a face if it is the zero set, on the labels, of an affine function that is >= 0 at all points; a projective isomorphism along a bijection s of the labels is a linear bijection of R x R^d that carries (1, v_i) to a positive multiple of (1, w_{s(i)}). A combinatorial isomorphism along s carries faces to faces in both directions. The type of the realizations of v is the set of all polytopes w with the same labels, in the same dimension, for which the identity of the labels is a combinatorial isomorphism. The pyramid pyr(v) over v : V -> R^d has the labels V and one more label "none". Its points in R^(d+1) are (v_i, 0) and the apex (0, 1). FaceAs G w e means: the map e of the labels of G to the labels of w is injective, its range is a face of w, and there are an injective linear map phi : R x R^r -> R x R^D and numbers c_i > 0 with phi(1, G_i) = c_i (1, w_{e(i)}).
 

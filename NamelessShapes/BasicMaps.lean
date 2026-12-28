@@ -17,8 +17,8 @@ import NamelessShapes.ShortProofs.OrbitQuotient
    The group permutes the coordinates, so it does not change the sum of their squares.
 
 === FIDELITY
-Printed (abstract): "Up to homeomorphism, every action of a finite group on one of these solution sets by polynomial maps with rational coefficients is the action of this automorphism group for some polytope."
-Lean: `polynomial_action`, for each d >= 4 with |G| < d and each number N of vertices. S is a non-empty basic set. "Arises" is: a homeomorphism from the shape space with names to S that takes the action of Aut(P) to the action of G.
+Printed (abstract): "Every action of a finite group by polynomial maps with rational coefficients on one of the above solution sets is, up to homeomorphism, the action of the automorphism group of some polytope on its realization space."
+Lean: `polynomial_action`, for each d >= 4 with |G| < d and each number N of vertices. S is a non-empty basic set. "Is, up to homeomorphism, the action" is: a homeomorphism from the shape space with names to S that takes the action of Aut(P) to the action of G.
 Printed (Section 1.3): "polynomial maps with rational coefficients are examples". Lean: `polynomial_isBasicMap`.
 Printed (Section 2.2): "Regular maps are basic. So is y -> sqrt y on {y>0}." Lean: `regular_isBasicMap`, `sqrt_isBasicMap`.
 Printed (after Theorem C): "The action need not be faithful: with the trivial action on a point we get a polytope whose realizations are all projectively equivalent and whose group is G."
@@ -70,7 +70,7 @@ theorem sqrt_isBasicMap : IsBasicMap fun (y : positive) (_ : Fin 1) => √((y : 
       show √(x (.inl 0)) = _
       rw [← h1, Real.sqrt_sq h2.le]
 
-/-! ## The last sentence of the abstract -/
+/-! ## A sentence of the abstract: actions of finite groups -/
 
 /-- `G` acts on `S` by polynomial maps with rational coefficients. -/
 def ActsByPolynomials (G : Type) [Group G] {ν : Type} (S : Set (ν → ℝ)) [MulAction G S] : Prop :=
@@ -81,7 +81,7 @@ theorem ActsByPolynomials.basic {G : Type} [Group G] {ν : Type} [Finite ν] {S 
   have e : (fun y : S => ((g • y : S) : ν → ℝ)) = fun (y : S) i => aeval (y : ν → ℝ) (p i) := funext fun y => funext fun i => hp y i
   rw [e]; exact polynomial_isBasicMap hS p
 
-/-- **Abstract, last sentence.** Let a finite group `G` act on a non-empty basic set `S` by polynomial maps with rational coefficients. For each `d ≥ 4` with `|G| < d` and each `N` there are a
+/-- **Abstract, actions of finite groups.** Let a finite group `G` act on a non-empty basic set `S` by polynomial maps with rational coefficients. For each `d ≥ 4` with `|G| < d` and each `N` there are a
 `d`-polytope with more than `N` vertices, an isomorphism `s` from `G` to the group of the automorphisms of its face lattice, and a homeomorphism `Θ` from its shape space with names to `S` with `Θ(s(g) c) = g Θ(c)`. -/
 theorem polynomial_action {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] (S : Set (ν → ℝ)) [MulAction G S] (hS : IsBasic S) (hn : S.Nonempty) (hG : ActsByPolynomials G S)
     (d : ℕ) (hd : 4 ≤ d) (hGd : Nat.card G < d) (N : ℕ) :

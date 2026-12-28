@@ -37,7 +37,7 @@ open PU6 (IsPolytope IsFace IsCombIso IsProjIso ProjectivelyUnique)
 
 open PT4Fin (Eh hom)
 
-/-! ## 1. Library.MarkedFacetSteps.FacetChange of coordinates, scaling, uniqueness -/
+/-! ## 1. Change of coordinates, scaling, uniqueness -/
 /-- each matrix of rank ≤ n with the zeros and signs of S is S up to positive factors of the rows and columns -/
 def Uniq {ι κ : Type} (n : ℕ) (S : ι → κ → ℝ) : Prop :=
   ∀ S' : ι → κ → ℝ, Rk n S' → Same S S' → ∃ (a : ι → ℝ) (b : κ → ℝ), (∀ i, 0 < a i) ∧ (∀ k, 0 < b k) ∧ ∀ i k, S' i k = a i * b k * S i k

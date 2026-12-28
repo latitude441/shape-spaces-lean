@@ -8,7 +8,7 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: the core of Proposition 9.1 of "Infinitely many projectively unique polytopes in every dimension at least four", in the affine normal form.
+Printed: the core of Proposition 9.1 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", in the affine normal form.
 
 Objects. There are two families of points of the plane, a_k = (X_k, Y_k) for the columns 0 <= k <= N and b_k = (X'_k, Y'_k) for the rows 0 <= k <= M, k an integer. NC says that a linear form with one value at three different points of a family is 0. A cap with the rim R is a pair of affine functions f, g on the plane with f(a_t) + g(b_r) = 0 for all cells (t, r) in R, such that the linear part of f, the linear part of g and the sum of the two constants are not all 0. The rims are: D(i, j) = {i, i+1} x {j-1, j+1} together with (i-1, j), (i+2, j); X(i, j) = {i-1, i+1} x {j-1, j+1} together with (i-2, j), (i+2, j); D'(i, j) and X'(i, j) are the same with columns and rows exchanged; L1(c, c') = (c, c'+-8), (c+-1, c'+-7), (c+-2, c'+-2); L2(d, c') = (d, c'+-8), (d+-2, c'+-7), (d+-4, c'+-2); L3(c, c') = (c+-8, c'), (c+-7, c'+-1), (c+-2, c'+-2). A rim is a list of cells that must be zeros; nothing is assumed on other cells.
 

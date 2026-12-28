@@ -2,7 +2,7 @@
 
 Copyright 2026 W. J. Cahill.
 
-This file, `README.md`, the three files `VERIFY*.md`, `CITATION.cff`, the files `CORRESPONDENCE.md`, `SpecificationAudit.md`, `CLAIMS.tsv` and `AXIOMS.txt` in the folder `NamelessShapes/`, and the comments in the Lean files are
+This file, `README.md`, the three files `VERIFY*.md`, `CITATION.cff`, the files `CORRESPONDENCE.md`, `SpecificationAudit.md`, `Specification.md`, `CLAIMS.tsv` and `AXIOMS.txt` in the folder `NamelessShapes/`, and the comments in the Lean files are
 licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The comments that come from copied third-party files keep the Apache License 2.0.
 
 Licence text: https://creativecommons.org/licenses/by/4.0/legalcode

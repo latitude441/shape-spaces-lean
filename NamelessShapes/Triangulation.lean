@@ -8,14 +8,14 @@ import Library.ThirdParty.Semialgebraic.Triangulation.Main
 /-!
 # Hand proof and fidelity statement
 
-Theorem 6.1 of the paper on shape spaces: the triangulation theorem of Łojasiewicz, proved
+Theorem 6.1 of the paper on shape spaces: the triangulation theorem of Łojasiewicz, proved; part 1 of the proof is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers)
 
 === HAND PROOF
 Printed: Theorem 6.1 (Łojasiewicz 1964, Theorem 3, p. 464). Let B be a bounded semialgebraic set in ℝ^m. There are a finite simplicial complex 𝒦 and a homeomorphism from |𝒦| onto the closure of B that takes each open simplex into B or into the complement of B. The paper cites this theorem and does not prove it.
 
 The proof here has two parts.
 
-1. The triangulation of a compact set (`AlgebraicGeometry.exists_triangulation_compact_semialgebraic`, from the third-party folder). Let S ⊆ ℝ^n be compact and semialgebraic, and let T_1, …, T_k be closed semialgebraic subsets of S. Then there are a finite complex K, a homeomorphism Φ : |K| → S and subcomplexes P_1, …, P_k of K such that Φ(x) is in T_j if and only if the support of x is in P_j. The proof is by induction on n. A linear shear makes the polynomials that define S and the T_j have constant leading coefficients in one variable. A cylindrical decomposition of ℝ^n is adapted to these polynomials. The induction hypothesis gives a triangulation of a compact set in ℝ^(n-1) that is adapted to the base cells, and it is lifted to the graphs of the roots and to the bands between them, one cell after another, in the order of the dimension.
+1. The triangulation of a compact set (`AlgebraicGeometry.exists_triangulation_compact_semialgebraic`, from the third-party folder; a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers)). Let S ⊆ ℝ^n be compact and semialgebraic, and let T_1, …, T_k be closed semialgebraic subsets of S. Then there are a finite complex K, a homeomorphism Φ : |K| → S and subcomplexes P_1, …, P_k of K such that Φ(x) is in T_j if and only if the support of x is in P_j. The proof is by induction on n. A linear shear makes the polynomials that define S and the T_j have constant leading coefficients in one variable. A cylindrical decomposition of ℝ^n is adapted to these polynomials. The induction hypothesis gives a triangulation of a compact set in ℝ^(n-1) that is adapted to the base cells, and it is lifted to the graphs of the roots and to the bands between them, one cell after another, in the order of the dimension.
 
 2. From closed sets to B (`triangulation`). Write B as a finite union of sets A = {x : f(x) = 0 for f in E_A, h(x) > 0 for h in P_A}. For each A let T_A be the set of the x in the closure of B with f(x) = 0 for f in E_A and h(x) ≥ 0 for h in P_A, and let T'_A be the set of the x in T_A where the product of the h in P_A is 0. These sets are closed and semialgebraic, and the closure of B is compact and semialgebraic. For x in the closure of B, x is in A if and only if x is in T_A and not in T'_A. So x is in B if and only if this holds for some A. Apply part 1 to the closure of B with the sets T_A and T'_A. Whether Φ(x) is in B depends only on the support of x. The points of an open simplex have the same support. So Φ takes each open simplex into B or into the complement of B.
 

@@ -21,7 +21,7 @@ Notes on the statements. EVERY realization w of v is meant. J can be empty, S is
 * faces_nosym : A d-polytope is given by the finite list of its vertices in R^d (convex position, affine span R^d, each listed once); the vertices have names. A REALIZATION of v is any d-polytope in R^d with the same names and the same faces as v, not only one near v. A CLASS WITH NAMES of v is a class of realizations under projective maps that are defined on the whole polytope and carry each vertex to the vertex with the same name; reflections are allowed. A CLASS WITHOUT NAMES is a class of realizations under such maps that carry the vertices to the vertices by some bijection of the names. Cl(v) and Cl0(v) are the spaces of the classes with and without names, each with the quotient topology of the space of the realizations. v HAS NO SYMMETRY: the identity is the only bijection of the names of v with itself that carries faces to faces, in both directions. BASIC set: all real solutions of finitely many polynomial equations and strict inequalities with rational coefficients, in finitely many coordinates. REGULAR over Q: ONE quotient of two polynomials with rational coefficients, whose denominator has no zero on the set. A class is OVER a subfield L of R if SOME realization in it has all coordinates in L. A marked face of w of shape G is a list e of different vertices of w, one for each name of G, that is the set of all vertices of a face of w, projectively equivalent to G vertex by vertex (G can have a smaller dimension than w). (i) Let J be a finite set (it can be empty); for each j in J let g_j be a polytope of a dimension r_j < d. Let S be a non-empty basic set, F_j(y), y in S, realizations of g_j with coordinates regular over Q in y, and N a number. There are a d-polytope v with more than N vertices, lists e_j that are pairwise disjoint, a homeomorphism T from Cl(v) to S and a homeomorphism T0 from Cl0(v) to S, such that: (a) in EVERY realization w of v and for each j the list e_j is a face of w with the shape F_j(T(class of w)); T is regular over Q in both directions (there is a regular choice of a realization for each point of S); a class with names is over L exactly if all coordinates of its point are in L; (b) v has no symmetry; (c) T0 of the class without names of w is T of the class with names of w; two realizations of v are projectively equivalent by some bijection of the names exactly if T has the same value on both. (ii) For each d-polytope v WITHOUT A SYMMETRY and with finitely many marked faces of the shapes of realizations of g_j (these can overlap and have any dimension) there are such S, F_j, T, T0, with (a) and (c). For each natural number d: the clause (i) of statement 1 for d holds if and only if d >= 4. For each N there is a 5-polytope v with more than N vertices, without a symmetry, with uncountably many classes WITHOUT names, and two disjoint lists e1 (5 names) and e2 (7 names), such that in every realization w of v there is a realization G of the pentagon with the vertices (i, i^2), i = 0, .., 4, such that e1 is a face of w of the shape G and e2 is a face of w of the shape of the pyramid over the pyramid over the same G (dimension 4); and if two realizations are not projectively equivalent by any bijection of the names, then their marked pentagons are not projectively equivalent by a map that keeps the names.
 * nameless_of : No symmetry gives the clause on the classes without names
 * occurs_topN : Finitely many families of D-polytopes as disjoint marked faces of one (D+1)-polytope without a symmetry
-* occur : It contains clause (i) of the row Library.FacesAnyDim.Main
+* occur : It contains clause (i) of the theorem `faces_any_dim` in Library/FacesAnyDim/Main.lean
 -/
 
 /-! # Faces no symmetry
@@ -49,12 +49,12 @@ open PU6 (IsPolytope IsFace IsCombIso IsProjIso)
 def Nameless {d : ℕ} {ν V : Type} {S : Set (ν → ℝ)} (v : V → Fin d → ℝ) (Th : Cls v ≃ₜ S) (Th0 : Cls0 v ≃ₜ S) : Prop :=
   NoSym v ∧ (∀ w : Real v, Th0 (cl0 w) = Th (cl w)) ∧ ∀ w w' : Real v, PU6.ProjEquiv w.1 w'.1 ↔ Th (cl w) = Th (cl w')
 
-/-- clause (i) of Library.FacesAnyDim.Main with a polytope v without a symmetry, and the classes without names -/
+/-- clause (i) of the theorem `faces_any_dim` in Library/FacesAnyDim/Main.lean with a polytope v without a symmetry, and the classes without names -/
 def FacesNoSym (d : ℕ) : Prop := ∀ (J : Type) [Finite J] (I : J → Type) [∀ j, Finite (I j)] (r : J → ℕ) (g : ∀ j, I j → Fin (r j) → ℝ), (∀ j, r j < d) → (∀ j, IsPolytope (g j)) →
   ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)) (F : ∀ j, S → Real (g j)), PT4.G.Basic S → S.Nonempty → (∀ j i a, PT4.G.Reg (Subtype.val : S → ν → ℝ) fun y => (F j y).1 i a) → ∀ N : ℕ,
     ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ) (e : ∀ j, I j → V) (Th : Cls v ≃ₜ S) (Th0 : Cls0 v ≃ₜ S), N < Fintype.card V ∧ IsPolytope v ∧ PT4.G.Apart e ∧ IsFacesMap F v e Th ∧ Nameless v Th Th0
 
-/-- clause (ii) of Library.FacesAnyDim.Main for the polytopes without a symmetry: nothing else occurs -/
+/-- clause (ii) of the theorem `faces_any_dim` in Library/FacesAnyDim/Main.lean for the polytopes without a symmetry: nothing else occurs -/
 def FacesNoSymOnly (d : ℕ) : Prop := ∀ (J : Type) [Finite J] (I : J → Type) (r : J → ℕ) (g : ∀ j, I j → Fin (r j) → ℝ), (∀ j, IsPolytope (g j)) →
   ∀ (V : Type) [Finite V] (v : V → Fin d → ℝ) (e : ∀ j, I j → V), IsPolytope v → (∀ j, ∃ G : Real (g j), FaceAs G.1 v (e j)) → NoSym v →
     ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)) (F : ∀ j, S → Real (g j)) (Th : Cls v ≃ₜ S) (Th0 : Cls0 v ≃ₜ S), PT4.G.Basic S ∧ S.Nonempty ∧ (∀ j i a, PT4.G.Reg (Subtype.val : S → ν → ℝ) fun y => (F j y).1 i a) ∧ IsFacesMap F v e Th ∧ Nameless v Th Th0
@@ -120,7 +120,7 @@ theorem faces_nosym_only (d : ℕ) : FacesNoSymOnly d := by
   obtain ⟨Th0, h0⟩ := nameless_of ns Th
   exact ⟨ν, fν, S, F, Th, Th0, a0, a1, a2, a3, h0⟩
 
-/-- it contains clause (i) of the row Library.FacesAnyDim.Main -/
+/-- it contains clause (i) of the theorem `faces_any_dim` in Library/FacesAnyDim/Main.lean -/
 theorem FacesNoSym.occur {d : ℕ} (h : FacesNoSym d) : FacesOccur d := by
   intro J _ I _ r g hr hg ν _ S F hS hne hF N
   obtain ⟨V, fV, v, e, Th, -, c1, c2, c3, c4, -⟩ := h J I r g hr hg ν S F hS hne hF N

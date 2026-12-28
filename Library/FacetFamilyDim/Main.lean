@@ -191,7 +191,7 @@ theorem famHostAll (D : ℕ) (hD : 3 ≤ D) : FamHostR (D + 2) := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hD
   exact W.famHost r
 
-/-- THE Library.Polytopes.AuxEndt THEOREM: families of facets in every dimension D + 1 >= 4 -/
+/-- THE END THEOREM: families of facets in every dimension D + 1 >= 4 -/
 theorem famFacetAll (D : ℕ) (hD : 3 ≤ D) : FamFacet D := famFacet_of_host (by omega) (famHostAll D hD)
 
 end PT4.Fdm

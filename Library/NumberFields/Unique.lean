@@ -10,7 +10,7 @@ import Library.NumberFields.IntegerPoints
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: the main step of Theorem 10.2 (completion) of "Infinitely many projectively unique polytopes in every dimension at least four", with the affine reduction from Proposition 8.2 and Proposition 9.1.
+Printed: the main step of Theorem 10.2 (completion) of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", with the affine reduction from Proposition 8.2 and Proposition 9.1.
 
 Objects. A polygon (Poly) is a map a from Z/n to R^2 such that for each i there is an affine function that is >= 0 at all points a(t) and is 0 exactly at t = i and t = i + 1. For two polygons a (n points) and b (m points), a cell is a pair (t, r), and T(a(t), b(r)) w = w_0 + a(t)_1 w_1 + a(t)_2 w_2 + b(r)_1 w_3 + b(r)_2 w_4 for w in R^5. ok says which cells are open, and rim(c, t, r) says which cells are on the rim of the cap c. CapCond says that T(a(t), b(r)) w(c) >= 0 at each open cell and = 0 exactly on the rim of c. E is a real vector space of dimension 5 with vectors V_t, U_r, W_c and forms F_{t,r}; the two hypotheses Side say that these have the incidences of the table, seen from the side of the columns and of the rows.
 
