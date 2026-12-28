@@ -1,0 +1,95 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+A	thm:C	theorem	NamelessShapes.Triangulation.theorem_A_full NamelessShapes.thm_C	NamelessShapes.Solution.theorem_A	proved	none (NamelessShapes.thm_C and the second proof have the triangulation theorem as a hypothesis in part (iv); NamelessShapes.Triangulation.theorem_A_full has no hypothesis)	Short4.A.thm_C_short
+B	thm:D	theorem	NamelessShapes.thm_D	NamelessShapes.Solution.theorem_B	proved	none	-
+1.1	cor:count	corollary	NamelessShapes.cor_count	NamelessShapes.Solution.corollary_1_1	proved	none	-
+C	thm:B	theorem	NamelessShapes.Reflections.theorem_C_printed NamelessShapes.Reflections.reflection_free_cases NamelessShapes.thm_B NamelessShapes.Solution.theorem_C_print	NamelessShapes.Solution.theorem_C NamelessShapes.Solution.theorem_C_print	proved	none	-
+D	thm:A	theorem	NamelessShapes.Reflections.theorem_D_basic_marks NamelessShapes.Reflections.theorem_D_names NamelessShapes.thm_A NamelessShapes.Solution.theorem_D_print	NamelessShapes.Solution.theorem_D NamelessShapes.Solution.theorem_D_print	proved	none	-
+1.2	cor:affine	corollary	NamelessShapes.Reflections.projective_symmetries_iff NamelessShapes.Reflections.projMap_eq NamelessShapes.cor_affine NamelessShapes.Solution.corollary_1_2_print	NamelessShapes.Solution.corollary_1_2 NamelessShapes.Solution.corollary_1_2_print	proved	none	-
+1.3	cor:finite	corollary	NamelessShapes.cor_finite	NamelessShapes.Solution.corollary_1_3	proved	none	-
+1.4	cor:exchange	corollary	NamelessShapes.cor_exchange	NamelessShapes.Solution.corollary_1_4	proved	none	-
+E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	none	Short4.E.thm_E_short
+2.1	lem:forget	lemma	NamelessShapes.lem_forget	-	proved	none	-
+2.2	lem:model	lemma	NamelessShapes.lem_model	-	proved	none	-
+2.3	lem:field	lemma	NamelessShapes.lem_field	-	proved	none	-
+3.1	lem:base	lemma	NamelessShapes.lem_base	-	proved	none	-
+3.2	lem:marks	lemma	NamelessShapes.lem_marks	-	proved	none	-
+3.3	lem:cuts	lemma	NamelessShapes.cuts_well_defined	-	proved	none	-
+3.4	lem:star	lemma	NamelessShapes.lem_star	-	proved	none	-
+3.5	lem:edge	lemma	NamelessShapes.edge_knows	-	proved	none	-
+3.6	lem:every	lemma	NamelessShapes.every_and_homeo	-	proved	none	-
+3.7	lem:homeo	lemma	NamelessShapes.every_and_homeo	-	proved	none	-
+4.1	lem:flag	lemma	NamelessShapes.automorphism_fixing_flag	-	proved	none	-
+4.a	st:kinds	step	NamelessShapes.three_kinds PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
+4.b	st:cycles	step	NamelessShapes.full_facets_and_cycles PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	PL.N2.Ex.Large.full_facets_and_cycles_short
+4.c	st:sides	step	NamelessShapes.sides_fixed PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
+4.d	st:cube	step	NamelessShapes.cube_fixed PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
+4.e	st:flag	step	NamelessShapes.flag_fixed PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
+4.2	cor:affine-classes	corollary	NamelessShapes.Reflections.affine_classes NamelessShapes.Reflections.affine_classes_printed NamelessShapes.Reflections.pairOrbits_retract	-	proved	none	-
+5.1	cor:subgroups	corollary	NamelessShapes.Reflections.distinguished_vertices NamelessShapes.Reflections.subgroup_quotient NamelessShapes.Reflections.orbit_homeo	-	proved	none	-
+6.1	thm:loj	theorem	NamelessShapes.Triangulation.theorem_6_1	-	proved	none	-
+6.2	ex:nonopen	example	NamelessShapes.Examples.example_6_2	-	proved	none	-
+6.3	cor:loci	corollary	NamelessShapes.Reflections.symmetry_loci_printed NamelessShapes.Reflections.symmetric_iff_fixed NamelessShapes.Reflections.symmetry_loci	-	proved	none	-
+6.4	ex:balls	example	NamelessShapes.Reflections.closed_ball	-	proved	none	-
+6.5	ex:spheres	example	NamelessShapes.Reflections.sphere_double_covering NamelessShapes.Reflections.free_covering	-	proved	none	-
+6.6	thm:odd	theorem	NamelessShapes.Reflections.odd_part_basic	-	proved	none	-
+6.7	cor:odd-shape	corollary	NamelessShapes.Reflections.odd_part_shape NamelessShapes.Reflections.odd_group	-	proved	none	-
+7.1	ex:Y	example	NamelessShapes.Examples.example_7_1 NamelessShapes.Examples.closed_interval NamelessShapes.Examples.closed_interval_in_the_same_way NamelessShapes.Examples.antipodal_circle	-	proved	none	-
+8.1	thm:sharp	theorem	NamelessShapes.Reflections.theorem_E_sharp	-	proved	none	-
+8.2	cor:trivial	corollary	NamelessShapes.Reflections.reflection_acts_trivially	-	proved	none	-
+8.3	cor:compact	corollary	NamelessShapes.Reflections.compact_condition	-	proved	none	-
+8.4	cor:signed	corollary	NamelessShapes.Reflections.no_signed_permutations NamelessShapes.Reflections.cube_not_compact	-	proved	none	-
+8.5	lem:diagonal	lemma	NamelessShapes.Reflections.diagonal_lemma	-	proved	none	-
+8.6	thm:rank	theorem	NamelessShapes.Reflections.rank_bound	-	proved	none	-
+8.7	cor:odd	corollary	NamelessShapes.Reflections.odd_classes	-	proved	none	-
+8.8	cor:least	corollary	NamelessShapes.Reflections.least_dimension	-	proved	none	-
+8.9	thm:mirror4	theorem	NamelessShapes.Reflections.mirror_compact_four NamelessShapes.Reflections.nine_attained	-	proved	none	-
+8.10	cor:mirror4	corollary	NamelessShapes.Reflections.compact_condition_four NamelessShapes.Reflections.no_reflection_four	-	proved	none	-
+8.11	thm:mirror5	theorem	NamelessShapes.Reflections.mirror_fixes_shapes NamelessShapes.Reflections.mirror_fixes_shapes_not_four	-	proved	none	-
+8.12	cor:mirror5	corollary	NamelessShapes.Reflections.mirror_trivial_action NamelessShapes.Reflections.mirror_unique NamelessShapes.Reflections.mirror_unique_four	-	proved	none	-
+8.13	thm:line	theorem	NamelessShapes.Reflections.reversed_line	-	proved	none	-
+8.14	cor:line	corollary	NamelessShapes.Reflections.reversed_line_equivariant	-	proved	none	-
+8.15	cor:kept	corollary	NamelessShapes.KeptPolygon.kept_polygon	-	proved	none	-
+-	-	text after Theorem E	NamelessShapes.condition_needed	NamelessShapes.Solution.condition_is_needed	proved	none	-
+-	-	text after Theorem E: the two alternatives are polar	NamelessShapes.Remarks.alternatives_polar NamelessShapes.Remarks.polar_exists NamelessShapes.Remarks.polar_polytope	-	proved	none	-
+-	-	text after Theorem E: the cross-polytope and the cube	NamelessShapes.Remarks.cross_polytope NamelessShapes.Remarks.cube	-	proved	none	-
+-	-	text after Corollary 1.3	NamelessShapes.Remarks.tetrahedral_infinitely_many NamelessShapes.Remarks.tetRot_card NamelessShapes.Remarks.unique_of_card_one	-	proved	none	-
+-	-	text after Corollary 1.3: infinitely many for each group	NamelessShapes.Remarks.infinitely_many	-	proved	none	-
+-	-	text after Corollary 6.3 (sets of zeros, the circle)	NamelessShapes.Reflections.prescribed_zero_sets NamelessShapes.Reflections.prescribed_zero_set NamelessShapes.Reflections.circle_examples	-	proved	none	-
+-	-	last sentence of the abstract	NamelessShapes.Remarks.polynomial_action	-	proved	none	-
+-	-	text after Theorem A	NamelessShapes.Remarks.dimension_four NamelessShapes.Remarks.dimension_four_complex NamelessShapes.Remarks.dimension_four_space	-	proved	none	-
+-	-	text after Theorem A: every closed surface	NamelessShapes.Remarks.closed_surface	-	proved relative to a cited hypothesis	closed surfaces can be triangulated: T. Radó, Über den Begriff der Riemannschen Fläche, Acta Sci. Math. (Szeged) 2 (1925), 101-121, Section 3; see also A. Hatcher, The Kirby torus trick for surfaces, arXiv:1312.3518v3; as the named hypothesis rado (SurfacesAreTriangulable)	-
+-	-	text after Theorem A: every non-empty finite graph (loops and multiple edges allowed)	NamelessShapes.Remarks.finite_graph NamelessShapes.Remarks.finite_graph_is_complex NamelessShapes.Triangulation.theorem_A_full NamelessShapes.Remarks.dimension_four_complex	-	proved	none	-
+-	-	caption of Figure 1	NamelessShapes.Figure.figure_one NamelessShapes.Figure.figure_one_of_proof NamelessShapes.Figure.proof_polytope NamelessShapes.Figure.open_circles NamelessShapes.Figure.drawing_opposite NamelessShapes.Figure.graph_star NamelessShapes.Figure.cover_star NamelessShapes.Figure.cover_basic NamelessShapes.Figure.cover_orbits	-	proved	none	-
+-	-	caption of Figure 16	NamelessShapes.Remarks.pentagon	-	proved	none	-
+-	-	Section 1.3, first paragraph	NamelessShapes.Remarks.polynomial_isBasicMap	-	proved	none	-
+-	-	text after Theorem C	NamelessShapes.Remarks.trivial_action_on_a_point	-	proved	none	-
+-	-	Section 1.4, the stretching path	NamelessShapes.Remarks.stretching_path	-	proved	none	-
+-	-	Section 1.5, automorphisms that come from symmetries	NamelessShapes.Remarks.comes_from_symmetry_iff NamelessShapes.Remarks.all_some_none NamelessShapes.Remarks.prescribed	-	proved	none	-
+-	-	Section 1.7, last paragraph	NamelessShapes.Remarks.signs_embed NamelessShapes.Remarks.signs_embed_explicit Short4.A.dg_inj Short4.A.dg_prod Short4.A.sg_noref Short4.A.complex_system	-	proved	none	-
+-	-	Section 2.1, second paragraph	NamelessShapes.Remarks.aut_acts_by_homeomorphisms NamelessShapes.Solution.names_equivalence NamelessShapes.Solution.no_names_equivalence NamelessShapes.Solution.exists_renamed NamelessShapes.Solution.equivariant_iff	-	proved	none	-
+-	-	Section 2.1, last paragraph	NamelessShapes.Remarks.facet_form_unique	-	proved	none	-
+-	-	Section 2.2, first paragraph	NamelessShapes.Remarks.regular_isBasicMap NamelessShapes.Remarks.sqrt_isBasicMap	-	proved	none	-
+-	-	text after Lemma 2.2	NamelessShapes.Remarks.model_with_functions	-	proved	none	-
+-	-	Section 2.4, last paragraph: stars near a good star	NamelessShapes.StrongGoodStars.step_4_a_strong MarkedFacets.LargeLayouts.proposition_A_2_ii	-	proved	none (the theorem is in Library/LargeLayout/Hosts.lean; it is Proposition A.2 (ii) of the companion paper)	-
+-	-	Section 2.4, last paragraph: the other results on good stars	NamelessShapes.StrongGoodStars.good_stars_strong NamelessShapes.LargeLayoutHosts.good_vectors_large NamelessShapes.LargeLayoutHosts.good_lists_large	-	proved	none	-
+-	-	Section 3.2, first paragraph	NamelessShapes.Remarks.bounded_coordinates NamelessShapes.Remarks.model_with_functions	-	proved	none	-
+-	-	Section 3.2, second paragraph	NamelessShapes.Remarks.pyramids_again NamelessShapes.Remarks.facets_suffice NamelessShapes.Remarks.face_of_marked_face NamelessShapes.Remarks.marked_face_of_pyramid NamelessShapes.Remarks.pyrs_step PT4.Dma.pyr_up	-	proved	none	-
+-	-	Section 3.3, second paragraph	PL.N2.mirror PL.N2.turn_eq	-	proved	none	-
+-	-	Section 3.4, first paragraph	PL.N2.HF_form PL.N2.HF_smul PL.N2.Gl.HF_reg	-	proved	none	-
+-	-	Section 3.4, slopes	PL.N2.slo_odd PL.N2.oo_ne PL.N2.Gl.slo_abs NamelessShapes.SlopesAndTable.slopes_regular	-	proved	none	-
+-	-	Section 3.4, the functions tau_l and epsilon	NamelessShapes.SlopesAndTable.ends_and_epsilon	-	proved	none	-
+-	-	Section 3.4, the corner vectors	NamelessShapes.CutVectors.cut_vectors NamelessShapes.CutVectors.corner_vectors_persist	-	proved	none	-
+-	-	Section 3.4, the cuts	NamelessShapes.Remarks.cut_on_a_chosen_edge NamelessShapes.Remarks.cut_on_the_edge	-	proved	none	-
+-	-	text after Lemma 3.3	NamelessShapes.Remarks.sets_carried_around	-	proved	none	-
+-	-	Lemma 3.4 for a G-carrier	NamelessShapes.SameCuts.lemma_3_4_rational NamelessShapes.CarrierStars.lemma_3_4 NamelessShapes.CarrierStars.datX_table	-	proved	none	-
+-	-	Section 3.6, equation (3.7)	NamelessShapes.PolytopeIsUnion.polytopes_exist NamelessShapes.PolytopeIsUnion.polytope_is_union	-	proved	none	-
+-	-	Section 3.6, first and second paragraph: one table of vertices and facets	NamelessShapes.SlopesAndTable.one_table	-	proved	none	-
+-	-	Section 3.6, second paragraph	PL.N2.sg_comb PL.N2.Ex.sg_inj	-	proved	none	-
+-	-	Section 4.2, first paragraph: the large hosts	NamelessShapes.SameCuts.one_choice NamelessShapes.LargeLayoutHosts.large_hosts_with_layout	-	proved	none	-
+-	-	Section 4.2, (4.1) and its converse	NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none	-
+-	-	Section 4.2, last line	NamelessShapes.Remarks.steps_for_the_polytope PL.N2.Ex.exact_ex PL.N2.Ex.exact_setup	-	proved	none	-
+-	-	Section 7, first paragraph	NamelessShapes.Remarks.stars NamelessShapes.Remarks.star_two	-	proved	none	-
+-	-	not printed in this form (Section 8): at most 2^d vertices	PL.N2.NoRef.point_bound	-	proved	none	-
+-	-	not printed in this form (proof of Corollary 8.4): a cross-polytope or a cube	NamelessShapes.Remarks.cross_polytope_or_cube	-	proved	none	-
+-	-	text after Question 9.6 (a marked face that is kept)	NamelessShapes.Reflections.kept_face_centres NamelessShapes.Reflections.kept_facet_faithful NamelessShapes.Reflections.kept_face	-	proved	none	-
+-	-	published theorem assumed in the text after Theorem A	NamelessShapes.Remarks.SurfacesAreTriangulable	-	hypothesis	-	-

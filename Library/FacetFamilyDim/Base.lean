@@ -1,0 +1,280 @@
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Library.FacetEveryDimension.Base
+import Library.FacetFamilyEveryType.Reghost
+
+/-!
+# Hand proof and fidelity statement
+
+=== HAND PROOF
+The base with a moving window, with regular columns and caps and the field clause.
+(1), (2): `family_hostR`; the affine change is rational. (3) The change takes the base vectors to positive multiples of the vectors of the core (`gvec_tr`), so `gv_down` gives the columns of the core in L, and then y is over L.
+
+Notes on the statements. S is any non-empty basic set. No cited theorem.
+
+=== STATEMENTS
+* familyBaseR : For each non-empty basic set S and each regular family of columns there is a family of bases over S with regular columns and caps, and with the field clause: if positive multiples of a linear image of the base vectors of the member y have all coordinates in a subfield L of R, then all coordinates of y are in L (`familyBaseR`).
+* FamilyBaseR : `FamilyBase` and, for the same family: (1) each row is rational and each column is regular over Q in y; (2) each cap coefficient is regular over Q in y; (3) if positive multiples of a linear image of the base vectors of the member y have all coordinates in a subfield L of R, then y has its coordinates in L.
+* gvec_tr : The base vectors after an affine change
+-/
+
+/-! # Facet family dim: base
+
+An extract: this file holds only a part of the declarations of a larger file. -/
+
+open PT4.Red hiding val aff
+
+open Module Matrix PT4.Arith PT4.Per PT4.Ari
+
+open PT4.Cls (VV EE gvec okc okc_same Same Grid Inc1)
+
+open PT4.Dim (Base F5)
+
+open PT4.Dim.K (GoodK bv)
+
+open PT4.Fb (Host Etr Etr_F Etr_vec th bx)
+
+open PT4.Fp (Reg)
+
+open PT4.Fm (IsRat)
+
+namespace PT4.Fdm
+
+open PT4.Dm
+
+/-- PART 7 with regular columns, regular caps and fields -/
+def FamilyBaseR : Prop :=
+  ∀ (s : Type) [Fintype s] (E0 H0 : Finset (MvPolynomial s ℚ)), (Basic E0 H0).Nonempty → ∀ (α : Type) [Finite α] (x : Basic E0 H0 → α → ℝ), (∀ a, Reg E0 H0 fun y => x y a) →
+    ∀ z : α → ℤ, (∀ y a, (z a : ℝ) < x y a ∧ x y a < z a + 1) → (∀ y y' a a', x y a ≤ x y a' → x y' a ≤ x y' a') → ∀ q N : ℕ, (∀ y a, |x y a| < 2 * q + 3) →
+      ∃ (n m : ℕ) (κ : Type) (_ : Finite κ) (f : Basic E0 H0 → ℕ → ℝ) (g : ℕ → ℝ) (E : Basic E0 H0 → κ → Ell) (ok : ZMod n → ZMod m → Prop), N < n ∧ MovFam n m f g E ok x q ∧ (∀ c, IsRat (g c)) ∧
+        (∀ t < n, Reg E0 H0 fun y => f y t) ∧ (∀ k m, Reg E0 H0 fun y => (E y k).vec m) ∧
+        ∀ (y : Basic E0 H0) (Ψ : F5 ≃ₗ[ℝ] F5) (k : ZMod n ⊕ ZMod m ⊕ κ → ℝ) (w : ZMod n ⊕ ZMod m ⊕ κ → F5), (∀ v, 0 < k v ∧ w v = k v • Ψ (gvec n m (f y) g (E y) v)) → ∀ l : F5, (∀ v, 0 < l ⬝ᵥ gvec n m (f y) g (E y) v) →
+          ∀ L : Subfield ℝ, (∀ v a, w v a ∈ L) → ∀ i, y.1 i ∈ L
+
+theorem _root_.PT4.Fm.IsRat.inv {x : ℝ} (h : IsRat x) : IsRat x⁻¹ := by obtain ⟨r, rfl⟩ := h; exact ⟨r⁻¹, by push_cast; rfl⟩
+
+theorem _root_.PT4.Fm.IsRat.neg {x : ℝ} (h : IsRat x) : IsRat (-x) := by obtain ⟨r, rfl⟩ := h; exact ⟨-r, by push_cast; rfl⟩
+
+theorem _root_.PT4.Fm.IsRat.mul {x y : ℝ} (h : IsRat x) (h' : IsRat y) : IsRat (x * y) := by obtain ⟨r, rfl⟩ := h; obtain ⟨t, rfl⟩ := h'; exact ⟨r * t, by push_cast; rfl⟩
+
+/-- the base vectors after an affine change -/
+theorem gvec_tr {κ : Type} (n m : ℕ) {a : ℝ} (ha : 0 < a) (c d : ℝ) (f g : ℕ → ℝ) (E : κ → Ell) :
+    ∃ k : ZMod n ⊕ ZMod m ⊕ κ → ℝ, (∀ i, 0 < k i) ∧ ∀ i, gvec n m (fun t => a * f t + c) (fun r => g r + d) (fun k => Etr a c d (E k)) i = k i • th c d ha (gvec n m f g E i) := by
+  have T_ext := @PT4.Fb.T_ext
+  have fac : ∀ i, ∃ k : ℝ, 0 < k ∧ gvec n m (fun t => a * f t + c) (fun r => g r + d) (fun k => Etr a c d (E k)) i = k • th c d ha (gvec n m f g E i) := by
+    rintro (t | r | i)
+    · refine ⟨a ^ 2, by positivity, ?_⟩
+      apply (th c d ha).symm.injective
+      refine T_ext fun x z => ?_
+      rw [map_smul, LinearEquiv.symm_apply_apply, PT4.Fb.T_smul, PT4.Cls.T_A, ← PT4.Fb.T_sy, PT4.Cls.T_A, PT4.Fb.side_A c ha]
+    · refine ⟨1, one_pos, ?_⟩
+      apply (th c d ha).symm.injective
+      refine T_ext fun x z => ?_
+      rw [map_smul, LinearEquiv.symm_apply_apply, PT4.Fb.T_smul, PT4.Cls.T_B, ← PT4.Fb.T_sy, PT4.Cls.T_B, PT4.Fb.side_B, one_mul]
+    · exact ⟨1, one_pos, by rw [one_smul]; exact Etr_vec c d ha _⟩
+  choose k k0 hk using fac
+  exact ⟨k, k0, hk⟩
+
+/-- PART 7 -/
+theorem familyBaseR : FamilyBaseR := by
+  classical
+  intro s _ E0 H0 hne α _ x hr z hz hord q N hq
+  obtain ⟨y00, hy00⟩ := hne
+  let y0 : Basic E0 H0 := ⟨y00, hy00⟩
+  let R : ℕ := (2 * q + 3) ^ 2
+  have R9 : 9 ≤ R := by
+    have := Nat.pow_le_pow_left (show 3 ≤ 2 * q + 3 by omega) 2
+    exact this
+  have Rq : 2 * q + 3 ≤ R := by show 2 * q + 3 ≤ (2 * q + 3) ^ 2; nlinarith
+  have Rr : (R : ℝ) = (2 * q + 3) ^ 2 := by show (((2 * q + 3) ^ 2 : ℕ) : ℝ) = _; push_cast; ring
+  have Rq' : (2 * q + 3 : ℝ) ≤ R := by exact_mod_cast Rq
+  have R9' : (9 : ℝ) ≤ R := by exact_mod_cast R9
+  have q0 : (0 : ℝ) ≤ q := Nat.cast_nonneg _
+  -- the joined functions
+  let ι := {j : ℤ // j ∈ Finset.Icc (-(R : ℤ)) R} ⊕ α
+  let w : Basic E0 H0 → ι → ℝ := fun y => Sum.elim (fun j => (j.1 : ℝ)) (x y)
+  have le1 : ∀ y a (j : ℤ), (j : ℝ) ≤ x y a ↔ j ≤ z a := fun y a j => by
+    constructor
+    · intro h
+      have : (j : ℝ) < ((z a + 1 : ℤ) : ℝ) := by push_cast; exact h.trans_lt (hz y a).2
+      have : j < z a + 1 := by exact_mod_cast this
+      omega
+    · intro h
+      have : (j : ℝ) ≤ z a := by exact_mod_cast h
+      exact this.trans (hz y a).1.le
+  have le2 : ∀ y a (j : ℤ), x y a ≤ (j : ℝ) ↔ z a + 1 ≤ j := fun y a j => by
+    constructor
+    · intro h
+      have : (z a : ℝ) < j := (hz y a).1.trans_le h
+      have : z a < j := by exact_mod_cast this
+      omega
+    · intro h
+      have : ((z a + 1 : ℤ) : ℝ) ≤ j := by exact_mod_cast h
+      push_cast at this
+      exact (hz y a).2.le.trans this
+  have hw : ∀ y y' i i', w y i ≤ w y i' → w y' i ≤ w y' i' := by
+    rintro y y' (j | a) (j' | a') h
+    · exact h
+    · exact (le1 y' a' j.1).2 ((le1 y a' j.1).1 h)
+    · exact (le2 y' a j'.1).2 ((le2 y a j'.1).1 h)
+    · exact hord y y' a a' h
+  obtain ⟨n', c, cm, cs⟩ := sortc y0 w hw
+  let X : Basic E0 H0 → Fin n' → ℝ := fun y j => w y (c j)
+  have int0 : ∀ j : ℤ, |j| ≤ R → ∃ i, ∀ y, X y i = j := fun j hj => by
+    obtain ⟨i, hi⟩ := cs (.inl ⟨j, Finset.mem_Icc.2 (abs_le.1 hj)⟩)
+    exact ⟨i, fun y => (hi y).symm⟩
+  have wb : ∀ y i, |w y i| ≤ R := by
+    rintro y (j | a)
+    · have := abs_le.2 (Finset.mem_Icc.1 j.2)
+      have : ((|j.1| : ℤ) : ℝ) ≤ ((R : ℤ) : ℝ) := by exact_mod_cast this
+      push_cast at this; exact this
+    · exact (hq y a).le.trans Rq'
+  let a : ℚ := -((R : ℚ) + 1)
+  let b : ℚ := (R : ℚ) + 1
+  have ha : (a : ℝ) = -((R : ℝ) + 1) := by simp only [a]; push_cast; ring
+  have hb : (b : ℝ) = (R : ℝ) + 1 := by simp only [b]; push_cast; ring
+  have Xb : ∀ y j, (a : ℝ) < X y j ∧ X y j < b := fun y j => by
+    have := abs_le.1 (wb y (c j))
+    rw [ha, hb]; constructor <;> linarith [this.1, this.2]
+  have Xr : ∀ j, Reg E0 H0 fun y => X y j := fun j => by
+    show Reg E0 H0 fun y => w y (c j)
+    rcases c j with i | i
+    · have := Reg.const (E := E0) (H := H0) ((i.1 : ℤ) : ℚ)
+      simp only [Rat.cast_intCast] at this
+      exact this
+    · exact hr i
+  -- the signs of the ghost cap
+  have sg : ∀ y y' j (r : ℤ), (X y j ^ 2 + (r : ℝ) ^ 2 < (R : ℝ) ^ 2 ↔ X y' j ^ 2 + (r : ℝ) ^ 2 < (R : ℝ) ^ 2) ∧ (X y j ^ 2 + (r : ℝ) ^ 2 = (R : ℝ) ^ 2 ↔ X y' j ^ 2 + (r : ℝ) ^ 2 = (R : ℝ) ^ 2) := by
+    intro y y' j r
+    show (w y (c j) ^ 2 + _ < _ ↔ w y' (c j) ^ 2 + _ < _) ∧ (w y (c j) ^ 2 + _ = _ ↔ w y' (c j) ^ 2 + _ = _)
+    rcases c j with i | i
+    · exact ⟨Iff.rfl, Iff.rfl⟩
+    · show (x y i ^ 2 + _ < _ ↔ x y' i ^ 2 + _ < _) ∧ (x y i ^ 2 + _ = _ ↔ x y' i ^ 2 + _ = _)
+      by_cases hr' : |r| < R
+      · have k1 : (|(r : ℝ)|) ≤ R - 1 := by
+          have : |r| ≤ (R : ℤ) - 1 := by omega
+          exact_mod_cast this
+        have k2 : (r : ℝ) ^ 2 ≤ ((R : ℝ) - 1) ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) k1 2
+        have k3 : ∀ y, x y i ^ 2 + (r : ℝ) ^ 2 < (R : ℝ) ^ 2 := fun y => by
+          have : x y i ^ 2 < (2 * q + 3) ^ 2 := by rw [← sq_abs]; exact pow_lt_pow_left₀ (hq y i) (abs_nonneg _) two_ne_zero
+          rw [← Rr] at this
+          nlinarith
+        exact ⟨iff_of_true (k3 y) (k3 y'), iff_of_false (k3 y).ne (k3 y').ne⟩
+      · have k1 : (R : ℝ) ≤ |(r : ℝ)| := by exact_mod_cast not_lt.1 hr'
+        have k2 : (R : ℝ) ^ 2 ≤ (r : ℝ) ^ 2 := by rw [← sq_abs (r : ℝ)]; exact pow_le_pow_left₀ (by positivity) k1 2
+        have k3 : ∀ y, (R : ℝ) ^ 2 < x y i ^ 2 + (r : ℝ) ^ 2 := fun y => by
+          have : x y i ≠ 0 := fun h => by
+            have u1 := (le1 y i 0).1 (by rw [h]; simp)
+            have u2 := (le2 y i 0).1 (by rw [h]; simp)
+            omega
+          have : 0 < x y i ^ 2 := by positivity
+          linarith
+        exact ⟨iff_of_false (k3 y).not_gt (k3 y').not_gt, iff_of_false (k3 y).ne' (k3 y').ne'⟩
+  have hW := ghost_win R (by omega) ha hb X cm Xb (by obtain ⟨j, h⟩ := int0 R (by simp); exact ⟨j, fun y => by rw [h]; push_cast; rfl⟩)
+    (by obtain ⟨j, h⟩ := int0 (-R) (by simp); exact ⟨j, fun y => by rw [h]; push_cast; rfl⟩) (by obtain ⟨j, h⟩ := int0 0 (by simp); exact ⟨j, fun y => by rw [h]; push_cast; rfl⟩) sg
+  -- the host
+  obtain ⟨S', g, Λ, ι0, fΛ, fι, N1, M1, t0, r0, pl, ξ, C, al, d, δ, gb, al0, rat3, fld, regc, hN, hδ, H⟩ := PT4.Fm.family_hostR E0 H0 ⟨y00, hy00⟩ a b X Xr cm Xb a ⟨a, rfl⟩ hW N
+  let e : Basic E0 H0 ≃ S' := (Equiv.ofBijective g gb).symm
+  have ge : ∀ y, g (e y) = y := fun y => (Equiv.ofBijective g gb).apply_symm_apply y
+  have al' : 0 < al⁻¹ := inv_pos.2 al0
+  have P0 := ((Host_pre H (e y0)).tr al' (-(al⁻¹ * d)) (-δ)).comap e
+  have t1 := H.t1; have t2 := H.t2; have r1 := H.r1; have r2 := H.r2
+  have mbig : M1 < mm M1 := by simp only [mm]; omega
+  refine ⟨N1 + Fintype.card Λ + 100 + 1, mm M1, ι0 ⊕ {d : Ix0 // d.Ok N1 M1 (Fintype.card Λ)}, inferInstance, fun y t => al⁻¹ * col N1 (XF (ξ (e y))) t + -(al⁻¹ * d), fun r => (r : ℝ) + -δ,
+    fun y k => Etr al⁻¹ (-(al⁻¹ * d)) (-δ) (EE N1 M1 (Fintype.card Λ) (XF (ξ (e y))) (C (e y)) k), okc N1 M1 (Fintype.card Λ) (XF (ξ (e y0))) (Sum.elim (C (e y0)) fun _ : Unit => Etr al d δ (ghost R)), by omega, ?_, fun r => by obtain ⟨t, ht⟩ := rat3.2.2; exact ⟨r + -t, by rw [ht]; push_cast; rfl⟩, ?_, ?_, ?_⟩
+  rotate_left
+  · -- the columns are regular
+    intro t ht
+    obtain ⟨rX, -⟩ := regc e ge
+    have c := PT4.Fm.col_R H.K.nm e (PT4.Fm.alg_fp E0 H0) rX ht
+    exact ((PT4.Fm.reg_rat rat3.1.inv).mul c).add (PT4.Fm.reg_rat (rat3.1.inv.mul rat3.2.1).neg)
+  · -- the caps are regular
+    intro k m
+    obtain ⟨rX, rC⟩ := regc e ge
+    have c := fun m => PT4.Fm.EE_R (fun y => H.K.nm.good (e y)) (fun y => H.K.nm.card (e y)) (PT4.Fm.alg_fp E0 H0) (fun t ht => PT4.Fm.col_R H.K.nm e (PT4.Fm.alg_fp E0 H0) rX ht) rC k m
+    simp only [Etr_vec _ _ al']
+    exact PT4.Fm.th_R al' ⟨rat3.1.inv, (rat3.1.inv.mul rat3.2.1).neg, rat3.2.2.neg⟩ c m
+  · -- the fields
+    intro y Ψ k w hw l hl L hL
+    obtain ⟨fc, f0, hf⟩ := gvec_tr (N1 + Fintype.card Λ + 100 + 1) (mm M1) al' (-(al⁻¹ * d)) (-δ) (col N1 (XF (ξ (e y)))) (fun k => (k : ℝ)) (EE N1 M1 (Fintype.card Λ) (XF (ξ (e y))) (C (e y)))
+    have := (fld (e y) L).1 fun a => PT4.Fm.gv_down (C := C (e y)) (H.K.nm.good (e y)) (H.K.nm.card (e y)) ((th (-(al⁻¹ * d)) (-δ) al').trans Ψ) (w := w) (k := fun v => k v * fc v)
+      (fun v => ⟨mul_pos (hw v).1 (f0 v), by rw [(hw v).2, hf v, map_smul, smul_smul]; rfl⟩) (l := PT4.Fk.dv ((PT4.Fk.vd l).comp (th (-(al⁻¹ * d)) (-δ) al').toLinearMap))
+      (fun v => by
+        have := hl v
+        rw [hf v, dotProduct_smul, smul_eq_mul] at this
+        rw [PT4.Fk.dv_dot]; exact pos_of_mul_pos_right this (f0 v).le) L hL _ (mem_XF.2 ⟨a, rfl⟩)
+    rw [ge] at this; exact this
+  -- the columns and rows of the window
+  have fw : ∀ y t, t < n' + 2 → al⁻¹ * col N1 (XF (ξ (e y))) (t0 + t) + -(al⁻¹ * d) = bx a b (X y) t := fun y t ht => by
+    rw [H.ef (e y) t ht, ge]; field_simp; ring
+  have gw : ∀ r : ℕ, ((r0 + r : ℕ) : ℝ) + -δ = a + r := fun r => by rw [← hδ]; ring
+  have aq : (a : ℝ) < -(2 * q + 3) := by rw [ha]; linarith
+  have bq : (2 * q + 3 : ℝ) < b := by rw [hb]; linarith
+  have inc := fun y => (P0.grid y).hf
+  have incg := (P0.grid y0).hg
+  have b0 : ∀ y, al⁻¹ * col N1 (XF (ξ (e y))) t0 + -(al⁻¹ * d) = a := fun y => fw y 0 (by omega)
+  have bl : ∀ y, al⁻¹ * col N1 (XF (ξ (e y))) (t0 + (n' + 2 - 1)) + -(al⁻¹ * d) = b := fun y => (fw y (n' + 1) (by omega)).trans (bx_last _ _ _)
+  have g0 : (r0 : ℝ) + -δ = a := by have := gw 0; push_cast at this; simpa using this
+  have gl : ((r0 + (2 * R + 3 - 1) : ℕ) : ℝ) + -δ = b := by rw [gw, ha, hb, show 2 * R + 3 - 1 = 2 * R + 2 by omega]; push_cast; ring
+  have winc : ∀ y t, t < N1 + Fintype.card Λ + 100 + 1 → |al⁻¹ * col N1 (XF (ξ (e y))) t + -(al⁻¹ * d)| ≤ 2 * q + 3 → ∃ i, i < n' + 2 ∧ t = t0 + i := fun y t ht h => by
+    obtain ⟨h1, h2⟩ := abs_le.1 h
+    exact in_win (inc y) (nb := n' + 2) (by omega) (by omega) ht ((b0 y).trans_le (by linarith)) (le_trans (by linarith) (bl y).ge)
+  have winr : ∀ r, r < mm M1 → |(r : ℝ) + -δ| ≤ 2 * q + 3 → ∃ i, i < 2 * R + 3 ∧ r = r0 + i := fun r hr h => by
+    obtain ⟨h1, h2⟩ := abs_le.1 h
+    exact in_win incg (nb := 2 * R + 3) (by omega) (by omega) hr (g0.trans_le (by linarith)) (le_trans (by linarith) gl.ge)
+  refine { grid := P0.grid, same := P0.same, good := P0.good, dist := P0.dist, rig := P0.rig, ne := P0.ne, av := fun y t r o => ?_, caps := fun y k t r ht hr h1 h2 => ?_, int := fun j hj => ?_, mov := fun i => ?_,
+           row := fun j hj => ?_, onlyc := fun y t ht h => ?_, onlyr := fun r hr h => ?_, bdc := fun y => ?_, bdr := ?_ }
+  · -- no valid cell near (0,0)
+    by_contra k
+    push Not at k
+    obtain ⟨k1, k2⟩ := k
+    obtain ⟨i, hi, ei⟩ := winc y _ (ZMod.val_lt t) (k1.trans (by linarith))
+    obtain ⟨j, hj, ej⟩ := winr _ (ZMod.val_lt r) (k2.trans (by linarith))
+    have o' := (okc_same (H.sameJ (e y0) (e y)) t r).1 o (.inl (.inr ()))
+    have o' : 0 ≤ (Etr al d δ (ghost R)).F (col N1 (XF (ξ (e y))) t.val) (r.val : ℝ) := o'
+    have e1 : col N1 (XF (ξ (e y))) t.val = al * (al⁻¹ * col N1 (XF (ξ (e y))) t.val + -(al⁻¹ * d)) + d := by field_simp; ring
+    have e2 : (r.val : ℝ) = ((r.val : ℝ) + -δ) + δ := by ring
+    rw [e1, e2, Etr_F d δ al0, ghost_F] at o'
+    have v1 := pow_le_pow_left₀ (abs_nonneg _) k1 2
+    have v2 := pow_le_pow_left₀ (abs_nonneg _) k2 2
+    rw [sq_abs] at v1 v2
+    have : 2 * (q : ℝ) ^ 2 < (R : ℝ) ^ 2 := by nlinarith
+    linarith
+  · obtain ⟨i, hi, rfl⟩ := winc y t ht h1
+    obtain ⟨j, hj, rfl⟩ := winr r hr h2
+    have := H.freeE (e y) k i j hi hj
+    rw [← H.ef (e y) i hi] at this
+    show 0 < (Etr al⁻¹ (-(al⁻¹ * d)) (-δ) _).F _ _
+    rw [Etr_F _ _ al']; exact this
+  · have hj' : |j| ≤ (R : ℤ) := by omega
+    obtain ⟨i, hi⟩ := int0 j hj'
+    exact ⟨t0 + (i.val + 1), by omega, fun y => (fw y _ (by omega)).trans ((bx_mid _ _ _ i).trans (hi y))⟩
+  · obtain ⟨i, hi⟩ := cs (.inr i)
+    exact ⟨t0 + (i.val + 1), by omega, fun y => (fw y _ (by omega)).trans ((bx_mid _ _ _ i).trans (hi y).symm)⟩
+  · have hj' := abs_le.1 hj
+    refine ⟨r0 + (j + (R + 1)).toNat, by omega, (gw _).trans ?_⟩
+    have : (((j + (R + 1)).toNat : ℤ) : ℝ) = ((j + (R + 1) : ℤ) : ℝ) := by rw [Int.toNat_of_nonneg (by omega)]
+    push_cast at this
+    rw [this, ha]; ring
+  · obtain ⟨i, hi, rfl⟩ := winc y t ht h
+    rcases bx_cases hi with rfl | ⟨i, rfl⟩ | rfl
+    · have := b0 y
+      rw [Nat.add_zero, this, abs_le] at h; linarith [h.1]
+    · have v : ∀ y', al⁻¹ * col N1 (XF (ξ (e y'))) (t0 + (i.val + 1)) + -(al⁻¹ * d) = w y' (c i) := fun y' => (fw y' _ hi).trans (bx_mid _ _ _ i)
+      rcases hc : c i with j | j
+      · exact .inl ⟨j.1, fun y' => (v y').trans (by rw [hc]; rfl)⟩
+      · exact .inr ⟨j, fun y' => (v y').trans (by rw [hc]; rfl)⟩
+    · have := (fw y (n' + 1) (by omega)).trans (bx_last _ _ _)
+      rw [this, abs_le] at h; linarith [h.2]
+  · obtain ⟨i, hi, rfl⟩ := winr r hr h
+    exact ⟨(i : ℤ) - (R + 1), (gw i).trans (by rw [ha]; push_cast; ring)⟩
+  · constructor
+    · exact lt_trans (lt_of_lt_of_eq (inc y 0 t0 t1 (by omega)) (b0 y)) aq
+    · exact lt_trans bq (lt_of_eq_of_lt (bl y).symm (inc y _ _ (by omega) (by omega)))
+  · constructor
+    · exact lt_trans (lt_of_lt_of_eq (incg 0 r0 r1 (by omega)) g0) aq
+    · exact lt_trans bq (lt_of_eq_of_lt gl.symm (incg _ _ (by omega) (by omega)))
+
+end PT4.Fdm
