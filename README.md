@@ -55,7 +55,7 @@ Theorems C and D and Corollary 1.2 have in `Challenge.lean` a form that says les
 
 **Names.** Short names such as `PT4`, `PU6`, `PL.N1`, `PL.N2` and `Short4` are namespaces of the library. They have no meaning in the paper.
 
-Most files of `Library/` are parts of larger files. The first comment of such a file says so.
+Most files of `Library/` are parts of larger files. A comment in such a file says so.
 
 Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved relative to a cited hypothesis` (the Lean theorem has a published theorem as a named hypothesis), `hypothesis` (this published theorem; it has no proof here). The column `assumptions` names it.
 
