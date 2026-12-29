@@ -1688,7 +1688,7 @@ ce9c86c5ebe48494e1c93d7e0b6a60690841d4d1  check.sh
 1dd297e35299aee7c5777c13f2ec818d603205b2  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 f303a8e183e0d486e8e89b8849b36c85157b128a  Library
-80264d1fd274905145cafca35187c44c25b7afee  NamelessShapes
+722c9a1973b3ace54467b28846ed641a026754c4  NamelessShapes
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.

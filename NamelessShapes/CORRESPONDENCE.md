@@ -16,6 +16,8 @@ definitions were read alone, without the printed text and the proofs, and then c
 They are in `DimensionFour.lean`, `FigureOne.lean`, `BasicMaps.lean`, `SmallClaims.lean`, `StretchingPath.lean` (with the step `OneSidedStretching.lean`), `SignsWithoutReflections.lean`, `PyramidsOverMarkedFaces.lean`, `CutsOnTheEdge.lean`, `StepsForTheHosts.lean`,
 `CrossPolytopeOrCube.lean`, `LargeLayoutHosts.lean`, `StrongGoodStars.lean`, `CarrierStars.lean`, `SameCuts.lean`, `SlopesAndTable.lean` and `Library/NamelessSpaces/`, and they were read and compared in the same way. The first comment of each file has the verdicts of the reader. SAME: the Lean statement says what the print says. STRONGER: it says more and implies the print. WEAKER: it says less, and the note says what is missing. FAITHFUL, in the comments of some Lean files: the Lean statement says the same as the statement in words in the same comment. "Reader" in some entries is this reading; the words SAME, STRONGER and WEAKER are the result of the comparison with the print. No entry has the status "proved in part". Two entries near the end have results that the paper does not print in this form (Section 8). The claim on the stars near a good star also has a theorem in `Library/LargeLayout/`; it is a result of [MF].
 
+The printed text in this file is that of version 2 of the paper. The comments of some Lean files quote the same places in an earlier wording, for example Section 2.4 in `StrongGoodStars.lean` and `LargeLayoutHosts.lean` and Section 3.4 in `CornerVectorsNear.lean` and `SameCuts.lean`. Where the two differ, this file has the printed words.
+
 Twenty-two more files have the full form of Theorems C and D, the statements 4.2, 5.1, 6.3 to 6.7 and 8.1 to 8.8, and the texts that belong to them: `BasicMarks.lean` and `ProjectiveStabilizer.lean` (Theorem D), `TheoremCGroups.lean` and `ReflectionFreeGroups.lean` (Theorem C, Corollaries 5.1 and 8.3, Example 6.4),
 `ProjectiveSymmetriesIff.lean` (Corollary 1.2), `AffineClasses.lean` and `AffineClassesAll.lean` (Corollary 4.2), `DistinguishedVertices.lean` (Corollary 5.1), `SymmetryLoci.lean` and `SymmetryLociAll.lean` (Corollary 6.3 and the text after it), `SphereCovering.lean` (Example 6.5),
 `OddInvariants.lean` and `OddStabilizers.lean` (Theorem 6.6, Corollary 6.7), `SlackSlide.lean` and `ReflectionsCompact.lean` (Theorem 8.1, Corollary 8.2), `SignedPermutations.lean` (Corollary 8.4), `DiagonalModel.lean` and `DiagonalLemma.lean` (Lemma 8.5), `RankBound.lean` (Theorem 8.6, Corollaries 8.7 and 8.8),
@@ -2977,7 +2979,7 @@ Printed text:
 
 > Such a star is also good in the first sense, because its hosts have more than $N_*$ vertices for every large integer $N_*$. By [MF, Proposition A.2(i)] the host theorem above holds in this sense.
 >
-> [...] It remains to check that the arguments of [MF, Steps 4.a and 4.e] apply with this stronger notion of a good star. [...] The two statements above, on stars near a good star and on images, take its place. [...] Its proof uses only the host theorem, with functions $c_i$ that are not constant, Step 4.a and an intersection of finitely many open dense sets. Hence the other results of [MF] on good stars that we use hold in this sense too.
+> [...] It remains to check that the arguments of [MF, Steps 4.a and 4.e] apply with this stronger notion of a good star. [...] The two statements above, on stars near a good star and on images, take its place. [...] Its proof uses only the host theorem, with functions $c_i$ that are not constant, Step 4.a and an intersection of finitely many open dense sets. We carry out this argument for our cuts, and with the stronger notion, in the proof of Lemma 3.4. We use no other result of [MF] on good stars.
 
 Status: proved. Lean: `NamelessShapes.StrongGoodStars.good_stars_strong`, `NamelessShapes.LargeLayoutHosts.good_vectors_large`, `NamelessShapes.LargeLayoutHosts.good_lists_large`.
 
@@ -3017,7 +3019,8 @@ Differences and notes:
 - Reader: `good_stars_strong` WEAKER than the whole paragraph: each of its three parts is the same as its printed sentence (such a star is good in the first sense; the host theorem; the stars near such a star and the images). It does not have Step 4.e. `good_vectors_large` WEAKER than the whole paragraph: it is Step 4.e of the companion paper, for hosts of every large size. `good_lists_large` WEAKER in the same way: the form of Step 4.e that Lemma 3.4 uses, with omega = 40.
 - The paragraph is covered by `good_stars_strong` together with `good_vectors_large`. No theorem has both in one statement.
 - `HasHostsOfEveryLargeSize` is the stronger sense of the word good, and `IsGood` is the first sense. `good_vectors_large` is in the notation of the companion paper [MF], and `good_lists_large` is the form for the carriers of this paper.
-- The sentence says which facts the proof of Step 4.e uses. The proofs of the two theorems follow it: the first comment of `LargeLayoutHosts.lean` has them in words.
+- The last two sentences of the quote are newer than this reading. For the cuts of this paper the argument is `good_lists_large`; that no other result of [MF] on good stars is used is a remark on the printed proof and has no theorem.
+- The sentence before them says which facts the proof of Step 4.e uses. The proofs of the two theorems follow it: the first comment of `LargeLayoutHosts.lean` has them in words.
 
 ## Section 3.2: bounded coordinates
 
@@ -3232,7 +3235,7 @@ Differences and notes:
 
 Printed text:
 
-> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. [...] These properties persist under sufficiently small changes of the vectors $a^r$. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near such vectors, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
+> there are for each $R\ge4$ vectors $a^1,\dots,a^R\in\mathbb Q^{d-1}$ with positive entries such that the polyhedron $\{z\ge0,\ \langle a^r,z\rangle\ge1\}$ is simple and each of its $d-1+R$ inequalities gives a facet. [...] The properties of the vectors persist under sufficiently small changes. For each number $R$ of cuts that occurs we fix such vectors and call them the *start values*. For the chosen edges $l$ we choose vectors $a^r_l$, $1\le r\le R$, near the start values, with the entries $a^r_{l,H}$ indexed by the $d-1$ facets $H$ that contain $l$. After a small change we also have
 >
 > $$\tag{3.5} a^{r_1}_{l,H}-2a^{r_2}_{l,H}+a^{r_3}_{l,H}\ne0\qquad\text{for all }H\supset l,$$
 >
@@ -3263,7 +3266,7 @@ theorem corner_vectors_persist (a : ι → Fin D → ℝ) (hp : ∀ r s, 0 < a r
 
 Differences and notes:
 
-- `corner_vectors_persist` is the sentence "These properties persist under sufficiently small changes of the vectors": for every list with positive entries, a simple polyhedron and a facet for each inequality there is `δ > 0` such that all lists within `δ` have the same three properties. The entries can be real, and there is no lower bound for `D` or for the number of cuts.
+- `corner_vectors_persist` is the sentence "The properties of the vectors persist under sufficiently small changes": for every list with positive entries, a simple polyhedron and a facet for each inequality there is `δ > 0` such that all lists within `δ` have the same three properties. The entries can be real, and there is no lower bound for `D` or for the number of cuts.
 - Reader, for `corner_vectors_persist`: STRONGER: one `δ` serves for all lists near the given list, and the positive entries, "simple" and "each inequality gives a facet" all persist. The entries can be real, and the dimension and the number of vectors are any finite numbers; the paper has rational vectors with `d - 1` entries, `d ≥ 4` and `R ≥ 4`. This reading was for this sentence only: it does not cover that such vectors exist, nor (3.5); see `cut_vectors`.
 - Reader, for `cut_vectors`: STRONGER: one rational start list for each number `R ≥ 3` of cuts, such that all lists near it have positive entries, a simple polyhedron, a facet for each inequality, and (3.5) for all triples of cuts with `r₁ ≠ r₃`, not only for the listed slopes.
 - `cut_vectors` is about this one start list. That an arbitrary list with the first property has (3.5) after a small change is not stated. `D` is `d - 1`.
