@@ -1,0 +1,84 @@
+import NamelessShapes.OddStabilizers
+import NamelessShapes.SymmetryLociAll
+import NamelessShapes.ExampleInterval
+
+section
+
+open Set Topology MvPolynomial NamelessShapes.Challenge
+
+namespace StatementsOnly
+
+variable {V : Type} {d : ℕ} {v : V → Fin d → ℝ}
+
+theorem shape_spaces_are_basic_sets :
+    (∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ), IsPolytope v →
+      ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)), IsBasic S ∧ S.Nonempty ∧ Nonempty (ShapeSpace v ≃ₜ S)) ∧
+    ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ,
+      ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Nonempty (ShapeSpace v ≃ₜ S) := by sorry
+
+theorem spaces_with_names (X : Type) [TopologicalSpace X] :
+    (∃ (d : ℕ) (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), IsPolytope v ∧ Nonempty (X ≃ₜ ShapeSpace v)) ↔
+      ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)), IsBasic S ∧ S.Nonempty ∧ Nonempty (X ≃ₜ S) := by sorry
+
+theorem odd_star_symmetry {d : ℕ} {V : Type} [Finite V] {v : V → Fin d → ℝ} (hv : IsPolytope v) {m : ℕ} (hm : Odd m) (p : ShapeSpace₀ v) (U : Set (ShapeSpace₀ v)) (hU : IsOpen U) (hp : p ∈ U)
+    (H : U ≃ₜ Star m) (hc : ∃ k, H ⟨p, hp⟩ = Quot.mk _ (k, ⟨0, le_rfl, one_pos⟩)) :
+    ∃ (w : Realization v) (s : Equiv.Perm V), cls₀ w = p ∧ s ∈ Aut v ∧ s ≠ 1 ∧ s * s = 1 ∧ IsProjIso w.1 w.1 s ∧
+      ∃ χ : Fin d → ℤˣ, χ ≠ 1 ∧ ∀ a i, w.1 (s a) i = ((χ i : ℤ) : ℝ) * w.1 a i := by sorry
+
+theorem end_point_is_centre (e : Icc (0 : ℝ) 1) (he : (e : ℝ) = 0 ∨ (e : ℝ) = 1) :
+    ∃ (U : Set (Icc (0 : ℝ) 1)) (_ : IsOpen U) (h : e ∈ U) (H : U ≃ₜ Star 1), H ⟨e, h⟩ = Quot.mk _ (0, ⟨0, le_rfl, one_pos⟩) := by sorry
+
+theorem odd_actions (A : Type) [Group A] [Finite A] (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [MulAction A S] (hS : IsBasic S) (hA : ActsByBasicMaps A S)
+    (h : (∀ (g : A) (y : S), g • y = y → g = 1) ∨ Odd (Nat.card A) ∨ ∀ y : S, Odd (Nat.card (MulAction.stabilizer A y))) :
+    (∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty (OrbitSpace A S ≃ₜ R)) ∧
+    (S.Nonempty → ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Nonempty (ShapeSpace v ≃ₜ OrbitSpace A S)) := by sorry
+
+theorem odd_shapes {d : ℕ} {V : Type} [Finite V] {v : V → Fin d → ℝ} (hv : IsPolytope v)
+    (h : (∀ (w : Realization v) (s : Equiv.Perm V), IsProjIso w.1 w.1 s → s = 1) ∨ Odd (Nat.card (Aut v))) (e : ℕ) (he : 4 ≤ e) (N : ℕ) :
+    ∃ (V' : Type) (_ : Fintype V') (v' : V' → Fin e → ℝ), N < Fintype.card V' ∧ IsPolytope v' ∧ Nonempty (ShapeSpace v' ≃ₜ ShapeSpace₀ v) := by sorry
+
+def IsSignQuotient (X : Type) [TopologicalSpace X] (r : ℕ) : Prop :=
+  ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)) (_ : MulAction (Fin r → ℤˣ) S), IsBasic S ∧ ActsByBasicMaps (Fin r → ℤˣ) S ∧ Nonempty (X ≃ₜ OrbitSpace (Fin r → ℤˣ) S)
+
+noncomputable def leastRank (X : Type) [TopologicalSpace X] : ℕ := sInf {r | IsSignQuotient X r}
+
+theorem rank_le_dimension {ι : Type} [Fintype ι] (K L : Set (Finset ι)) (n : ℕ) (hK : IsComplex K) (hL : IsComplex L) (hd : ∀ F ∈ K, F.card ≤ n + 1) :
+    IsSignQuotient (space K \ space L : Set (ι → ℝ)) n ∧ leastRank (space K \ space L : Set (ι → ℝ)) ≤ n := by sorry
+
+theorem interval_rank : IsSignQuotient (Icc (0 : ℝ) 1) 1 ∧ leastRank (Icc (0 : ℝ) 1) = 1 := by sorry
+
+theorem fixed_points_basic {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)} [MulAction G S] (hb : ActsByBasicMaps G S) (H : Subgroup G) :
+    ∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty ({y : S | ∀ g ∈ H, g • y = y} ≃ₜ R) := by sorry
+
+theorem basic_maps_fixed_points {ν : Type} [Finite ν] {S : Set (ν → ℝ)} (hS : IsBasic S) {J : Type} [Finite J] (f : J → S → S) (hf : ∀ j, IsBasicMap (S := S) fun y => ((f j y : S) : ν → ℝ)) :
+    ∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty ({y : S | ∀ j, f j y = y} ≃ₜ R) := by sorry
+
+def IsOrientedIso (w w' : V → Fin d → ℝ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : V → ℝ), 0 < LinearMap.det g.toLinearMap ∧ ∀ i, 0 < k i ∧ g (1, w i) = k i • ((1, w' i) : ℝ × (Fin d → ℝ))
+
+abbrev OrientedShapeSpace (v : V → Fin d → ℝ) : Type := Quot fun w w' : Realization v => IsOrientedIso w.1 w'.1
+
+def mirrorPoint (x : Fin d → ℝ) : Fin d → ℝ := fun k => if (k : ℕ) = 0 then -x k else x k
+
+theorem oriented_shapes [Finite V] (hd : 1 ≤ d) (hv : IsPolytope v) :
+    ∃ H : OrientedShapeSpace v ≃ₜ ShapeSpace v ⊕ ShapeSpace v,
+      (∀ w : Realization v, H (Quot.mk _ w) = .inl (cls w) ∨ H (Quot.mk _ w) = .inr (cls w)) ∧
+      ∀ w w' : Realization v, (∀ a, w'.1 a = mirrorPoint (w.1 a)) → H (Quot.mk _ w') = (H (Quot.mk _ w)).swap := by sorry
+
+def cross : Set (Fin 2 → ℝ) := {p | p 0 * p 1 = 0 ∧ p 0 ^ 2 + p 1 ^ 2 < 1}
+
+def turn : Fin 4 → Fin 4 := ![1, 2, 0, 3]
+
+def turns (a : ZMod 3) (k : Fin 4) : Fin 4 := if a = 0 then k else if a = 1 then turn k else turn (turn k)
+
+theorem star_four_legs : IsBasic cross ∧
+    ∃ (a : MulAction (Multiplicative (ZMod 3)) cross) (H : Star 4 ≃ₜ cross),
+      (∀ (g : Multiplicative (ZMod 3)) (k : Fin 4) (t : Ico (0 : ℝ) 1), g • H (Quot.mk _ (k, t)) = H (Quot.mk _ (turns g.toAdd k, t))) ∧
+      (∀ g : Multiplicative (ZMod 3), Continuous fun y : cross => g • y) ∧
+      (∀ g : Multiplicative (ZMod 3), IsSemialgebraic {p : Fin 2 ⊕ Fin 2 → ℝ | ∃ y : cross, p = Sum.elim y.1 (g • y).1}) ∧
+      Nonempty ({y : cross | ∀ g : Multiplicative (ZMod 3), g • y = y} ≃ₜ Ico (0 : ℝ) 1) ∧
+      ∀ (ν : Type) [Finite ν] (B : Set (ν → ℝ)), IsBasic B → IsEmpty ({y : cross | ∀ g : Multiplicative (ZMod 3), g • y = y} ≃ₜ B) := by sorry
+
+end StatementsOnly
+
+end

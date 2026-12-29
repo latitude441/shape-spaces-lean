@@ -64,6 +64,9 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 -	-	text after Corollary 1.3	NamelessShapes.Remarks.tetrahedral_infinitely_many NamelessShapes.Remarks.tetRot_card NamelessShapes.Remarks.unique_of_card_one	-	proved	none	-
 -	-	text after Corollary 1.3: infinitely many for each group	NamelessShapes.Remarks.infinitely_many	-	proved	none	-
 -	-	text after Corollary 6.3 (sets of zeros, the circle)	NamelessShapes.Reflections.prescribed_zero_sets NamelessShapes.Reflections.prescribed_zero_set NamelessShapes.Reflections.circle_examples	-	proved	none	-
+-	-	text after Corollary 6.7: the centre of a star with an odd number of legs	NamelessShapes.PrintedSentences.odd_star_symmetry NamelessShapes.PrintedSentences.end_point_is_centre NamelessShapes.PrintedSentences.only_the_centre NamelessShapes.PrintedSentences.only_the_identity	-	proved	none	-
+-	-	text after Corollary 6.7: actions of groups of odd order and free actions	NamelessShapes.PrintedSentences.odd_actions NamelessShapes.PrintedSentences.odd_shapes	-	proved	none	-
+-	-	sentence of the abstract and Section 1.1: shape spaces with names are the basic sets	NamelessShapes.PrintedSentences.shape_spaces_are_basic_sets NamelessShapes.PrintedSentences.spaces_with_names	-	proved	none	-
 -	-	sentence of the abstract: actions of finite groups	NamelessShapes.Remarks.polynomial_action	-	proved	none	-
 -	-	text after Theorem A	NamelessShapes.Remarks.dimension_four NamelessShapes.Remarks.dimension_four_complex NamelessShapes.Remarks.dimension_four_space	-	proved	none	-
 -	-	text after Theorem A: every closed surface	NamelessShapes.Remarks.closed_surface	-	proved relative to a cited hypothesis	closed surfaces can be triangulated: T. Radó, Über den Begriff der Riemannschen Fläche, Acta Sci. Math. (Szeged) 2 (1925), 101-121, Section 3; see also A. Hatcher, The Kirby torus trick for surfaces, arXiv:1312.3518v3; as the named hypothesis rado (SurfacesAreTriangulable)	-
@@ -103,4 +106,7 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 -	-	not printed in this form (Section 8): at most 2^d vertices	PL.N2.NoRef.point_bound	-	proved	none	-
 -	-	not printed in this form (proof of Corollary 8.4): a cross-polytope or a cube	NamelessShapes.Remarks.cross_polytope_or_cube	-	proved	none	-
 -	-	text after Question 9.6 (a marked face that is kept)	NamelessShapes.Reflections.kept_face_centres NamelessShapes.Reflections.kept_facet_faithful NamelessShapes.Reflections.kept_face	-	proved	none	-
+-	-	text after Question 9.2: the number q(X)	NamelessShapes.PrintedSentences.rank_le_dimension NamelessShapes.PrintedSentences.interval_rank	-	proved	none	-
+-	-	text after Question 9.12: projective maps that preserve the orientation	NamelessShapes.PrintedSentences.oriented_shapes	-	proved	none	-
+-	-	text after Question 9.14: the fixed points and the star with four legs	NamelessShapes.PrintedSentences.fixed_points_basic NamelessShapes.PrintedSentences.basic_maps_fixed_points NamelessShapes.PrintedSentences.star_four_legs	-	proved	none	-
 -	-	published theorem assumed in the text after Theorem A	NamelessShapes.Remarks.SurfacesAreTriangulable	-	hypothesis	-	-

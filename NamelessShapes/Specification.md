@@ -344,4 +344,4 @@ Output of `#print axioms`, run on Mon Dec 28 2026 against the compiled files of 
 'NamelessShapes.Solution.corollary_4_6_print' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-`bash check.sh NamelessShapes` repeats the build and this test for all 212 names of the axiom list.
+`bash check.sh NamelessShapes` repeats the build and this test for all 226 names of the axiom list.

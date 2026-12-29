@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2`.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.1`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the paper, and for standard notions with the usual definition from general knowledge (no book page was opened), and gives examples on which you can test them.
 
@@ -5900,7 +5900,7 @@ Uses: [`NamelessShapes.CutVectors.Tight`](#def-namelessshapes-cutvectors-tight),
 ### File `NamelessShapes/DefinitionTies.lean`
 
 <a id="def-namelessshapes-definitionties-line"></a>
-**`NamelessShapes.DefinitionTies.line`** (line 72). The real line, as a set of points with one coordinate.
+**`NamelessShapes.DefinitionTies.line`** (line 75). The real line, as a set of points with one coordinate.
 
 ```lean
 @[reducible] def NamelessShapes.DefinitionTies.line : Set (Fin 1 → ℝ) :=
@@ -5908,7 +5908,7 @@ Set.univ
 ```
 
 <a id="def-namelessshapes-definitionties-absmap"></a>
-**`NamelessShapes.DefinitionTies.absMap`** (line 75). The absolute value on the line.
+**`NamelessShapes.DefinitionTies.absMap`** (line 78). The absolute value on the line.
 
 ```lean
 def NamelessShapes.DefinitionTies.absMap : ↑NamelessShapes.DefinitionTies.line → Fin 1 → ℝ :=

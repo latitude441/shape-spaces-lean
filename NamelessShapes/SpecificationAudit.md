@@ -1,6 +1,6 @@
 # Specification audit: the definitions
 
-This file compares each definition of `Challenge.lean` with the definition in the paper or, for a standard notion, with the usual definition from general knowledge; no book page was opened (Section 14). It is a reading of definitions. It does not check proofs; Lean does
+This file compares each definition of `Challenge.lean` with the definition in the paper or, for a standard notion, with the usual definition from general knowledge; no book page was opened (Section 14 of this file). It is a reading of definitions. It does not check proofs; Lean does
 that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
 ## 1. Result
@@ -24,7 +24,7 @@ that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE
 | 15 | star with `m` legs | `Star` | Section 7 of the paper | SAME |
 | 16 | the properties (i) and (ii) of Theorem D | `IsEquivariant` | Theorem D | SAME |
 
-This reading is about the definitions, and it found no hidden hypothesis in them. Theorem A (iv) has no hypothesis; Section 11 has the theorem that its proof uses.
+This reading is about the definitions, and it found no hidden hypothesis in them. Theorem A (iv) has no hypothesis; Section 11 of this file has the theorem that its proof uses.
 
 Three statements of `Challenge.lean` say less than the paper prints. The full forms are stated in `PrintedStatements.lean` with Mathlib and the definitions of `Challenge.lean` only, and `PrintedSolution.lean` proves them from the theorems named here:
 
@@ -41,7 +41,7 @@ The last part of `PrintedStatements.lean` states Theorem 4.3 and Corollaries 4.4
 - `IsRegularInBothDirections`: the coordinates of `Θ([w])` are regular in this sense, and there are realizations `W(y)` in the classes of `y` whose coordinates are regular functions on `S`. This is the printed definition.
 - `HasLeastField`: for each subfield `L` of `ℝ` there is a realization with all coordinates in `L` if and only if `K ⊆ L`. This is the printed definition of the least field of realization.
 
-`DefinitionTies.lean` tests three of the definitions below in Lean: `IsBasicMap` (Section 7), `ShapeSpace₀` (Section 4) and the clause (i) of `IsEquivariant` (Section 12).
+`DefinitionTies.lean` tests three of the definitions below in Lean: `IsBasicMap` (Section 7 of this file), `ShapeSpace₀` (Section 4 of this file) and the clause (i) of `IsEquivariant` (Section 12 of this file).
 
 ## 2. How to read the Lean text
 
@@ -288,7 +288,7 @@ complex `K` and a homeomorphism from its space onto the closure of `B` such that
 
 **Use.** The theorems of `Challenge.lean` do not use this definition. Theorem 6.1 and Example 6.2 use it. Theorem 6.1 is proved in `Triangulation.lean`, and the proof of Theorem A (iv) uses it.
 
-**Compared with Theorem 6.1 of the paper.** Same. The complex is an abstract complex on a finite set, as in Section 10, and the printed sentence does not say in which space the complex lies. The theorem of Łojasiewicz (1964, Theorem 3) says more; the entry
+**Compared with Theorem 6.1 of the paper.** Same. The complex is an abstract complex on a finite set, as in Section 10 of this file, and the printed sentence does not say in which space the complex lies. The theorem of Łojasiewicz (1964, Theorem 3) says more; the entry
 of Theorem 6.1 in `CORRESPONDENCE.md` names the differences.
 
 **Mark: SAME.**

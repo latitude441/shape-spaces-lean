@@ -1,0 +1,24 @@
+import NamelessShapes.FigureOne
+
+open Set Topology
+
+namespace NamelessShapes.PrintedSentences
+
+open NamelessShapes.Challenge NamelessShapes.Figure
+
+def HasSymmetryOfOrderTwo {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (p : ShapeSpace₀ v) : Prop :=
+  ∃ (w : Realization v) (s : Equiv.Perm V), cls₀ w = p ∧ s ≠ 1 ∧ s * s = 1 ∧ IsProjIso w.1 w.1 s
+
+theorem only_the_centre :
+    (∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover), N < Fintype.card V ∧ IsProofPolytope v s Θ) ∧
+    ∀ (V : Type) [Finite V] (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover), IsProofPolytope v s Θ →
+      Nonempty (ShapeSpace₀ v ≃ₜ Star 3) ∧
+      ∀ H : ShapeSpace₀ v ≃ₜ Star 3,
+        (∀ p : ShapeSpace₀ v, ∃ U : Set (ShapeSpace₀ v), U = univ ∧ IsOpen U ∧ p ∈ U ∧ Nonempty (U ≃ₜ Star 3)) ∧
+        (∀ p : ShapeSpace₀ v, HasSymmetryOfOrderTwo p ↔ H p = pt 0 o) ∧
+        ∃ p : ShapeSpace₀ v, ¬ HasSymmetryOfOrderTwo p := by sorry
+
+theorem only_the_identity (V : Type) [Finite V] (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover) (h : IsProofPolytope v s Θ) (H : ShapeSpace₀ v ≃ₜ Star 3)
+    (w : Realization v) (hw : H (cls₀ w) ≠ pt 0 o) (τ : Equiv.Perm V) (hτ : IsProjIso w.1 w.1 τ) : τ = 1 := by sorry
+
+end NamelessShapes.PrintedSentences

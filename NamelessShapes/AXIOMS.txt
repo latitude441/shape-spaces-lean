@@ -108,6 +108,14 @@ NamelessShapes.Remarks.infinitely_many: Classical.choice, Quot.sound, propext
 NamelessShapes.Reflections.prescribed_zero_sets: Classical.choice, Quot.sound, propext
 NamelessShapes.Reflections.prescribed_zero_set: Classical.choice, Quot.sound, propext
 NamelessShapes.Reflections.circle_examples: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.odd_star_symmetry: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.end_point_is_centre: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.only_the_centre: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.only_the_identity: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.odd_actions: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.odd_shapes: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.shape_spaces_are_basic_sets: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.spaces_with_names: Classical.choice, Quot.sound, propext
 NamelessShapes.Remarks.polynomial_action: Classical.choice, Quot.sound, propext
 NamelessShapes.Remarks.dimension_four: Classical.choice, Quot.sound, propext
 NamelessShapes.Remarks.dimension_four_complex: Classical.choice, Quot.sound, propext
@@ -196,6 +204,12 @@ NamelessShapes.Remarks.cross_polytope_or_cube: Classical.choice, Quot.sound, pro
 NamelessShapes.Reflections.kept_face_centres: Classical.choice, Quot.sound, propext
 NamelessShapes.Reflections.kept_facet_faithful: Classical.choice, Quot.sound, propext
 NamelessShapes.Reflections.kept_face: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.rank_le_dimension: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.interval_rank: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.oriented_shapes: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.fixed_points_basic: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.basic_maps_fixed_points: Classical.choice, Quot.sound, propext
+NamelessShapes.PrintedSentences.star_four_legs: Classical.choice, Quot.sound, propext
 NamelessShapes.Remarks.SurfacesAreTriangulable: Classical.choice, Quot.sound, propext
 NamelessShapes.Solution.theorem_A: Classical.choice, Quot.sound, propext
 NamelessShapes.Solution.theorem_B: Classical.choice, Quot.sound, propext

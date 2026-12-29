@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the release `shape-spaces-v2`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
+Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the releases `shape-spaces-v2` and `shape-spaces-v2.1`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
 
 For each numbered statement and each lettered step: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (one theorem for each printed statement; Lemmas 3.6 and 3.7 are one theorem) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only; `Solution.lean` proves them).
@@ -9,7 +9,7 @@ For each numbered statement and each lettered step: the printed text, the Lean s
 
 Hypotheses: none for the numbered statements. One claim in the text, that every closed surface is a shape space without names (after Theorem A), uses the theorem of Radó (1925) that closed surfaces can be triangulated, as the named hypothesis `rado`. The paper cites the triangulation theorem of Łojasiewicz as Theorem 6.1. The printed theorem has a proof here, so Theorem A (iv) needs no hypothesis. This proof is borrowed in part: the triangulation of a compact semialgebraic set is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers), and the step from closed sets to the printed form is in `NamelessShapes/Triangulation.lean`.
 
-Every numbered theorem, corollary, lemma, step and example of the paper has a Lean proof. The questions of Section 9 are not claims, so they have no entry. Four more files hold the theorems that are not in `Statements.lean`: `Triangulation.lean` (Theorem 6.1), `TheoremAWithoutHypothesis.lean` (Theorem A with part (iv)
+Every numbered theorem, corollary, lemma, step and example of the paper has a Lean proof. The questions of Section 9 are not claims, so they have no entry; the claims in the text after some of them have one. `CLAIMS.tsv` gives the full Lean name of each theorem, and each entry below names its file: many theorems are not in `Statements.lean`. Four files have theorems of the first version of this list: `Triangulation.lean` (Theorem 6.1), `TheoremAWithoutHypothesis.lean` (Theorem A with part (iv)
 proved from it), `ExampleNotLocallyCompact.lean` (Example 6.2) and `ExampleInterval.lean` (Example 7.1). A second reading compared the statements of these four entries with the printed text: the Lean statements and their
 definitions were read alone, without the printed text and the proofs, and then compared with the print. Each of the four says the same as the printed statement.
 `RemarkTetrahedral.lean` has the text after Corollary 1.3; it was read and compared in the same way. The last part of this file has the claims in the text that have no number: each has an entry with its place.
@@ -39,6 +39,9 @@ Nine files in the folder `Fields/` have Theorem 4.3 and Corollaries 4.4 to 4.6, 
 The statements in this folder were read alone, without comments, proofs and the printed text, and then compared with the intended statements: `theorem_F`, `corollary_F1` and `corollary_F2` are SAME, `corollary_F3` is STRONGER than its first sentence. A later comparison with the printed text found all four the same. The last part of `PrintedStatements.lean` states the four results once more, with Mathlib and the definitions of `Challenge.lean` only.
 
 `DefinitionTies.lean` has five checks of definitions of `Challenge.lean`: three for the classes without names and the action (Section 2.1) and two for the map $e$ in the definition of a basic map (Section 2.2).
+
+Five files that the release `shape-spaces-v2.1` adds have claims of the text without a number: `ShapeSpacesAndBasicSets.lean` (the abstract and Section 1.1; after Corollary 6.7), `OnlyTheCentre.lean` (after Corollary 6.7), `SignQuotients.lean` (after Questions 9.2 and 9.14), `OrientedShapes.lean` (after Question 9.12) and `StarFourLegs.lean` (after Question 9.14).
+Their statements and those of `DefinitionTies.lean` were read alone, with the printed sentences and without proofs. The folder `Readings/` has what the readers saw and what they wrote. FAITHFUL ON A SMALLER SCOPE in these entries means: the Lean statement is a correct form of a part of the printed text, and the note says which part is missing.
 
 Proofs: each theorem of `Statements.lean` has a proof in `Library/`. For 3 statements the folder `ShortProofs/` has a second proof of the same statement, written along the proof
 that the paper prints. The last note of each such entry below names it and says where it differs from the print, and `CLAIMS.tsv` lists it in the column `second_proof`. Where the
@@ -2434,6 +2437,35 @@ Differences and notes:
 
 - Reader: SAME, both theorems, for each `d ≥ 1`. The vertices are `±c e_i` and `(±c, …, ±c)` with `c > 0`, and `mirrorMap i` is the reflection in the hyperplane `x_i = 0`.
 
+## Abstract and Section 1.1: shape spaces with names are the basic sets
+
+Printed text:
+
+> With labels one gets, again up to homeomorphism, exactly the non-empty real solution sets of finitely many polynomial equations and strict inequalities with rational coefficients, by earlier work and a companion paper.
+>
+> The normal form of slack matrices [Dob14, GMTW19] shows that $\mathcal M(P)$ is homeomorphic to a *basic set*, that is, to the set of real solutions of finitely many polynomial equations and strict inequalities with rational coefficients. [...] In the companion paper [MF] we show the converse, in a strong form: each non-empty basic set is the shape space of a $d$-polytope, for each $d\ge4$ [MF, Theorem A].
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.shape_spaces_are_basic_sets`, `NamelessShapes.PrintedSentences.spaces_with_names`.
+
+In `ShapeSpacesAndBasicSets.lean`:
+
+```lean
+theorem shape_spaces_are_basic_sets :
+    (∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ), IsPolytope v →
+      ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)), IsBasic S ∧ S.Nonempty ∧ Nonempty (ShapeSpace v ≃ₜ S)) ∧
+    ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ,
+      ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Nonempty (ShapeSpace v ≃ₜ S)
+theorem spaces_with_names (X : Type) [TopologicalSpace X] :
+    (∃ (d : ℕ) (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), IsPolytope v ∧ Nonempty (X ≃ₜ ShapeSpace v)) ↔
+      ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)), IsBasic S ∧ S.Nonempty ∧ Nonempty (X ≃ₜ S)
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 4).
+- `shape_spaces_are_basic_sets` has the two halves: each polytope of each dimension has a shape space with names that is homeomorphic to a non-empty basic set; each non-empty basic set occurs for each `d ≥ 4`, with more than `N` vertices for each `N`. `spaces_with_names` is the word "exactly".
+- The paper cites both halves. Here they have proofs, because the library contains the theorems of [MF] that the paper uses.
+
 ## A sentence of the abstract: actions of finite groups
 
 Printed text:
@@ -2833,7 +2865,8 @@ theorem clause_is_printed {v : V → Fin d → ℝ} {G S : Type} [Group G] [MulA
 
 Differences and notes:
 
-- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper. They have no separate reading.
+- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper.
+- Reader: `topology_unlabeled` and `same_class_unlabeled` FAITHFUL (AI reader, did not see the proof; `Readings/definition-ties/READING.md`, verdicts 1 and 2). `clause_is_printed` FAITHFUL ON A SMALLER SCOPE (verdict 3): it fixes the action on the classes as the printed one; it does not say that the action is by homeomorphisms. That is `aut_acts_by_homeomorphisms` in the entry on Section 2.1, second paragraph.
 - `topology_unlabeled`: the topology of `ShapeSpace₀ v` is the quotient topology of the subspace topology of the product topology on the lists of points. It is true by the definitions.
 - `same_class_unlabeled`: two realizations have the same class without names if and only if they are equivalent without names. So the quotient identifies no further points.
 - `clause_is_printed`: the clause of Theorems C and D that is written for realizations is the printed formula $\Theta(s(g)c)=g\,\Theta(c)$ for all classes $c$. It is `equivariant_iff` of `Solution.lean` in the words of `Challenge.lean`. `PT4.Grp.combAut v` and `PT4.G.Cls v` are the library names of `Aut v` and `ShapeSpace v`.
@@ -2879,7 +2912,8 @@ theorem abs_not_basic : ¬ IsBasicMap absMap
 
 Differences and notes:
 
-- These theorems test the definition `IsBasicMap` of `Challenge.lean`. They have no separate reading.
+- These theorems test the definition `IsBasicMap` of `Challenge.lean`.
+- Reader: `graph_homeo` FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/definition-ties/READING.md`, verdict 4): it is for some auxiliary map $e$ that the definition allows, not for each one. The example with the square roots and the remark on choices that jump are not in it. `abs_not_basic` was not compared with a text.
 - `graph_homeo`: for a basic map $f$ the map $y\mapsto(y,e(y),f(y))$ is a homeomorphism from $S$ onto a basic set, and its inverse is the projection.
 - `abs_not_basic`: the function $y\mapsto|y|$ on the line is continuous, but it is not a basic map. This is not a claim of the paper.
 
@@ -3612,6 +3646,74 @@ Differences and notes:
 - `steps_for_the_polytope` (statement above) has it at one point `y_0`. `exact_ex` has it for all polytopes `P_y` of the chosen hosts and all `y`. `exact_setup` says it for each group and each set as after the reductions of Section 3.2, with `s` injective and the shape space with names homeomorphic to `S`.
 - Theorem D itself is `theorem_D_basic_marks` in `BasicMarks.lean`.
 
+## Text after Corollary 6.7: the centre of a star with an odd number of legs
+
+Printed text:
+
+> Let a point $p$ of $\mathcal M_0(P)$ have an open neighbourhood that is a star with an odd number of legs and with its centre at $p$. Then $p$ is the class of a realization with a projective symmetry of order two. [...] An end point of $[0,1]$ is an example of such a centre. The condition on the centre is needed: in Figure 1 the whole space on the right is an open neighbourhood of each of its points, but only the centre is the class of a realization with such a symmetry.
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.odd_star_symmetry`, `NamelessShapes.PrintedSentences.end_point_is_centre`, `NamelessShapes.PrintedSentences.only_the_centre`, `NamelessShapes.PrintedSentences.only_the_identity`.
+
+In `ShapeSpacesAndBasicSets.lean`:
+
+```lean
+theorem odd_star_symmetry {d : ℕ} {V : Type} [Finite V] {v : V → Fin d → ℝ} (hv : IsPolytope v) {m : ℕ} (hm : Odd m) (p : ShapeSpace₀ v) (U : Set (ShapeSpace₀ v)) (hU : IsOpen U) (hp : p ∈ U)
+    (H : U ≃ₜ Star m) (hc : ∃ k, H ⟨p, hp⟩ = Quot.mk _ (k, ⟨0, le_rfl, one_pos⟩)) :
+    ∃ (w : Realization v) (s : Equiv.Perm V), cls₀ w = p ∧ s ∈ Aut v ∧ s ≠ 1 ∧ s * s = 1 ∧ IsProjIso w.1 w.1 s ∧
+      ∃ χ : Fin d → ℤˣ, χ ≠ 1 ∧ ∀ a i, w.1 (s a) i = ((χ i : ℤ) : ℝ) * w.1 a i
+theorem end_point_is_centre (e : Icc (0 : ℝ) 1) (he : (e : ℝ) = 0 ∨ (e : ℝ) = 1) :
+    ∃ (U : Set (Icc (0 : ℝ) 1)) (_ : IsOpen U) (h : e ∈ U) (H : U ≃ₜ Star 1), H ⟨e, h⟩ = Quot.mk _ (0, ⟨0, le_rfl, one_pos⟩)
+```
+
+In `OnlyTheCentre.lean`:
+
+```lean
+def HasSymmetryOfOrderTwo {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (p : ShapeSpace₀ v) : Prop :=
+  ∃ (w : Realization v) (s : Equiv.Perm V), cls₀ w = p ∧ s ≠ 1 ∧ s * s = 1 ∧ IsProjIso w.1 w.1 s
+theorem only_the_centre :
+    (∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover), N < Fintype.card V ∧ IsProofPolytope v s Θ) ∧
+    ∀ (V : Type) [Finite V] (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover), IsProofPolytope v s Θ →
+      Nonempty (ShapeSpace₀ v ≃ₜ Star 3) ∧
+      ∀ H : ShapeSpace₀ v ≃ₜ Star 3,
+        (∀ p : ShapeSpace₀ v, ∃ U : Set (ShapeSpace₀ v), U = univ ∧ IsOpen U ∧ p ∈ U ∧ Nonempty (U ≃ₜ Star 3)) ∧
+        (∀ p : ShapeSpace₀ v, HasSymmetryOfOrderTwo p ↔ H p = pt 0 o) ∧
+        ∃ p : ShapeSpace₀ v, ¬ HasSymmetryOfOrderTwo p
+theorem only_the_identity (V : Type) [Finite V] (v : V → Fin 4 → ℝ) (s : ℤˣ ≃* Aut v) (Θ : ShapeSpace v ≃ₜ cover) (h : IsProofPolytope v s Θ) (H : ShapeSpace₀ v ≃ₜ Star 3)
+    (w : Realization v) (hw : H (cls₀ w) ≠ pt 0 o) (τ : Equiv.Perm V) (hτ : IsProjIso w.1 w.1 τ) : τ = 1
+```
+
+Differences and notes:
+
+- Reader: `odd_star_symmetry` FAITHFUL (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 5). It says more than the print: on the realization that is found, the symmetry is a change of signs of the coordinates.
+- Reader: `end_point_is_centre` FAITHFUL (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 6). It is about the space `[0,1]` itself. That `[0,1]` is a space without names is a part of Theorem B.
+- Reader: `only_the_centre` FAITHFUL (AI reader, did not see the proof; `Readings/only-the-centre/READING.md`). "The polytope of the figure" is each polytope that the proof of Theorem C can give for the star with three legs (`IsProofPolytope`, as in the entry on the caption of Figure 1); the first clause says that there are such polytopes with more than `N` vertices for each `N`.
+- `only_the_identity` is not printed. It says that at the other points each projective symmetry of a realization induces the identity on the vertices. It says nothing on a projective map of infinite order that fixes each vertex.
+
+## Text after Corollary 6.7: actions of groups of odd order and free actions
+
+Printed text:
+
+> Free actions, for which all stabilizers are trivial, and all actions of groups of odd order give no new space, by Theorem 6.6: the space without names is then already a space with names, in general of another polytope (Example 6.5).
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.odd_actions`, `NamelessShapes.PrintedSentences.odd_shapes`.
+
+In `ShapeSpacesAndBasicSets.lean`:
+
+```lean
+theorem odd_actions (A : Type) [Group A] [Finite A] (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [MulAction A S] (hS : IsBasic S) (hA : ActsByBasicMaps A S)
+    (h : (∀ (g : A) (y : S), g • y = y → g = 1) ∨ Odd (Nat.card A) ∨ ∀ y : S, Odd (Nat.card (MulAction.stabilizer A y))) :
+    (∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty (OrbitSpace A S ≃ₜ R)) ∧
+    (S.Nonempty → ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Nonempty (ShapeSpace v ≃ₜ OrbitSpace A S))
+theorem odd_shapes {d : ℕ} {V : Type} [Finite V] {v : V → Fin d → ℝ} (hv : IsPolytope v)
+    (h : (∀ (w : Realization v) (s : Equiv.Perm V), IsProjIso w.1 w.1 s → s = 1) ∨ Odd (Nat.card (Aut v))) (e : ℕ) (he : 4 ≤ e) (N : ℕ) :
+    ∃ (V' : Type) (_ : Fintype V') (v' : V' → Fin e → ℝ), N < Fintype.card V' ∧ IsPolytope v' ∧ Nonempty (ShapeSpace v' ≃ₜ ShapeSpace₀ v)
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 7). The scope: finite groups, and all of the sentence but the words "in general of another polytope". No theorem says that the two polytopes are different.
+- `odd_actions` is for a finite group that acts on a basic set by basic maps; `odd_shapes` is for the automorphism group of a polytope, so for its space without names.
+
 ## Section 7: the stars with one, two and three legs
 
 Printed text:
@@ -3717,3 +3819,91 @@ Differences and notes:
 - Reader: what `kept_face` lacks, the name of the fixed vector, is in `kept_face_centres`.
 - Reader: `kept_face_centres` SAME as the sentences on the vector and on `-1`. `kept_facet_faithful` SAME as the sentence on a facet. `kept_face` is a weaker form that does not name the vector.
 - The theorems hold for each proper non-empty face `Z`, not only for a marked one.
+
+## Text after Question 9.2: the number $q(X)$
+
+Printed text:
+
+> For a non-empty space $X=|\mathcal K|-|\mathcal L|$ let $q(X)$ be the least $r$ such that $X$ is homeomorphic to $S/(\mathbb Z/2)^r$ for a basic set $S$ and an action by basic maps. [...] The proof of Theorem A gives $q(X)\le\dim\mathcal K$, and $q([0,1])=1$ by Theorem B.
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.rank_le_dimension`, `NamelessShapes.PrintedSentences.interval_rank`.
+
+In `SignQuotients.lean`:
+
+```lean
+def IsSignQuotient (X : Type) [TopologicalSpace X] (r : ℕ) : Prop :=
+  ∃ (ν : Type) (_ : Finite ν) (S : Set (ν → ℝ)) (_ : MulAction (Fin r → ℤˣ) S), IsBasic S ∧ ActsByBasicMaps (Fin r → ℤˣ) S ∧ Nonempty (X ≃ₜ OrbitSpace (Fin r → ℤˣ) S)
+noncomputable def leastRank (X : Type) [TopologicalSpace X] : ℕ := sInf {r | IsSignQuotient X r}
+theorem rank_le_dimension {ι : Type} [Fintype ι] (K L : Set (Finset ι)) (n : ℕ) (hK : IsComplex K) (hL : IsComplex L) (hd : ∀ F ∈ K, F.card ≤ n + 1) :
+    IsSignQuotient (space K \ space L : Set (ι → ℝ)) n ∧ leastRank (space K \ space L : Set (ι → ℝ)) ≤ n
+theorem interval_rank : IsSignQuotient (Icc (0 : ℝ) 1) 1 ∧ leastRank (Icc (0 : ℝ) 1) = 1
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 8).
+- `leastRank X` is $q(X)$. In Lean the least element of the empty set is `0`; so each theorem also says that a presentation with the stated `r` exists. The question itself, whether $q$ is bounded, is open and is not in Lean.
+
+## Text after Question 9.12: projective maps that preserve the orientation
+
+Printed text:
+
+> For a given $d\ge1$, which spaces occur without names if the realizations of $d$-polytopes are taken modulo the projective maps that preserve the orientation, that is, if the linear bijection $A$ in Section 2.1 must have a positive determinant? [...] With names the answer is simple: the space consists of two disjoint copies of $\mathcal M(P)$. [...] Its sign does not change under the maps that preserve the orientation, and a reflection changes it. So each class in $\mathcal M(P)$ is divided into two.
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.oriented_shapes`.
+
+In `OrientedShapes.lean`:
+
+```lean
+def IsOrientedIso (w w' : V → Fin d → ℝ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : V → ℝ), 0 < LinearMap.det g.toLinearMap ∧ ∀ i, 0 < k i ∧ g (1, w i) = k i • ((1, w' i) : ℝ × (Fin d → ℝ))
+abbrev OrientedShapeSpace (v : V → Fin d → ℝ) : Type := Quot fun w w' : Realization v => IsOrientedIso w.1 w'.1
+def mirrorPoint (x : Fin d → ℝ) : Fin d → ℝ := fun k => if (k : ℕ) = 0 then -x k else x k
+theorem oriented_shapes [Finite V] (hd : 1 ≤ d) (hv : IsPolytope v) :
+    ∃ H : OrientedShapeSpace v ≃ₜ ShapeSpace v ⊕ ShapeSpace v,
+      (∀ w : Realization v, H (Quot.mk _ w) = .inl (cls w) ∨ H (Quot.mk _ w) = .inr (cls w)) ∧
+      ∀ w w' : Realization v, (∀ a, w'.1 a = mirrorPoint (w.1 a)) → H (Quot.mk _ w') = (H (Quot.mk _ w)).swap
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 9). The scope: `d ≥ 1`, as in the question (for `d = 0` the sentence is false), and "its sign" is the copy in which the class lies.
+- The print uses the determinant of the vertices of a flag. No theorem here names this determinant or says that it is not `0`; the proof uses a continuous section in its place. The change of sign is stated for the reflection in the first coordinate.
+- The question without names is open and is not in Lean.
+
+## Text after Question 9.14: the fixed points and the star with four legs
+
+Printed text:
+
+> The condition on the fixed points is necessary, because the points of a basic set that some basic maps fix form a set that is homeomorphic to a basic set. It is not always satisfied. The star $T_4$ with four legs is homeomorphic to the basic set $\{xy=0,\ x^2+y^2<1\}$. Let a group of order three permute three of the legs and fix the points of the fourth. The set of the fixed points is $T_1=[0,1)$. By Theorem B(i) it is not homeomorphic to a basic set, because each non-empty basic set is a shape space with names.
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.fixed_points_basic`, `NamelessShapes.PrintedSentences.basic_maps_fixed_points`, `NamelessShapes.PrintedSentences.star_four_legs`.
+
+In `SignQuotients.lean`:
+
+```lean
+theorem fixed_points_basic {G : Type} [Group G] [Finite G] {ν : Type} [Finite ν] {S : Set (ν → ℝ)} [MulAction G S] (hb : ActsByBasicMaps G S) (H : Subgroup G) :
+    ∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty ({y : S | ∀ g ∈ H, g • y = y} ≃ₜ R)
+theorem basic_maps_fixed_points {ν : Type} [Finite ν] {S : Set (ν → ℝ)} (hS : IsBasic S) {J : Type} [Finite J] (f : J → S → S) (hf : ∀ j, IsBasicMap (S := S) fun y => ((f j y : S) : ν → ℝ)) :
+    ∃ (κ : Type) (_ : Finite κ) (R : Set (κ → ℝ)), IsBasic R ∧ Nonempty ({y : S | ∀ j, f j y = y} ≃ₜ R)
+```
+
+In `StarFourLegs.lean`:
+
+```lean
+def cross : Set (Fin 2 → ℝ) := {p | p 0 * p 1 = 0 ∧ p 0 ^ 2 + p 1 ^ 2 < 1}
+def turn : Fin 4 → Fin 4 := ![1, 2, 0, 3]
+def turns (a : ZMod 3) (k : Fin 4) : Fin 4 := if a = 0 then k else if a = 1 then turn k else turn (turn k)
+theorem star_four_legs : IsBasic cross ∧
+    ∃ (a : MulAction (Multiplicative (ZMod 3)) cross) (H : Star 4 ≃ₜ cross),
+      (∀ (g : Multiplicative (ZMod 3)) (k : Fin 4) (t : Ico (0 : ℝ) 1), g • H (Quot.mk _ (k, t)) = H (Quot.mk _ (turns g.toAdd k, t))) ∧
+      (∀ g : Multiplicative (ZMod 3), Continuous fun y : cross => g • y) ∧
+      (∀ g : Multiplicative (ZMod 3), IsSemialgebraic {p : Fin 2 ⊕ Fin 2 → ℝ | ∃ y : cross, p = Sum.elim y.1 (g • y).1}) ∧
+      Nonempty ({y : cross | ∀ g : Multiplicative (ZMod 3), g • y = y} ≃ₜ Ico (0 : ℝ) 1) ∧
+      ∀ (ν : Type) [Finite ν] (B : Set (ν → ℝ)), IsBasic B → IsEmpty ({y : cross | ∀ g : Multiplicative (ZMod 3), g • y = y} ≃ₜ B)
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 10). The scope: "some basic maps" is a finite family of basic maps from the set to itself; an infinite family is not covered. The example with the four legs is stated in full.
+- In `star_four_legs` the graphs of the action are semialgebraic over $\mathbb Q$, so the example satisfies the other hypotheses of Question 9.14. The question itself is open and is not in Lean.

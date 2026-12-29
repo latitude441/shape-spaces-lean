@@ -1,0 +1,152 @@
+import Mathlib
+
+namespace PU6
+
+def IsPolytope {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+
+def IsFace {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+
+def IsCombIso {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, IsFace v Z ↔ IsFace w (σ '' Z)
+
+def CombEquiv {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, IsCombIso v w σ
+
+def IsProjIso {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+
+def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), IsPolytope w → ∀ σ : ι ≃ κ, IsCombIso v w σ → IsProjIso v w σ
+
+end PU6
+
+namespace NamelessShapes.Challenge
+
+open MvPolynomial
+
+def IsPolytope {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+
+def IsFace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+
+def IsCombIso {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') : Prop :=
+  ∀ Z : Set V, IsFace v Z ↔ IsFace w (σ '' Z)
+
+def IsProjIso {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : V → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+
+abbrev Realization {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {w : V → Fin d → ℝ // IsPolytope w ∧ IsCombIso v w (Equiv.refl V)}
+
+abbrev ShapeSpace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := Quot fun w w' : Realization v => IsProjIso w.1 w'.1 (Equiv.refl V)
+
+abbrev ShapeSpace₀ {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := Quot fun w w' : Realization v => ∃ σ : V ≃ V, IsProjIso w.1 w'.1 σ
+
+abbrev cls {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Realization v) : ShapeSpace v := Quot.mk _ w
+
+abbrev cls₀ {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Realization v) : ShapeSpace₀ v := Quot.mk _ w
+
+def IsRenamed {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (σ : Equiv.Perm V) (w w' : Realization v) : Prop := ∀ a, w'.1 (σ a) = w.1 a
+
+def IsBasic {ν : Type} (S : Set (ν → ℝ)) : Prop :=
+  ∃ E P : Finset (MvPolynomial ν ℚ), S = {x | (∀ f ∈ E, aeval x f = 0) ∧ ∀ f ∈ P, 0 < aeval x f}
+
+def IsBasicMap {ν μ : Type} {S : Set (ν → ℝ)} (f : S → μ → ℝ) : Prop :=
+  Continuous f ∧ ∃ (κ : Type) (_ : Finite κ) (e : S → κ → ℝ),
+    Continuous e ∧ IsBasic (Set.range fun y : S => (Sum.elim y.1 (Sum.elim (e y) (f y)) : ν ⊕ (κ ⊕ μ) → ℝ))
+
+end NamelessShapes.Challenge
+
+namespace PT4.Grp
+
+def combAut {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Subgroup (Equiv.Perm ι) where
+  carrier := {σ | PU6.IsCombIso v v σ}
+  one_mem' := sorry
+  mul_mem' := sorry
+  inv_mem' := sorry
+
+end PT4.Grp
+
+namespace PT4.G
+
+open PU6 (IsPolytope IsFace IsCombIso IsProjIso)
+
+def Real {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {w : V → Fin d → ℝ // IsPolytope w ∧ IsCombIso v w (Equiv.refl V)}
+
+def setoid {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Setoid (Real v) where
+  r w w' := IsProjIso w.1 w'.1 (Equiv.refl V)
+  iseqv := sorry
+
+def Cls {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := Quotient (setoid v)
+
+end PT4.G
+
+section
+
+open PT4.G
+
+namespace PT4.Cor
+
+open PU6 (IsPolytope IsCombIso IsProjIso)
+
+open PT4.Grp (combAut)
+
+variable {V : Type} {d : ℕ} {v : V → Fin d → ℝ}
+
+theorem renamed {σ : Equiv.Perm V} (h : σ ∈ combAut v) (w : Real v) : ∃ w' : Real v, ∀ a, w'.1 (σ a) = w.1 a := by sorry
+
+noncomputable def rn (σ : PT4.Grp.combAut v) (w : Real v) : Real v := (renamed σ.2 w).choose
+
+end PT4.Cor
+
+end
+
+section
+
+open Module PT4.G Set Topology
+
+open PT4.Grp (combAut)
+
+namespace PL.N1
+
+variable {V : Type} {d : ℕ} (v : V → Fin d → ℝ)
+
+noncomputable instance clsAct : MulAction (combAut v) (Cls v) where
+  smul σ := Quotient.map' (s₁ := setoid v) (s₂ := setoid v) (PT4.Cor.rn σ) (by sorry)
+  one_smul c := sorry
+  mul_smul σ τ c := sorry
+
+end PL.N1
+
+end
+
+section
+
+open MvPolynomial Set
+
+namespace NamelessShapes.DefinitionTies
+
+open NamelessShapes.Challenge
+
+theorem graph_homeo {ν μ : Type} {S : Set (ν → ℝ)} {f : S → μ → ℝ} (h : IsBasicMap f) :
+    ∃ (κ : Type) (_ : Finite κ) (e : S → κ → ℝ) (B : Set (ν ⊕ (κ ⊕ μ) → ℝ)) (H : S ≃ₜ B), Continuous e ∧ IsBasic B ∧
+      (∀ y, (H y).1 = Sum.elim y.1 (Sum.elim (e y) (f y))) ∧ ∀ b : B, (H.symm b).1 = fun i => b.1 (.inl i) := by sorry
+
+variable {V : Type} {d : ℕ}
+
+theorem topology_unlabeled (v : V → Fin d → ℝ) : (inferInstance : TopologicalSpace (ShapeSpace₀ v)) =
+    TopologicalSpace.coinduced (cls₀ : Realization v → ShapeSpace₀ v) (TopologicalSpace.induced Subtype.val Pi.topologicalSpace) := by sorry
+
+theorem same_class_unlabeled {v : V → Fin d → ℝ} (w w' : Realization v) : cls₀ w = cls₀ w' ↔ ∃ σ : V ≃ V, IsProjIso w.1 w'.1 σ := by sorry
+
+theorem clause_is_printed {v : V → Fin d → ℝ} {G S : Type} [Group G] [MulAction G S] (s : G ≃* PT4.Grp.combAut v) (Θ : ShapeSpace v → S) :
+    (∀ (g : G) (w w' : Realization v), IsRenamed (s g : Equiv.Perm V) w w' → Θ (cls w') = g • Θ (cls w)) ↔
+      ∀ (g : G) (c : PT4.G.Cls v), Θ (s g • c) = g • Θ c := by sorry
+
+end NamelessShapes.DefinitionTies
+
+end

@@ -1,8 +1,8 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2`. "Section 1", "Section 4" and "Section 5" are sections of that file.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.1`. "Section 1", "Section 4" and "Section 5" are sections of that file.
 
-One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
+One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table; the six rows that release `shape-spaces-v2.1` adds are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
 A long statement can use many definitions. The entry names those that the statement mentions directly; the text of each definition names those that it uses in turn.
 
@@ -5293,7 +5293,8 @@ theorem NamelessShapes.DefinitionTies.clause_is_printed {V : Type} {d : ℕ} {v 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper. They have no separate reading.
+- These theorems test the definitions of `Challenge.lean`; they are not claims of the paper.
+- Reader: `topology_unlabeled` and `same_class_unlabeled` FAITHFUL (AI reader, did not see the proof; `Readings/definition-ties/READING.md`, verdicts 1 and 2). `clause_is_printed` FAITHFUL ON A SMALLER SCOPE (verdict 3): it fixes the action on the classes as the printed one; it does not say that the action is by homeomorphisms. That is `aut_acts_by_homeomorphisms` in the entry on Section 2.1, second paragraph.
 - `topology_unlabeled`: the topology of `ShapeSpace₀ v` is the quotient topology of the subspace topology of the product topology on the lists of points. It is true by the definitions.
 - `same_class_unlabeled`: two realizations have the same class without names if and only if they are equivalent without names. So the quotient identifies no further points.
 - `clause_is_printed`: the clause of Theorems C and D that is written for realizations is the printed formula $\Theta(s(g)c)=g\,\Theta(c)$ for all classes $c$. It is `equivariant_iff` of `Solution.lean` in the words of `Challenge.lean`. `PT4.Grp.combAut v` and `PT4.G.Cls v` are the library names of `Aut v` and `ShapeSpace v`.
@@ -5391,7 +5392,8 @@ theorem NamelessShapes.DefinitionTies.abs_not_basic :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- These theorems test the definition `IsBasicMap` of `Challenge.lean`. They have no separate reading.
+- These theorems test the definition `IsBasicMap` of `Challenge.lean`.
+- Reader: `graph_homeo` FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/definition-ties/READING.md`, verdict 4): it is for some auxiliary map $e$ that the definition allows, not for each one. The example with the square roots and the remark on choices that jump are not in it. `abs_not_basic` was not compared with a text.
 - `graph_homeo`: for a basic map $f$ the map $y\mapsto(y,e(y),f(y))$ is a homeomorphism from $S$ onto a basic set, and its inverse is the projection.
 - `abs_not_basic`: the function $y\mapsto|y|$ on the line is continuous, but it is not a basic map. This is not a claim of the paper.
 
