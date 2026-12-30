@@ -20,3 +20,7 @@ globs = ["Library.+"]
 [[lean_lib]]
 name = "NamelessShapes"
 globs = ["NamelessShapes.+"]
+
+[[lean_lib]]
+name = "AuditExtra"
+globs = ["AuditExtra.+"]

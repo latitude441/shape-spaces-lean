@@ -1,13 +1,13 @@
 printed	label	kind	lean	challenge	status	assumptions	second_proof
-A	thm:C	theorem	NamelessShapes.Triangulation.theorem_A_full NamelessShapes.thm_C	NamelessShapes.Solution.theorem_A	proved	none (NamelessShapes.thm_C and the second proof have the triangulation theorem as a hypothesis in part (iv); NamelessShapes.Triangulation.theorem_A_full has no hypothesis)	Short4.A.thm_C_short
-B	thm:D	theorem	NamelessShapes.thm_D	NamelessShapes.Solution.theorem_B	proved	none	-
-1.1	cor:count	corollary	NamelessShapes.cor_count	NamelessShapes.Solution.corollary_1_1	proved	none	-
-C	thm:B	theorem	NamelessShapes.Reflections.theorem_C_printed NamelessShapes.Reflections.reflection_free_cases NamelessShapes.thm_B NamelessShapes.Solution.theorem_C_print	NamelessShapes.Solution.theorem_C NamelessShapes.Solution.theorem_C_print	proved	none	-
-D	thm:A	theorem	NamelessShapes.Reflections.theorem_D_basic_marks NamelessShapes.Reflections.theorem_D_names NamelessShapes.thm_A NamelessShapes.Solution.theorem_D_print	NamelessShapes.Solution.theorem_D NamelessShapes.Solution.theorem_D_print	proved	none	-
-1.2	cor:affine	corollary	NamelessShapes.Reflections.projective_symmetries_iff NamelessShapes.Reflections.projMap_eq NamelessShapes.cor_affine NamelessShapes.Solution.corollary_1_2_print	NamelessShapes.Solution.corollary_1_2 NamelessShapes.Solution.corollary_1_2_print	proved	none	-
-1.3	cor:finite	corollary	NamelessShapes.cor_finite	NamelessShapes.Solution.corollary_1_3	proved	none	-
-1.4	cor:exchange	corollary	NamelessShapes.cor_exchange	NamelessShapes.Solution.corollary_1_4	proved	none	-
-E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	none	Short4.E.thm_E_short
+A	thm:C	theorem	NamelessShapes.Triangulation.theorem_A_full NamelessShapes.thm_C NamelessShapes.Solution.theorem_A	AuditExtra.Solution.Theorem_A	proved	none (NamelessShapes.thm_C and the second proof have the triangulation theorem as a hypothesis in part (iv); NamelessShapes.Triangulation.theorem_A_full has no hypothesis)	Short4.A.thm_C_short
+B	thm:D	theorem	NamelessShapes.thm_D NamelessShapes.Solution.theorem_B	AuditExtra.Solution.Theorem_B	proved	none	-
+1.1	cor:count	corollary	NamelessShapes.cor_count NamelessShapes.Solution.corollary_1_1	AuditExtra.Solution.Corollary_1_1	proved	none	-
+C	thm:B	theorem	NamelessShapes.Reflections.theorem_C_printed NamelessShapes.Reflections.reflection_free_cases NamelessShapes.thm_B NamelessShapes.Solution.theorem_C_print	AuditExtra.Solution.Theorem_C	proved	none	-
+D	thm:A	theorem	NamelessShapes.Reflections.theorem_D_basic_marks NamelessShapes.Reflections.theorem_D_names NamelessShapes.thm_A NamelessShapes.Solution.theorem_D_print	AuditExtra.Solution.Theorem_D	proved	none	-
+1.2	cor:affine	corollary	NamelessShapes.Reflections.projective_symmetries_iff NamelessShapes.Reflections.projMap_eq NamelessShapes.cor_affine NamelessShapes.Solution.corollary_1_2_print	AuditExtra.Solution.Corollary_1_2	proved	none	-
+1.3	cor:finite	corollary	NamelessShapes.cor_finite NamelessShapes.Solution.corollary_1_3	AuditExtra.Solution.Corollary_1_3	proved	none	-
+1.4	cor:exchange	corollary	NamelessShapes.cor_exchange NamelessShapes.Solution.corollary_1_4	AuditExtra.Solution.Corollary_1_4	proved	none	-
+E	thm:E	theorem	NamelessShapes.thm_E NamelessShapes.Solution.theorem_E	AuditExtra.Solution.Theorem_E	proved	none	Short4.E.thm_E_short
 2.1	lem:forget	lemma	NamelessShapes.lem_forget	-	proved	none	-
 2.2	lem:model	lemma	NamelessShapes.lem_model	-	proved	none	-
 2.3	lem:field	lemma	NamelessShapes.lem_field	-	proved	none	-
@@ -25,10 +25,10 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 4.d	st:cube	step	NamelessShapes.cube_fixed PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
 4.e	st:flag	step	NamelessShapes.flag_fixed PL.N2.Ex.steps_ex NamelessShapes.Remarks.steps_for_the_polytope	-	proved	none (NamelessShapes.Remarks.steps_for_the_polytope has the step for the printed polytope with no hypothesis on hosts; the first theorem has the hypotheses Large and Facts, which hold together by PL.N2.Ex.steps_ex)	-
 4.2	cor:affine-classes	corollary	NamelessShapes.Reflections.affine_classes NamelessShapes.Reflections.affine_classes_printed NamelessShapes.Reflections.pairOrbits_retract	-	proved	none	-
-4.3	thm:fields	theorem	NamelessShapes.Solution.theorem_4_3_print NamelessShapes.Fields.theorem_F NamelessShapes.Fields.fields_with_group	-	proved	none	-
-4.4	cor:onefield	corollary	NamelessShapes.Solution.corollary_4_4_print NamelessShapes.Fields.corollary_F1 NamelessShapes.Fields.one_point NamelessShapes.Fields.fields_one_point	-	proved	none	-
-4.5	cor:everyfield	corollary	NamelessShapes.Solution.corollary_4_5_print NamelessShapes.Fields.corollary_F2	-	proved	none	-
-4.6	cor:abelianfield	corollary	NamelessShapes.Solution.corollary_4_6_print NamelessShapes.Fields.corollary_F3	-	proved	none	-
+4.3	thm:fields	theorem	NamelessShapes.Solution.theorem_4_3_print NamelessShapes.Fields.theorem_F NamelessShapes.Fields.fields_with_group	AuditExtra.Solution.Theorem_4_3	proved	none	-
+4.4	cor:onefield	corollary	NamelessShapes.Solution.corollary_4_4_print NamelessShapes.Fields.corollary_F1 NamelessShapes.Fields.one_point NamelessShapes.Fields.fields_one_point	AuditExtra.Solution.Corollary_4_4	proved	none	-
+4.5	cor:everyfield	corollary	NamelessShapes.Solution.corollary_4_5_print NamelessShapes.Fields.corollary_F2	AuditExtra.Solution.Corollary_4_5	proved	none	-
+4.6	cor:abelianfield	corollary	NamelessShapes.Solution.corollary_4_6_print NamelessShapes.Fields.corollary_F3	AuditExtra.Solution.Corollary_4_6	proved	none	-
 5.1	cor:subgroups	corollary	NamelessShapes.Reflections.distinguished_vertices NamelessShapes.Reflections.subgroup_quotient NamelessShapes.Reflections.orbit_homeo	-	proved	none	-
 5.2	cor:maps	corollary	NamelessShapes.RegularMaps.regular_maps_without_names	-	proved	none	-
 6.1	thm:loj	theorem	NamelessShapes.Triangulation.theorem_6_1	-	proved	none	-
@@ -47,7 +47,7 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 8.6	thm:rank	theorem	NamelessShapes.Reflections.rank_bound	-	proved	none	-
 8.7	cor:odd	corollary	NamelessShapes.Reflections.odd_classes	-	proved	none	-
 8.8	cor:least	corollary	NamelessShapes.Reflections.least_dimension	-	proved	none	-
-8.9	thm:mirror4	theorem	NamelessShapes.Reflections.mirror_compact_four NamelessShapes.Reflections.nine_attained	-	proved	none	-
+8.9	thm:mirror4	theorem	NamelessShapes.Reflections.mirror_compact_four NamelessShapes.Reflections.nine_attained AuditExtra.Solution.Theorem_8_9	AuditExtra.Solution.Theorem_8_9	proved	none	-
 8.10	cor:mirror4	corollary	NamelessShapes.Reflections.compact_condition_four NamelessShapes.Reflections.no_reflection_four	-	proved	none	-
 8.11	thm:mirror5	theorem	NamelessShapes.Reflections.mirror_fixes_shapes NamelessShapes.Reflections.mirror_fixes_shapes_not_four	-	proved	none	-
 8.12	cor:mirror5	corollary	NamelessShapes.Reflections.mirror_trivial_action NamelessShapes.Reflections.mirror_unique NamelessShapes.Reflections.mirror_unique_four	-	proved	none	-
@@ -58,7 +58,7 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 8.17	lem:normalform	lemma	NamelessShapes.KeptExact.normal_form	-	proved	none	-
 8.18	lem:keptcarrier	lemma	NamelessShapes.KeptExact.carrier_of_polygons NamelessShapes.KeptExact.alpha_apply	-	proved	none	-
 8.19	thm:fixline	theorem	NamelessShapes.Reflections.reversed_lines_fixed	-	proved	none	-
--	-	text after Theorem E	NamelessShapes.condition_needed	NamelessShapes.Solution.condition_is_needed	proved	none	-
+-	-	text after Theorem E	NamelessShapes.condition_needed	AuditExtra.Solution.Condition_needed	proved	none	-
 -	-	text after Theorem E: the two alternatives are polar	NamelessShapes.Remarks.alternatives_polar NamelessShapes.Remarks.polar_exists NamelessShapes.Remarks.polar_polytope	-	proved	none	-
 -	-	text after Theorem E: the cross-polytope and the cube	NamelessShapes.Remarks.cross_polytope NamelessShapes.Remarks.cube	-	proved	none	-
 -	-	text after Corollary 1.3	NamelessShapes.Remarks.tetrahedral_infinitely_many NamelessShapes.Remarks.tetRot_card NamelessShapes.Remarks.unique_of_card_one	-	proved	none	-
@@ -109,4 +109,7 @@ E	thm:E	theorem	NamelessShapes.thm_E	NamelessShapes.Solution.theorem_E	proved	no
 -	-	text after Question 9.2: the number q(X)	NamelessShapes.PrintedSentences.rank_le_dimension NamelessShapes.PrintedSentences.interval_rank	-	proved	none	-
 -	-	text after Question 9.12: projective maps that preserve the orientation	NamelessShapes.PrintedSentences.oriented_shapes	-	proved	none	-
 -	-	text after Question 9.14: the fixed points and the star with four legs	NamelessShapes.PrintedSentences.fixed_points_basic NamelessShapes.PrintedSentences.basic_maps_fixed_points NamelessShapes.PrintedSentences.star_four_legs	-	proved	none	-
+-	-	text after Theorem 8.1: every automorphism with such a facet or vertex	NamelessShapes.Reflections.facet_exchange NamelessShapes.Reflections.vertex_exchange	-	proved	none	-
+-	-	Section 8.5: when alpha(g) is a reflection	NamelessShapes.KeptExact.mir_of_refl NamelessShapes.KeptExact.refl_of_mir	-	proved	none	-
+-	-	text after Question 9.2: q(X) and the number of weak inequalities	NamelessShapes.PrintedSentences.weak_is_quotient	-	proved	none	-
 -	-	published theorem assumed in the text after Theorem A	NamelessShapes.Remarks.SurfacesAreTriangulable	-	hypothesis	-	-

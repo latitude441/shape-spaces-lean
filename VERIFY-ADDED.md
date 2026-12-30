@@ -1,6 +1,6 @@
-# Verification guide, fourth part: the statements that release `shape-spaces-v2.1` adds
+# Verification guide, fourth part: statements without a number that the releases `shape-spaces-v2.1` and `shape-spaces-v2.2` add
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.1`. It has the 6 entries for claims in the text without a number that this release adds (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.2`. It has the 6 entries for claims in the text without a number that release `shape-spaces-v2.1` added (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use. The last part has the 3 entries (5 theorems) that release `shape-spaces-v2.2` adds to the table. Their proofs are older; no reader has compared them with the print.
 
 The printed text is quoted from `CORRESPONDENCE.md`. The statements, the axioms and the definitions are what Lean prints for the compiled files. The verdicts of the readers are in the notes of each entry; the folder `NamelessShapes/Readings/` has what the readers saw and wrote. Three of the six entries are FAITHFUL ON A SMALLER SCOPE: the note says what is missing.
 
@@ -568,3 +568,150 @@ fun (a : ZMod 3) (k : Fin 4) ↦
 ```
 
 Uses: [`NamelessShapes.PrintedSentences.turn`](#def-namelessshapes-printedsentences-turn).
+
+## Added to the table in release `shape-spaces-v2.2`
+
+### text after Theorem 8.1: every automorphism with such a facet or vertex
+
+**Informal statement** (printed text):
+
+> Let $s$ be any automorphism of a polytope $P$ for which there is a facet $A$ as in (i) or a vertex $a$ as in (ii). Then $s$ fixes each class in each compact component of $\mathcal M(P)$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.Reflections.facet_exchange` (file `NamelessShapes/ReflectionsCompact.lean`):
+
+```lean
+theorem NamelessShapes.Reflections.facet_exchange {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v)
+  (w : PT4.G.Real v) (hK : IsCompact (connectedComponent (PT4.G.cl w))) {s : V ≃ V} (hs : s ∈ PT4.Grp.combAut v)
+  {A : Set V} (hA : PT4Fin.IsFacet v A) (ha : ⇑s '' A ≠ A) (hc : A ∪ ⇑s '' A = Set.univ)
+  (hf : ∀ (Z : Set V), PT4Fin.IsFacet v Z → Z ≠ A → Z ≠ ⇑s '' A → ⇑s '' Z = Z) : PU6.IsProjIso (↑w) (↑w) s
+```
+
+```text
+'NamelessShapes.Reflections.facet_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+
+**Lean theorem** `NamelessShapes.Reflections.vertex_exchange` (file `NamelessShapes/ReflectionsCompact.lean`):
+
+```lean
+theorem NamelessShapes.Reflections.vertex_exchange {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v)
+  (w : PT4.G.Real v) (hK : IsCompact (connectedComponent (PT4.G.cl w))) {s : V ≃ V} (hs : s ∈ PT4.Grp.combAut v) {a : V}
+  (ha : s a ≠ a) (hc : ∀ (Z : Set V), PT4Fin.IsFacet v Z → a ∈ Z ∨ s a ∈ Z)
+  (hf : ∀ (b : V), b ≠ a → b ≠ s a → s b = b) : PU6.IsProjIso (↑w) (↑w) s
+```
+
+```text
+'NamelessShapes.Reflections.vertex_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+
+**Differences from the print, and notes:** see the entry with the same title in `NamelessShapes/CORRESPONDENCE.md`.
+
+### Section 8.5: when $\alpha(g)$ is a reflection
+
+**Informal statement** (printed text):
+
+> The element $\alpha(g)$ is a reflection in a hyperplane if and only if $\theta(g)=1$ and $\chi(g)=-1$, or $\theta(g)$ is a reflection of the $n$-gon and $\chi(g)=1$.
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.KeptExact.refl_of_mir` (file `NamelessShapes/KeptCarrier.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.refl_of_mir {n : ℕ} [NeZero n] {w : DihedralGroup n × ℤˣ}
+  (h : NamelessShapes.KeptExact.Mir w) : PL.N2.IsRefl (NamelessShapes.KeptExact.tt w)
+```
+
+```text
+'NamelessShapes.KeptExact.refl_of_mir' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+
+**Lean theorem** `NamelessShapes.KeptExact.mir_of_refl` (file `NamelessShapes/KeptCarrier.lean`):
+
+```lean
+theorem NamelessShapes.KeptExact.mir_of_refl {n : ℕ} [NeZero n] {w : DihedralGroup n × ℤˣ}
+  (h : PL.N2.IsRefl (NamelessShapes.KeptExact.tt w)) : NamelessShapes.KeptExact.Mir w
+```
+
+```text
+'NamelessShapes.KeptExact.mir_of_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+
+**Definitions of the project:**
+
+```lean
+def NamelessShapes.KeptExact.Mir : {n : ℕ} → DihedralGroup n × ℤˣ → Prop :=
+fun {n : ℕ} (w : DihedralGroup n × ℤˣ) ↦ w.1 = 1 ∧ w.2 = -1 ∨ w.2 = 1 ∧ ∃ (i : ZMod n), w.1 = DihedralGroup.sr i
+
+def NamelessShapes.KeptExact.tt : {n : ℕ} → [NeZero n] → DihedralGroup n × ℤˣ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ :=
+fun {n : ℕ} [NeZero n] (x : DihedralGroup n × ℤˣ) ↦
+  match x with
+  | (DihedralGroup.r i, e) =>
+    NamelessShapes.KeptExact.BM (NamelessShapes.KeptExact.cu i) (-NamelessShapes.KeptExact.su i)
+      (NamelessShapes.KeptExact.su i) (NamelessShapes.KeptExact.cu i) (NamelessShapes.KeptExact.sa e)
+      (NamelessShapes.KeptExact.sb e)
+  | (DihedralGroup.sr i, e) =>
+    NamelessShapes.KeptExact.BM (NamelessShapes.KeptExact.cu i) (-NamelessShapes.KeptExact.su i)
+      (-NamelessShapes.KeptExact.su i) (-NamelessShapes.KeptExact.cu i) (NamelessShapes.KeptExact.sa e)
+      (NamelessShapes.KeptExact.sb e)
+```
+
+**Differences from the print, and notes:** see the entry with the same title in `NamelessShapes/CORRESPONDENCE.md`.
+
+### text after Question 9.2: $q(X)$ and the number of weak inequalities
+
+**Informal statement** (printed text):
+
+> By Corollary 6.3, $q(X)$ is at most the least number of weak inequalities in a description of $X$ as in Theorem A(i).
+
+**Status:** proved.
+
+**Lean theorem** `NamelessShapes.PrintedSentences.weak_is_quotient` (file `NamelessShapes/SignQuotients.lean`):
+
+```lean
+theorem NamelessShapes.PrintedSentences.weak_is_quotient {ν : Type} [Finite ν] {k : ℕ} (E : Finset (MvPolynomial ν ℚ))
+  (g : Fin k → MvPolynomial ν ℚ) (P : Finset (MvPolynomial ν ℚ)) :
+  NamelessShapes.PrintedSentences.IsSignQuotient (↑(PT4.Cor.Sol E g P)) k
+```
+
+```text
+'NamelessShapes.PrintedSentences.weak_is_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Theorem_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Corollary_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditExtra.Solution.Condition_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**.
+
+**Definitions of the project:**
+
+```lean
+def PT4.Cor.Sol : {ν : Type} →
+  {k : ℕ} → Finset (MvPolynomial ν ℚ) → (Fin k → MvPolynomial ν ℚ) → Finset (MvPolynomial ν ℚ) → Set (ν → ℝ) :=
+fun {ν : Type} {k : ℕ} (E : Finset (MvPolynomial ν ℚ)) (g : Fin k → MvPolynomial ν ℚ) (P : Finset (MvPolynomial ν ℚ)) ↦
+  {x : ν → ℝ |
+    (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧
+      (∀ (j : Fin k), 0 ≤ (MvPolynomial.aeval x) (g j)) ∧ ∀ h ∈ P, 0 < (MvPolynomial.aeval x) h}
+```
+
+**Differences from the print, and notes:** see the entry with the same title in `NamelessShapes/CORRESPONDENCE.md`.

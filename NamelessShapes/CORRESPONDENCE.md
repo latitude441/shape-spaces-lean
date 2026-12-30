@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the releases `shape-spaces-v2` and `shape-spaces-v2.1`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
+Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the releases `shape-spaces-v2`, `shape-spaces-v2.1` and `shape-spaces-v2.2`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
 
 For each numbered statement and each lettered step: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (one theorem for each printed statement; Lemmas 3.6 and 3.7 are one theorem) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only; `Solution.lean` proves them).
@@ -45,6 +45,9 @@ The statements in this folder were read alone, without comments, proofs and the 
 Five files that the release `shape-spaces-v2.1` adds have claims of the text without a number: `ShapeSpacesAndBasicSets.lean` (the abstract and Section 1.1; after Corollary 6.7), `OnlyTheCentre.lean` (after Corollary 6.7), `SignQuotients.lean` (after Questions 9.2 and 9.14), `OrientedShapes.lean` (after Question 9.12) and `StarFourLegs.lean` (after Question 9.14).
 Their statements and those of `DefinitionTies.lean` were read alone, with the printed sentences and without proofs. The folder `Readings/` has what the readers saw and what they wrote. FAITHFUL ON A SMALLER SCOPE in these entries means: the Lean statement is a correct form of a part of the printed text, and the note says which part is missing.
 
+The folder `AuditExtra/`, beside this one, came with the release `shape-spaces-v2.2`. `AuditExtra/Challenge.lean` states Theorem 8.9 as one proposition from the definitions of `Challenge.lean`, and gives the other main statements a name in one file. `AuditExtra/Solution.lean` proves them. `Sanity.lean` and `Witness.lean` there test the definitions: they are not claims of the paper, and no entry below names them.
+Two AI readers from different makers compared the ten main statements in these forms with the print, without the proofs, the names and the comments; `Readings/main-statements/` has what they saw and wrote. `TEXT-WITHOUT-NUMBERS.md`, in the folder above, lists every mathematical sentence without a number, also those that are not formalized.
+
 Proofs: each theorem of `Statements.lean` has a proof in `Library/`. For 3 statements the folder `ShortProofs/` has a second proof of the same statement, written along the proof
 that the paper prints. The last note of each such entry below names it and says where it differs from the print, and `CLAIMS.tsv` lists it in the column `second_proof`. Where the
 text uses another statement of the paper, a file of `ShortProofs/` can use the proof of that statement in `Library/`.
@@ -74,7 +77,7 @@ Printed text:
 >
 > **(iv)** A non-empty topological space is homeomorphic to $\mathcal M_0(P)$ for some polytope $P$ of some dimension if and only if it is homeomorphic to $|\mathcal K|-|\mathcal L|$ for a complex $\mathcal K$ and a subcomplex $\mathcal L$.
 
-Status: proved. Lean: `NamelessShapes.Triangulation.theorem_A_full`, `NamelessShapes.thm_C`; in `Challenge.lean`: `Theorem_A`.
+Status: proved. Lean: `NamelessShapes.Solution.theorem_A`, `NamelessShapes.Triangulation.theorem_A_full`, `NamelessShapes.thm_C`; in `Challenge.lean`: `Theorem_A`.
 
 In `Challenge.lean`:
 
@@ -135,7 +138,7 @@ Printed text:
 >
 > **(iii)** For every $m$, each $d\ge4$ and each $N$ there are $d$-polytopes $P,P'$ with more than $N$ vertices, $\mathcal M_0(P)\cong T_m$ and $\mathcal M_0(P')\cong[0,1]$.
 
-Status: proved. Lean: `NamelessShapes.thm_D`; in `Challenge.lean`: `Theorem_B`.
+Status: proved. Lean: `NamelessShapes.Solution.theorem_B`, `NamelessShapes.thm_D`; in `Challenge.lean`: `Theorem_B`.
 
 In `Challenge.lean`:
 
@@ -174,7 +177,7 @@ Printed text:
 
 > Let $k,\ell$ and $N$ be natural numbers with $1\le\ell\le k$, and let $d\ge4$. There is a $d$-polytope with more than $N$ vertices whose realizations form exactly $k$ projective classes with names and exactly $\ell$ classes without names. No other pairs of finite numbers occur, in any dimension.
 
-Status: proved. Lean: `NamelessShapes.cor_count`; in `Challenge.lean`: `Corollary_1_1`.
+Status: proved. Lean: `NamelessShapes.Solution.corollary_1_1`, `NamelessShapes.cor_count`; in `Challenge.lean`: `Corollary_1_1`.
 
 In `Challenge.lean`:
 
@@ -484,7 +487,7 @@ Printed text:
 
 > Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ and $k\ge1$, and suppose that $k$ is even or that $G$ contains no reflection. For each $N$ there is a $d$-polytope with more than $N$ vertices that has exactly $k$ projective classes with names and an automorphism group isomorphic to $G$.
 
-Status: proved. Lean: `NamelessShapes.cor_finite`; in `Challenge.lean`: `Corollary_1_3`.
+Status: proved. Lean: `NamelessShapes.Solution.corollary_1_3`, `NamelessShapes.cor_finite`; in `Challenge.lean`: `Corollary_1_3`.
 
 In `Challenge.lean`:
 
@@ -514,7 +517,7 @@ Printed text:
 
 > Let $d\ge4$, let $\rho\in O(d)$ with $\rho^2=1\ne\rho$, and let $A,B$ be two realizations with rational coordinates of a polytope of dimension less than $d$. For each $N$ there is a $d$-polytope $P$ with more than $N$ vertices, with exactly two automorphisms $1$ and $s$ and exactly two classes with names, and with disjoint lists $e$ and $s(e)$ of vertices, such that in the realizations in one class $e$ and $s(e)$ are marked faces with the shapes $A$ and $B$, and in those in the other class with the shapes $B$ and $A$. There are realizations $w,w'$ in the two different classes with $\rho(w_a)=w'_{s(a)}$ for all names $a$.
 
-Status: proved. Lean: `NamelessShapes.cor_exchange`; in `Challenge.lean`: `Corollary_1_4`.
+Status: proved. Lean: `NamelessShapes.Solution.corollary_1_4`, `NamelessShapes.cor_exchange`; in `Challenge.lean`: `Corollary_1_4`.
 
 In `Challenge.lean`:
 
@@ -556,7 +559,7 @@ Printed text:
 >
 > **(ii)** $P$ has a vertex $a$ with $s(a)\ne a$ such that each facet of $P$ contains $a$ or $s(a)$.
 
-Status: proved. Lean: `NamelessShapes.thm_E`; in `Challenge.lean`: `Theorem_E`.
+Status: proved. Lean: `NamelessShapes.Solution.theorem_E`, `NamelessShapes.thm_E`; in `Challenge.lean`: `Theorem_E`.
 
 In `Challenge.lean`:
 
@@ -1963,7 +1966,22 @@ Printed text:
 
 > Let $P$ be a $4$-polytope, and let an affine reflection take the set of the vertices of a realization $w$ of $P$ onto itself. If the component of $[w]$ in $\mathcal M(P)$ is compact, then $P$ is projectively unique, and $P$ has at most nine vertices. The product of two triangles shows that nine is attained.
 
-Status: proved. Lean: `NamelessShapes.Reflections.mirror_compact_four`, `NamelessShapes.Reflections.nine_attained`.
+Status: proved. Lean: `AuditExtra.Solution.Theorem_8_9`, `NamelessShapes.Reflections.mirror_compact_four`, `NamelessShapes.Reflections.nine_attained`.
+
+In `AuditExtra/Challenge.lean`, proved in `AuditExtra/Solution.lean`:
+
+```lean
+def IsProjectivelyUnique {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop := ∃ c : ShapeSpace v, ∀ c' : ShapeSpace v, c' = c
+def planeProduct {I J : Type} (p : I → Fin 2 → ℝ) (q : J → Fin 2 → ℝ) : I × J → Fin 4 → ℝ :=
+  fun x => ![p x.1 0, p x.1 1, q x.2 0, q x.2 1]
+def HasMirrorInCompactComponent {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop :=
+  ∃ (w : Realization v) (T : (Fin d → ℝ) →ᵃ[ℝ] (Fin d → ℝ)),
+    IsAffineReflection T ∧ T '' Set.range w.1 = Set.range w.1 ∧ IsCompact (connectedComponent (cls w))
+def Theorem_8_9 : Prop :=
+  (∀ (V : Type) [Finite V] (v : V → Fin 4 → ℝ), IsPolytope v → HasMirrorInCompactComponent v → IsProjectivelyUnique v ∧ Nat.card V ≤ 9) ∧
+  (∀ p q : Fin 3 → Fin 2 → ℝ, IsPolytope p → IsPolytope q →
+    IsPolytope (planeProduct p q) ∧ Nat.card (Fin 3 × Fin 3) = 9 ∧ HasMirrorInCompactComponent (planeProduct p q))
+```
 
 In `MirrorDimensionFour.lean`:
 
@@ -1979,6 +1997,8 @@ theorem nine_attained : IsPolytope triTri ∧ Fintype.card (Fin 3 × Fin 3) = 9 
 
 Differences and notes:
 
+- `AuditExtra.Solution.Theorem_8_9` has the whole printed statement. Two AI readers compared it with the print, without its proof: MATCH and MATCH (`Readings/main-statements/`, item I011). Its last clause is for the product of every two triangles.
+- `mirror_compact_four` and `nine_attained` are the two theorems from which it is proved. `nine_attained` is about one triangle; an affine map carries it to all pairs of triangles.
 - The introduction prints this theorem too, without a number and in the same words ("mirrors").
 - Reader: `mirror_compact_four` SAME as the first two sentences, `nine_attained` SAME as the last one.
 - "Projectively unique" is stated in both senses of the paper: each isomorphism of the face lattice to that of a polytope comes from a projective map, and the shape space with names has one point.
@@ -3910,3 +3930,66 @@ Differences and notes:
 
 - Reader: FAITHFUL ON A SMALLER SCOPE (AI reader, did not see the proof; `Readings/text-without-numbers/READING.md`, verdict 10). The scope: "some basic maps" is a finite family of basic maps from the set to itself; an infinite family is not covered. The example with the four legs is stated in full.
 - In `star_four_legs` the graphs of the action are semialgebraic over $\mathbb Q$, so the example satisfies the other hypotheses of Question 9.14. The question itself is open and is not in Lean.
+
+## Text after Theorem 8.1
+
+Printed text:
+
+> The last part of the proof does not use the reflection. Let $s$ be any automorphism of a polytope $P$ for which there is a facet $A$ as in (i) or a vertex $a$ as in (ii). Then $s$ fixes each class in each compact component of $\mathcal M(P)$.
+
+Status: proved. Lean: `NamelessShapes.Reflections.facet_exchange`, `NamelessShapes.Reflections.vertex_exchange`.
+
+In `ReflectionsCompact.lean`:
+
+```lean
+theorem facet_exchange (hv : IsPolytope v) (w : Real v) (hK : IsCompact (connectedComponent (cl w))) {s : V ≃ V} (hs : s ∈ combAut v) {A : Set V} (hA : PT4Fin.IsFacet v A)
+    (ha : s '' A ≠ A) (hc : A ∪ s '' A = Set.univ) (hf : ∀ Z, PT4Fin.IsFacet v Z → Z ≠ A → Z ≠ s '' A → s '' Z = Z) : IsProjIso w.1 w.1 s
+theorem vertex_exchange (hv : IsPolytope v) (w : Real v) (hK : IsCompact (connectedComponent (cl w))) {s : V ≃ V} (hs : s ∈ combAut v) {a : V} (ha : s a ≠ a)
+    (hc : ∀ Z, PT4Fin.IsFacet v Z → a ∈ Z ∨ s a ∈ Z) (hf : ∀ b, b ≠ a → b ≠ s a → s b = b) : IsProjIso w.1 w.1 s
+```
+
+Differences and notes:
+
+- One theorem for each case. `V` is a finite set, `combAut v` is the library name of `Aut v`, `Real v` and `cl` are those of `Realization v` and `cls`. The class of `w` lies in a compact component, and the conclusion `IsProjIso w.1 w.1 s` says that `s` fixes this class.
+- The theorems are in the files since version 1; the table did not name them before release `shape-spaces-v2.2`. No reader has compared them with the print.
+
+## Section 8.5: when $\alpha(g)$ is a reflection
+
+Printed text:
+
+> The element $\alpha(g)$ is a reflection in a hyperplane if and only if $\theta(g)=1$ and $\chi(g)=-1$, or $\theta(g)$ is a reflection of the $n$-gon and $\chi(g)=1$.
+
+Status: proved. Lean: `NamelessShapes.KeptExact.mir_of_refl`, `NamelessShapes.KeptExact.refl_of_mir`.
+
+In `KeptCarrier.lean`:
+
+```lean
+def Mir (w : DihedralGroup n × ℤˣ) : Prop := (w.1 = 1 ∧ w.2 = -1) ∨ (w.2 = 1 ∧ ∃ i, w.1 = .sr i)
+theorem refl_of_mir {w : DihedralGroup n × ℤˣ} (h : Mir w) : IsRefl (tt w)
+theorem mir_of_refl {w : DihedralGroup n × ℤˣ} (h : IsRefl (tt w)) : Mir w
+```
+
+Differences and notes:
+
+- `w` is the pair `(θ(g), χ(g))`, `tt w` is the matrix of `α(g)`, and `Mir w` is the condition of the print. `alpha_apply` (Lemma 8.18) says that this matrix acts as the printed formula.
+- The table did not name these theorems before release `shape-spaces-v2.2`. No reader has compared them with the print.
+
+## Text after Question 9.2: $q(X)$ and the number of weak inequalities
+
+Printed text:
+
+> By Corollary 6.3, $q(X)$ is at most the least number of weak inequalities in a description of $X$ as in Theorem A(i).
+
+Status: proved. Lean: `NamelessShapes.PrintedSentences.weak_is_quotient`.
+
+In `SignQuotients.lean`:
+
+```lean
+theorem weak_is_quotient {ν : Type} [Finite ν] {k : ℕ} (E : Finset (MvPolynomial ν ℚ)) (g : Fin k → MvPolynomial ν ℚ) (P : Finset (MvPolynomial ν ℚ)) :
+    IsSignQuotient (PT4.Cor.Sol E g P) k
+```
+
+Differences and notes:
+
+- `PT4.Cor.Sol E g P` is the set that the equations `E`, the `k` weak inequalities `g` and the strict inequalities `P` give. The theorem says that it is a quotient of a basic set by $(\mathbb Z/2)^k$. So `k` is one of the numbers of which $q(X)$ is the least.
+- The table did not name this theorem before release `shape-spaces-v2.2`. No reader has compared it with the print.

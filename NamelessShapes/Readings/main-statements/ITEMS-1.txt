@@ -1,0 +1,1161 @@
+CONVENTIONS THAT THE PAPER STATES OUTSIDE ITS THEOREMS, QUOTED (they hold for every item)
+- A \emph{$d$-polytope} is a finite list $w=(w_a)_{a\in V}$ of points of $\R^d$ in convex position that span $\R^d$ affinely, so none of the points is in the convex hull of the others; $a$ is the \emph{name} of the vertex $w_a$. Its faces are written as sets of names. A \emph{realization} of a $d$-polytope $P$ is any $d$-polytope in $\R^d$ with the same names and the same faces, and $\mathrm{Real}(P)\subset(\R^d)^V$ is the set of all realizations. We write $\hat w_a=(w_a,1)\in\R^{d+1}$. Two realizations $w,w'$ are \emph{equivalent}, $w\sim w'$, if there are a linear bijection $A$ of $\R^{d+1}$ and numbers $c_a>0$ with $A\hat w_a=c_a\hat w'_a$ for all $a$; that is, a projective map that is defined on $\conv w$ takes $w$ to $w'$ and respects the names. They are \emph{equivalent without names} if this holds after some bijection of the names, $A\hat w_a=c_a\hat w'_{\beta(a)}$. The sets of classes are $\M(P)$ and $\M_0(P)$, both with the quotient topology of $\mathrm{Real}(P)$. A polytope $P$ is \emph{projectively unique} if $\M(P)$ is one point.
+- An \emph{automorphism} of $P$ is a permutation of the names that takes faces to faces, in both directions. Thus $\Aut(P)$ is the automorphism group of the face lattice. It acts on $\mathrm{Real}(P)$ by $(\alpha w)_{\alpha(a)}=w_a$, and this induces an action on $\M(P)$ by homeomorphisms.
+- A \emph{basic set} is the set $\{x\in\R^n:f_1=\dots=f_a=0,\ h_1>0,\dots,h_b>0\}$ for polynomials $f_i,h_i$ with rational coefficients. A function on a basic set $S$ is \emph{regular} if it can be written on all of $S$ as one quotient of two polynomials with rational coefficients whose denominator has no zero on $S$. A map $f\colon S\to\R^m$ is \emph{basic} if it is continuous and there is a continuous map $e\colon S\to\R^p$ such that $\{(y,e(y),f(y)):y\in S\}$ is a basic set.
+- An action of a group $G$ on $S$ is \emph{by basic maps} if the map $y\mapsto gy$ is basic for every $g\in G$.
+- A \emph{reflection} is the orthogonal reflection in a hyperplane of $\R^d$ through $0$.
+- An \emph{affine reflection} is an affine map $T\ne1$ of $\R^d$ with $T^2=1$ that fixes each point of a hyperplane.
+- A complex $\mathcal K$ is always a finite simplicial complex with the space $|\mathcal K|$, and a subcomplex $\mathcal L\subseteq\mathcal K$ can be empty.
+- For $m\ge1$ let $T_m$ be the \emph{star with $m$ legs}, $m$ copies of the half-open interval $[0,1)$ with the points $0$ identified.
+- A \emph{marked face} of $P$ is a list, without repetition, of all vertices of a face of $P$. In a realization $w$ it has \emph{the shape} of a polytope $F$, whose vertices are also given as a list, if the listed vertices of $w$ are projectively equivalent to the vertices of $F$, in the given order.
+
+=== ITEM I001
+PRINTED
+Let $k,\ell$ and $N$ be natural numbers with $1\le\ell\le k$, and let $d\ge4$. There is a $d$-polytope with more than $N$ vertices whose realizations form exactly $k$ projective classes with names and exactly $\ell$ classes without names. No other pairs of finite numbers occur, in any dimension.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{corollary}\label{cor:count}
+Let $k,\ell$ and $N$ be natural numbers with $1\le\ell\le k$, and let $d\ge4$. There is a $d$-polytope with more than $N$ vertices whose realizations form exactly $k$ projective classes with names and exactly $\ell$ classes without names. No other pairs of finite numbers occur, in any dimension.
+
+FORMAL
+(∀ (d : ℕ),
+    4 ≤ d →
+      ∀ (N k l : ℕ),
+        1 ≤ l →
+          l ≤ k →
+            ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+              N < Fintype.card V ∧
+                D3 v ∧
+                  Nat.card (D6 v) = k ∧
+                    Finite (D6 v) ∧
+                      Nat.card (D7 v) = l ∧
+                        Finite (D7 v)) ∧
+  ∀ (d : ℕ) (V : Type) [Fintype V] (v : V → Fin d → ℝ),
+    D3 v →
+      ∀ (k l : ℕ),
+        Finite (D6 v) →
+          Nat.card (D6 v) = k →
+            Nat.card (D7 v) = l → 1 ≤ l ∧ l ≤ k
+
+DEFINITIONS OF THE ITEM
+D1 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D3 w ∧ D1 v w (Equiv.refl V) }
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    D4 (↑w) (↑w') (Equiv.refl V)
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    ∃ (σ : V ≃ V), D4 (↑w) (↑w') σ
+
+
+=== ITEM I002
+PRINTED
+**(i)** If $m$ is odd, then no polytope $P$ of any dimension has an open subset of $\mathcal M(P)$ that is homeomorphic to $T_m$. In particular $\mathcal M(P)$ is never homeomorphic to the interval $[0,1]$.
+
+**(ii)** If $m$ is even, then for each $d\ge4$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices and $\mathcal M(P)\cong T_m$.
+
+**(iii)** For every $m$, each $d\ge4$ and each $N$ there are $d$-polytopes $P,P'$ with more than $N$ vertices, $\mathcal M_0(P)\cong T_m$ and $\mathcal M_0(P')\cong[0,1]$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:D}
+\begin{enumerate}
+\item[(i)] If $m$ is odd, then no polytope $P$ of any dimension has an open subset of $\M(P)$ that is homeomorphic to $T_m$. In particular $\M(P)$ is never homeomorphic to the interval $[0,1]$.
+\item[(ii)] If $m$ is even, then for each $d\ge4$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices and $\M(P)\cong T_m$.
+\item[(iii)] For every $m$, each $d\ge4$ and each $N$ there are $d$-polytopes $P,P'$ with more than $N$ vertices, $\M_0(P)\cong T_m$ and $\M_0(P')\cong[0,1]$.
+\end{enumerate}
+
+FORMAL
+∀ (m : ℕ),
+  1 ≤ m →
+    (Odd m →
+        ∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+          D3 v →
+            ∀ (U : Set (D6 v)),
+              IsOpen U → IsEmpty (↑U ≃ₜ D8 m)) ∧
+      (∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+          D3 v →
+            IsEmpty (D6 v ≃ₜ ↑(Set.Icc 0 1))) ∧
+        (Even m →
+            ∀ (d : ℕ),
+              4 ≤ d →
+                ∀ (N : ℕ),
+                  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty (D6 v ≃ₜ D8 m)) ∧
+          ∀ (d : ℕ),
+            4 ≤ d →
+              ∀ (N : ℕ),
+                (∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty
+                          (D7 v ≃ₜ D8 m)) ∧
+                  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty (D7 v ≃ₜ ↑(Set.Icc 0 1))
+
+DEFINITIONS OF THE ITEM
+D1 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D3 w ∧ D1 v w (Equiv.refl V) }
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    D4 (↑w) (↑w') (Equiv.refl V)
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    ∃ (σ : V ≃ V), D4 (↑w) (↑w') σ
+D8 : ℕ → Type
+  := fun (m : ℕ) => Quot fun (p q : Fin m × ↑(Set.Ico 0 1)) => p = q ∨ ↑p.2 = 0 ∧ ↑q.2 = 0
+
+
+=== ITEM I003
+PRINTED
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ and $k\ge1$, and suppose that $k$ is even or that $G$ contains no reflection. For each $N$ there is a $d$-polytope with more than $N$ vertices that has exactly $k$ projective classes with names and an automorphism group isomorphic to $G$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{corollary}\label{cor:finite}
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ and $k\ge1$, and suppose that $k$ is even or that $G$ contains no reflection. For each $N$ there is a $d$-polytope with more than $N$ vertices that has exactly $k$ projective classes with names and an automorphism group isomorphic to $G$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (G : Type) [inst : Group G] [Finite G] (ρ : G →* D7 d),
+      Function.Injective ⇑ρ →
+        ∀ (k : ℕ),
+          1 ≤ k →
+            (Even k ∨ ∀ (g : G), ¬D6 (ρ g)) →
+              ∀ (N : ℕ),
+                ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                  N < Fintype.card V ∧
+                    D4 v ∧
+                      Nat.card (D9 v) = k ∧
+                        Nonempty (G ≃* ↥(D1 v))
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { carrier := {σ : Equiv.Perm V | D2 v v σ}, mul_mem' := ⋯, one_mem' := ⋯,
+    inv_mem' := ⋯ }
+D2 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D3 v Z ↔ D3 w (⇑σ '' Z)
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D5 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D6 : {d : ℕ} → D7 d → Prop
+  := fun {d : ℕ} (r : D7 d) =>
+  ∃ (a : EuclideanSpace ℝ (Fin d)), a ≠ 0 ∧ r = (ℝ ∙ a)ᗮ.reflection
+D7 : ℕ → Type
+  := fun (d : ℕ) => EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D4 w ∧ D2 v w (Equiv.refl V) }
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D8 v) =>
+    D5 (↑w) (↑w') (Equiv.refl V)
+
+
+=== ITEM I004
+PRINTED
+Let $k,\ell$ and $N$ be natural numbers with $1\le\ell\le k$, and let $d\ge4$. There is a $d$-polytope with more than $N$ vertices whose realizations form exactly $k$ projective classes with names and exactly $\ell$ classes without names. No other pairs of finite numbers occur, in any dimension.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{corollary}\label{cor:count}
+Let $k,\ell$ and $N$ be natural numbers with $1\le\ell\le k$, and let $d\ge4$. There is a $d$-polytope with more than $N$ vertices whose realizations form exactly $k$ projective classes with names and exactly $\ell$ classes without names. No other pairs of finite numbers occur, in any dimension.
+
+FORMAL
+(∀ (d : ℕ),
+    4 ≤ d →
+      ∀ (N k l : ℕ),
+        1 ≤ l →
+          l ≤ k →
+            ∃ ((V : Type)) (x : Fintype V) (v : V → Fin d → ℝ),
+              N < Fintype.card V ∧
+                D3 v ∧
+                  Nat.card (D6 v) = k ∧
+                    Finite (D6 v) ∧
+                      Nat.card (D7 v) = l ∧
+                        Finite (D7 v)) ∧
+  ∀ (d : ℕ) (V : Type) [Fintype V] (v : V → Fin d → ℝ),
+    D3 v →
+      ∀ (k l : ℕ),
+        Finite (D6 v) →
+          Nat.card (D6 v) = k →
+            Nat.card (D7 v) = l → 1 ≤ l ∧ l ≤ k
+
+DEFINITIONS OF THE ITEM
+D1 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D3 w ∧ D1 v w (Equiv.refl V) }
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    D4 (↑w) (↑w') (Equiv.refl V)
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    ∃ (σ : V ≃ V), D4 (↑w) (↑w') σ
+
+
+=== ITEM I005
+PRINTED
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ that acts on a non-empty basic set $S$ by basic maps, and suppose that
+
+$$\tag{1.1}
+\text{no element of $G$ that is a reflection in a hyperplane fixes a point of $S$.}$$
+
+Let $G$ also act on a finite set $J$, which can be empty, such that only $1$ fixes an element of $J$. For $j\in J$ let $F_j(y)$, $y\in S$, be realizations of a polytope $\Phi_j$ of dimension less than $d$ whose coordinates are basic maps on $S$, for example regular functions, with $\Phi_{hj}=\Phi_j$ and
+
+$$\tag{1.2}
+F_{hj}(hy)=F_j(y)\qquad(h\in G,\ j\in J,\ y\in S).$$
+
+For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ of $P$ in the class $\Theta^{-1}(y)$ that are continuous in $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ such that
+
+**(i)** $\Theta(s(g)c)=g\,\Theta(c)$ for all $g\in G$ and $c\in\mathcal M(P)$;
+
+**(ii)** the isometry $g$ takes the vertex $a$ of $W(y)$ to the vertex $s(g)a$ of $W(gy)$, for all $g\in G$, $y\in S$ and all names $a$;
+
+**(iii)** $e_{hj}=s(h)e_j$, vertex by vertex, and in *every* realization $w$ of $P$ the list $e_j$ is a marked face with the shape $F_j(\Theta([w]))$;
+
+**(iv)** in every realization of $P$ a projective map that fixes each vertex is the identity.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:A}
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ that acts on a non-empty basic set $S$ by basic maps, and suppose that
+\begin{equation}\label{eq:noref}
+\text{no element of $G$ that is a reflection in a hyperplane fixes a point of $S$.}
+\end{equation}
+Let $G$ also act on a finite set $J$, which can be empty, such that only $1$ fixes an element of $J$. For $j\in J$ let $F_j(y)$, $y\in S$, be realizations of a polytope $\Phi_j$ of dimension less than $d$ whose coordinates are basic maps on $S$, for example regular functions, with $\Phi_{hj}=\Phi_j$ and
+\begin{equation}\label{eq:Fj}
+F_{hj}(hy)=F_j(y)\qquad(h\in G,\ j\in J,\ y\in S).
+\end{equation}
+For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\Aut(P)$, a homeomorphism $\Theta\colon\M(P)\to S$, realizations $W(y)$ of $P$ in the class $\Theta^{-1}(y)$ that are continuous in $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ such that
+\begin{enumerate}
+\item[(i)] $\Theta(s(g)c)=g\,\Theta(c)$ for all $g\in G$ and $c\in\M(P)$;
+\item[(ii)] the isometry $g$ takes the vertex $a$ of $W(y)$ to the vertex $s(g)a$ of $W(gy)$, for all $g\in G$, $y\in S$ and all names $a$;
+\item[(iii)] $e_{hj}=s(h)e_j$, vertex by vertex, and in \emph{every} realization $w$ of $P$ the list $e_j$ is a marked face with the shape $F_j(\Theta([w]))$;
+\item[(iv)] in every realization of $P$ a projective map that fixes each vertex is the identity.
+\end{enumerate}
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (G : Type) [inst : Group G] [Finite G] (ρ : G →* D14 d),
+      Function.Injective ⇑ρ →
+        ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [inst_3 : MulAction G ↑S],
+          D3 S →
+            S.Nonempty →
+              D1 G S →
+                (∀ (g : G), D12 (ρ g) → ∀ (y : ↑S), g • y ≠ y) →
+                  ∀ (J : Type) [Finite J] [inst_5 : MulAction G J],
+                    (∀ (h : G) (j : J), h • j = j → h = 1) →
+                      ∀ (I : J → Type) [∀ (j : J), Finite (I j)] (r : J → ℕ)
+                        (φ : (j : J) → I j → Fin (r j) → ℝ),
+                        (∀ (j : J), r j < d) →
+                          (∀ (j : J), D10 (φ j)) →
+                            ∀ (F : (j : J) → ↑S → D15 (φ j)),
+                              (∀ (j : J) (i : I j) (a : Fin (r j)),
+                                  D4 fun (y : ↑S) (x : Unit) =>
+                                    ↑(F j y) i a) →
+                                ∀ (eI : ∀ (h : G) (j : J), I (h • j) = I j)
+                                  (er : ∀ (h : G) (j : J), r (h • j) = r j),
+                                  (∀ (h : G) (j : J) (i : I (h • j)) (a : Fin (r (h • j))),
+                                      φ (h • j) i a = φ j (cast ⋯ i) (Fin.cast ⋯ a)) →
+                                    (∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))),
+                                        ↑(F (h • j) (h • y)) i a = ↑(F j y) (cast ⋯ i) (Fin.cast ⋯ a)) →
+                                      ∀ (N : ℕ),
+                                        ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s :
+                                          G ≃* ↥(D2 v)) (Θ :
+                                          D16 v ≃ₜ ↑S) (W :
+                                          ↑S → D15 v) (e :
+                                          (j : J) → I j → V),
+                                          N < Fintype.card V ∧
+                                            D10 v ∧
+                                              D6 ρ v s Θ W ∧
+                                                (∀ (i j : J),
+                                                    i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧
+                                                  (∀ (h : G) (j : J) (i : I (h • j)),
+                                                      e (h • j) i = ↑(s h) (e j (cast ⋯ i))) ∧
+                                                    (∀ (w : D15 v) (j : J),
+                                                        D9
+                                                          (↑(F j (Θ (D18 w)))) (↑w)
+                                                          (e j)) ∧
+                                                      D17 v
+
+DEFINITIONS OF THE ITEM
+D1 : (G : Type) → [inst : Group G] → {ν : Type} → (S : Set (ν → ℝ)) → [MulAction G ↑S] → Prop
+  := fun (G : Type) [Group G] {ν : Type} (S : Set (ν → ℝ)) [MulAction G ↑S] =>
+  ∀ (g : G), D4 fun (y : ↑S) => ↑(g • y)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { carrier := {σ : Equiv.Perm V | D5 v v σ}, mul_mem' := ⋯, one_mem' := ⋯,
+    inv_mem' := ⋯ }
+D3 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D4 : {ν μ : Type} → {S : Set (ν → ℝ)} → (↑S → μ → ℝ) → Prop
+  := fun {ν μ : Type} {S : Set (ν → ℝ)} (f : ↑S → μ → ℝ) =>
+  Continuous f ∧
+    ∃ (κ : Type) (_ : Finite κ) (e : ↑S → κ → ℝ),
+      Continuous e ∧
+        D3 (Set.range fun (y : ↑S) => Sum.elim (↑y) (Sum.elim (e y) (f y)))
+D5 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D8 v Z ↔ D8 w (⇑σ '' Z)
+D6 : {G : Type} →
+  [inst : Group G] →
+    {d : ℕ} →
+      (G →* D14 d) →
+        {S : Type} →
+          [inst_1 : TopologicalSpace S] →
+            [MulAction G S] →
+              {V : Type} →
+                (v : V → Fin d → ℝ) →
+                  G ≃* ↥(D2 v) →
+                    D16 v ≃ₜ S →
+                      (S → D15 v) → Prop
+D7 : ∀ {G : Type} [inst : Group G] {d : ℕ} {ρ : G →* D14 d} {S : Type}
+  [inst_1 : TopologicalSpace S] [inst_2 : MulAction G S] {V : Type} {v : V → Fin d → ℝ}
+  {s : G ≃* ↥(D2 v)} {Θ : D16 v ≃ₜ S}
+  {W : S → D15 v},
+  Continuous W →
+    (∀ (y : S), D18 (W y) = Θ.symm y) →
+      (∀ (g : G) (w w' : D15 v),
+          D13 (↑(s g)) w w' →
+            Θ (D18 w') = g • Θ (D18 w)) →
+        (∀ (g : G) (y : S) (a : V),
+            (ρ g) (D19 (↑(W y) a)) =
+              D19 (↑(W (g • y)) (↑(s g) a))) →
+          D6 ρ v s Θ W
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D9 : {I V : Type} → {r d : ℕ} → (I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → Prop
+  := fun {I V : Type} {r d : ℕ} (F : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V) =>
+  Function.Injective e ∧
+    D8 w (Set.range e) ∧
+      ∃ (φ : ℝ × (Fin r → ℝ) →ₗ[ℝ] ℝ × (Fin d → ℝ)) (c : I → ℝ),
+        Function.Injective ⇑φ ∧ ∀ (i : I), 0 < c i ∧ φ (1, F i) = c i • (1, w (e i))
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D11 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D12 : {d : ℕ} → D14 d → Prop
+  := fun {d : ℕ} (r : D14 d) =>
+  ∃ (a : EuclideanSpace ℝ (Fin d)), a ≠ 0 ∧ r = (ℝ ∙ a)ᗮ.reflection
+D13 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} →
+      Equiv.Perm V → D15 v → D15 v → Prop
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (σ : Equiv.Perm V)
+    (w w' : D15 v) =>
+  ∀ (a : V), ↑w' (σ a) = ↑w a
+D14 : ℕ → Type
+  := fun (d : ℕ) => EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
+D15 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D10 w ∧ D5 v w (Equiv.refl V) }
+D16 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D15 v) =>
+    D11 (↑w) (↑w') (Equiv.refl V)
+D17 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  ∀ (w : D15 v) (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    (∀ (a : V), g (1, ↑w a) = k a • (1, ↑w a)) → ∃ (c : ℝ), ∀ (z : ℝ × (Fin d → ℝ)), g z = c • z
+D18 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D15 v → D16 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D15 v) =>
+  Quot.mk
+    (fun (w w' : D15 v) =>
+      D11 (↑w) (↑w') (Equiv.refl V))
+    w
+D19 : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℝ (Fin d)
+  := fun {d : ℕ} (x : Fin d → ℝ) => WithLp.toLp 2 x
+(D6 is a structure and D7 is its only constructor: D6 holds exactly when all premises of D7 hold.)
+
+
+=== ITEM I006
+PRINTED
+Let $d\ge4$, let $\rho\in O(d)$ with $\rho^2=1\ne\rho$, and let $A,B$ be two realizations with rational coordinates of a polytope of dimension less than $d$. For each $N$ there is a $d$-polytope $P$ with more than $N$ vertices, with exactly two automorphisms $1$ and $s$ and exactly two classes with names, and with disjoint lists $e$ and $s(e)$ of vertices, such that in the realizations in one class $e$ and $s(e)$ are marked faces with the shapes $A$ and $B$, and in those in the other class with the shapes $B$ and $A$. There are realizations $w,w'$ in the two different classes with $\rho(w_a)=w'_{s(a)}$ for all names $a$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{corollary}\label{cor:exchange}
+Let $d\ge4$, let $\rho\in O(d)$ with $\rho^2=1\ne\rho$, and let $A,B$ be two realizations with rational coordinates of a polytope of dimension less than $d$. For each $N$ there is a $d$-polytope $P$ with more than $N$ vertices, with exactly two automorphisms $1$ and $s$ and exactly two classes with names, and with disjoint lists $e$ and $s(e)$ of vertices, such that in the realizations in one class $e$ and $s(e)$ are marked faces with the shapes $A$ and $B$, and in those in the other class with the shapes $B$ and $A$. There are realizations $w,w'$ in the two different classes with $\rho(w_a)=w'_{s(a)}$ for all names $a$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (r : D6 d),
+      r * r = 1 →
+        r ≠ 1 →
+          ∀ (I : Type) [Finite I],
+            ∀ k ≤ d,
+              ∀ (g : I → Fin k → ℝ),
+                D4 g →
+                  ∀ (A B : D7 g),
+                    (∀ (i : I) (a : Fin k), ∃ (q : ℚ), ↑A i a = ↑q) →
+                      (∀ (i : I) (a : Fin k), ∃ (q : ℚ), ↑B i a = ↑q) →
+                        ∀ (N : ℕ),
+                          ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s : Equiv.Perm V) (e₁ : I → V) (e₂
+                            : I → V) (c₁ : D8 v) (c₂ :
+                            D8 v) (w₁ :
+                            D7 v) (w₂ :
+                            D7 v),
+                            N < Fintype.card V ∧
+                              D4 v ∧
+                                s ≠ 1 ∧
+                                  (∀ (σ : Equiv.Perm V),
+                                      D1 v v σ ↔ σ = 1 ∨ σ = s) ∧
+                                    c₁ ≠ c₂ ∧
+                                      (∀ (c : D8 v), c = c₁ ∨ c = c₂) ∧
+                                        (∀ (i : I), e₂ i = s (e₁ i)) ∧
+                                          Disjoint (Set.range e₁) (Set.range e₂) ∧
+                                            (∀ (w : D7 v),
+                                                D9 w = c₁ →
+                                                  D3 (↑A) (↑w) e₁ ∧
+                                                    D3 (↑B) (↑w) e₂) ∧
+                                              (∀ (w : D7 v),
+                                                  D9 w = c₂ →
+                                                    D3 (↑B) (↑w) e₁ ∧
+                                                      D3 (↑A) (↑w) e₂) ∧
+                                                D9 w₁ = c₁ ∧
+                                                  D9 w₂ = c₂ ∧
+                                                    ∀ (a : V),
+                                                      r (D10 (↑w₁ a)) =
+                                                        D10 (↑w₂ (s a))
+
+DEFINITIONS OF THE ITEM
+D1 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {I V : Type} → {r d : ℕ} → (I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → Prop
+  := fun {I V : Type} {r d : ℕ} (F : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V) =>
+  Function.Injective e ∧
+    D2 w (Set.range e) ∧
+      ∃ (φ : ℝ × (Fin r → ℝ) →ₗ[ℝ] ℝ × (Fin d → ℝ)) (c : I → ℝ),
+        Function.Injective ⇑φ ∧ ∀ (i : I), 0 < c i ∧ φ (1, F i) = c i • (1, w (e i))
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D5 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D6 : ℕ → Type
+  := fun (d : ℕ) => EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D4 w ∧ D1 v w (Equiv.refl V) }
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D7 v) =>
+    D5 (↑w) (↑w') (Equiv.refl V)
+D9 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D7 v → D8 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D7 v) =>
+  Quot.mk
+    (fun (w w' : D7 v) =>
+      D5 (↑w) (↑w') (Equiv.refl V))
+    w
+D10 : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℝ (Fin d)
+  := fun {d : ℕ} (x : Fin d → ℝ) => WithLp.toLp 2 x
+
+
+=== ITEM I007
+PRINTED
+**(i)** If $m$ is odd, then no polytope $P$ of any dimension has an open subset of $\mathcal M(P)$ that is homeomorphic to $T_m$. In particular $\mathcal M(P)$ is never homeomorphic to the interval $[0,1]$.
+
+**(ii)** If $m$ is even, then for each $d\ge4$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices and $\mathcal M(P)\cong T_m$.
+
+**(iii)** For every $m$, each $d\ge4$ and each $N$ there are $d$-polytopes $P,P'$ with more than $N$ vertices, $\mathcal M_0(P)\cong T_m$ and $\mathcal M_0(P')\cong[0,1]$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:D}
+\begin{enumerate}
+\item[(i)] If $m$ is odd, then no polytope $P$ of any dimension has an open subset of $\M(P)$ that is homeomorphic to $T_m$. In particular $\M(P)$ is never homeomorphic to the interval $[0,1]$.
+\item[(ii)] If $m$ is even, then for each $d\ge4$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices and $\M(P)\cong T_m$.
+\item[(iii)] For every $m$, each $d\ge4$ and each $N$ there are $d$-polytopes $P,P'$ with more than $N$ vertices, $\M_0(P)\cong T_m$ and $\M_0(P')\cong[0,1]$.
+\end{enumerate}
+
+FORMAL
+∀ (m : ℕ),
+  1 ≤ m →
+    (Odd m →
+        ∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+          D3 v →
+            ∀ (U : Set (D6 v)),
+              IsOpen U → IsEmpty (↑U ≃ₜ D8 m)) ∧
+      (∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+          D3 v →
+            IsEmpty (D6 v ≃ₜ ↑(Set.Icc 0 1))) ∧
+        (Even m →
+            ∀ (d : ℕ),
+              4 ≤ d →
+                ∀ (N : ℕ),
+                  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty (D6 v ≃ₜ D8 m)) ∧
+          ∀ (d : ℕ),
+            4 ≤ d →
+              ∀ (N : ℕ),
+                (∀ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty
+                          (D7 v ≃ₜ D8 m)) ∧
+                  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                    N < Fintype.card V ∧
+                      D3 v ∧
+                        Nonempty (D7 v ≃ₜ ↑(Set.Icc 0 1))
+
+DEFINITIONS OF THE ITEM
+D1 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D3 w ∧ D1 v w (Equiv.refl V) }
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    D4 (↑w) (↑w') (Equiv.refl V)
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D5 v) =>
+    ∃ (σ : V ≃ V), D4 (↑w) (↑w') σ
+D8 : ℕ → Type
+  := fun (m : ℕ) => Quot fun (p q : Fin m × ↑(Set.Ico 0 1)) => p = q ∨ ↑p.2 = 0 ∧ ↑q.2 = 0
+
+
+=== ITEM I008
+PRINTED
+**(i)** Let $X\subset\mathbb R^n$ be a non-empty set that is given by finitely many equations $f_i=0$, finitely many inequalities $h_j>0$ and $k$ inequalities $g_1,\dots,g_k\ge0$, for polynomials with rational coefficients. For each $d\ge\max(4,k+1)$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices such that $\mathcal M_0(P)$ is homeomorphic to $X$.
+
+**(ii)** Let $\mathcal K$ be a complex of dimension at most $n$ and $\mathcal L$ a subcomplex with $|\mathcal K|\ne|\mathcal L|$. For each $d\ge\max(4,n+1)$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices such that $\mathcal M_0(P)$ is homeomorphic to $|\mathcal K|-|\mathcal L|$.
+
+**(iii)** For each polytope $P$ of any dimension the space $\mathcal M_0(P)$ is locally compact, and it is homeomorphic to a bounded semialgebraic set over $\mathbb Q$ that is open in its closure.
+
+**(iv)** A non-empty topological space is homeomorphic to $\mathcal M_0(P)$ for some polytope $P$ of some dimension if and only if it is homeomorphic to $|\mathcal K|-|\mathcal L|$ for a complex $\mathcal K$ and a subcomplex $\mathcal L$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:C}
+\begin{enumerate}
+\item[(i)] Let $X\subset\R^n$ be a non-empty set that is given by finitely many equations $f_i=0$, finitely many inequalities $h_j>0$ and $k$ inequalities $g_1,\dots,g_k\ge0$, for polynomials with rational coefficients. For each $d\ge\max(4,k+1)$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices such that $\M_0(P)$ is homeomorphic to $X$.
+\item[(ii)] Let $\mathcal K$ be a complex of dimension at most $n$ and $\mathcal L$ a subcomplex with $|\mathcal K|\ne|\mathcal L|$. For each $d\ge\max(4,n+1)$ and each $N$ there is a $d$-polytope $P$ with more than $N$ vertices such that $\M_0(P)$ is homeomorphic to $|\mathcal K|-|\mathcal L|$.
+\item[(iii)] For each polytope $P$ of any dimension the space $\M_0(P)$ is locally compact, and it is homeomorphic to a bounded semialgebraic set over $\Q$ that is open in its closure.
+\item[(iv)] A non-empty topological space is homeomorphic to $\M_0(P)$ for some polytope $P$ of some dimension if and only if it is homeomorphic to $|\mathcal K|-|\mathcal L|$ for a complex $\mathcal K$ and a subcomplex $\mathcal L$.
+\end{enumerate}
+
+FORMAL
+(∀ (n k : ℕ) (E P : Finset (MvPolynomial (Fin n) ℚ)) (g : Fin k → MvPolynomial (Fin n) ℚ)
+    (X : Set (Fin n → ℝ)),
+    X =
+        {x : Fin n → ℝ |
+          (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧
+            (∀ (j : Fin k), 0 ≤ (MvPolynomial.aeval x) (g j)) ∧ ∀ h ∈ P, 0 < (MvPolynomial.aeval x) h} →
+      X.Nonempty →
+        ∀ (d : ℕ),
+          Max.max 4 (k + 1) ≤ d →
+            ∀ (N : ℕ),
+              ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                N < Fintype.card V ∧
+                  D5 v ∧
+                    Nonempty (D9 v ≃ₜ ↑X)) ∧
+  (∀ (n : ℕ) (ι : Type) [inst : Fintype ι] (K L : Set (Finset ι)),
+      D3 K →
+        D3 L →
+          L ⊆ K →
+            (∀ F ∈ K, F.card ≤ n + 1) →
+              D10 K ≠ D10 L →
+                ∀ (d : ℕ),
+                  Max.max 4 (n + 1) ≤ d →
+                    ∀ (N : ℕ),
+                      ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+                        N < Fintype.card V ∧
+                          D5 v ∧
+                            Nonempty
+                              (D9 v ≃ₜ
+                                ↑(D10 K \ D10 L))) ∧
+    (∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+        D5 v →
+          LocallyCompactSpace (D9 v) ∧
+            ∃ (κ : Type) (_ : Finite κ) (T : Set (κ → ℝ)),
+              D7 T ∧
+                Bornology.IsBounded T ∧
+                  (∃ (U : Set (κ → ℝ)), IsOpen U ∧ T = closure T ∩ U) ∧
+                    Nonempty (D9 v ≃ₜ ↑T)) ∧
+      ∀ (X : Type) [inst : TopologicalSpace X] [Nonempty X],
+        (∃ (d : ℕ) (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+            D5 v ∨ Nonempty (X ≃ₜ D9 v)) ↔
+          ∃ (ι : Type) (x : Fintype ι) (K : Set (Finset ι)) (L : Set (Finset ι)),
+            D3 K ∧
+              D3 L ∧
+                L ⊆ K ∧ Nonempty (X ≃ₜ ↑(D10 K \ D10 L))
+
+DEFINITIONS OF THE ITEM
+D1 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D2 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D4 v Z ↔ D4 w (⇑σ '' Z)
+D3 : {ι : Type} → Set (Finset ι) → Prop
+  := fun {ι : Type} (K : Set (Finset ι)) => ∀ F ∈ K, F.Nonempty ∧ ∀ F' ⊆ F, F'.Nonempty → F' ∈ K
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D6 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D7 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (F : Set (Set (ν → ℝ))), F.Finite ∧ (∀ B ∈ F, D1 B) ∧ S = ⋃₀ F
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D5 w ∧ D2 v w (Equiv.refl V) }
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D8 v) =>
+    ∃ (σ : V ≃ V), D6 (↑w) (↑w') σ
+D10 : {ι : Type} → [Fintype ι] → Set (Finset ι) → Set (ι → ℝ)
+  := fun {ι : Type} [Fintype ι] (K : Set (Finset ι)) =>
+  {x : ι → ℝ | (∀ (i : ι), 0 ≤ x i) ∧ ∑ i : ι, x i = 1 ∧ ∃ F ∈ K, ∀ (i : ι), i ∈ F ↔ x i ≠ 0}
+
+
+=== ITEM I009
+PRINTED
+Let $P$ and $W(y)$ be as in Theorem D. A projective map that is defined on $\operatorname{conv}W(y)$ takes the set of vertices of $W(y)$ onto itself if and only if it is an element $g\in G$ with $gy=y$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{corollary}\label{cor:affine}
+Let $P$ and $W(y)$ be as in Theorem~\ref{thm:A}. A projective map that is defined on $\conv W(y)$ takes the set of vertices of $W(y)$ onto itself if and only if it is an element $g\in G$ with $gy=y$.
+
+THE THEOREM THAT THE COROLLARY REFERS TO (printed as Theorem D; label thm:A in the source)
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ that acts on a non-empty basic set $S$ by basic maps, and suppose that
+
+$$\tag{1.1}
+\text{no element of $G$ that is a reflection in a hyperplane fixes a point of $S$.}$$
+
+Let $G$ also act on a finite set $J$, which can be empty, such that only $1$ fixes an element of $J$. For $j\in J$ let $F_j(y)$, $y\in S$, be realizations of a polytope $\Phi_j$ of dimension less than $d$ whose coordinates are basic maps on $S$, for example regular functions, with $\Phi_{hj}=\Phi_j$ and
+
+$$\tag{1.2}
+F_{hj}(hy)=F_j(y)\qquad(h\in G,\ j\in J,\ y\in S).$$
+
+For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ of $P$ in the class $\Theta^{-1}(y)$ that are continuous in $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ such that
+
+**(i)** $\Theta(s(g)c)=g\,\Theta(c)$ for all $g\in G$ and $c\in\mathcal M(P)$;
+
+**(ii)** the isometry $g$ takes the vertex $a$ of $W(y)$ to the vertex $s(g)a$ of $W(gy)$, for all $g\in G$, $y\in S$ and all names $a$;
+
+**(iii)** $e_{hj}=s(h)e_j$, vertex by vertex, and in *every* realization $w$ of $P$ the list $e_j$ is a marked face with the shape $F_j(\Theta([w]))$;
+
+**(iv)** in every realization of $P$ a projective map that fixes each vertex is the identity.
+
+FORMAL
+∀ (G : Type) [inst : Group G] (d : ℕ) (ρ : G →* D9 d) (S : Type)
+  [inst_1 : TopologicalSpace S] [inst_2 : MulAction G S] (V : Type) [Finite V] (v : V → Fin d → ℝ)
+  (s : G ≃* ↥(D1 v)) (Θ : D11 v ≃ₜ S)
+  (W : S → D10 v),
+  D3 ρ v s Θ W →
+    D12 v →
+      ∀ (y : S) (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)),
+        (∀ x ∈ (convexHull ℝ) (Set.range ↑(W y)), (g (1, x)).1 ≠ 0) →
+          ((fun (x : Fin d → ℝ) => (g (1, x)).1⁻¹ • (g (1, x)).2) '' Set.range ↑(W y) = Set.range ↑(W y) ↔
+            ∃ (h : G),
+              h • y = y ∧
+                ∃ (c : ℝ),
+                  c ≠ 0 ∧
+                    ∀ (t : ℝ) (x : Fin d → ℝ),
+                      g (t, x) = c • (t, (((ρ h)) (D14 x)).ofLp))
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { carrier := {σ : Equiv.Perm V | D2 v v σ}, mul_mem' := ⋯, one_mem' := ⋯,
+    inv_mem' := ⋯ }
+D2 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D5 v Z ↔ D5 w (⇑σ '' Z)
+D3 : {G : Type} →
+  [inst : Group G] →
+    {d : ℕ} →
+      (G →* D9 d) →
+        {S : Type} →
+          [inst_1 : TopologicalSpace S] →
+            [MulAction G S] →
+              {V : Type} →
+                (v : V → Fin d → ℝ) →
+                  G ≃* ↥(D1 v) →
+                    D11 v ≃ₜ S →
+                      (S → D10 v) → Prop
+D4 : ∀ {G : Type} [inst : Group G] {d : ℕ} {ρ : G →* D9 d} {S : Type}
+  [inst_1 : TopologicalSpace S] [inst_2 : MulAction G S] {V : Type} {v : V → Fin d → ℝ}
+  {s : G ≃* ↥(D1 v)} {Θ : D11 v ≃ₜ S}
+  {W : S → D10 v},
+  Continuous W →
+    (∀ (y : S), D13 (W y) = Θ.symm y) →
+      (∀ (g : G) (w w' : D10 v),
+          D8 (↑(s g)) w w' →
+            Θ (D13 w') = g • Θ (D13 w)) →
+        (∀ (g : G) (y : S) (a : V),
+            (ρ g) (D14 (↑(W y) a)) =
+              D14 (↑(W (g • y)) (↑(s g) a))) →
+          D3 ρ v s Θ W
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D7 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D8 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} →
+      Equiv.Perm V → D10 v → D10 v → Prop
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (σ : Equiv.Perm V)
+    (w w' : D10 v) =>
+  ∀ (a : V), ↑w' (σ a) = ↑w a
+D9 : ℕ → Type
+  := fun (d : ℕ) => EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D6 w ∧ D2 v w (Equiv.refl V) }
+D11 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D10 v) =>
+    D7 (↑w) (↑w') (Equiv.refl V)
+D12 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  ∀ (w : D10 v) (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    (∀ (a : V), g (1, ↑w a) = k a • (1, ↑w a)) → ∃ (c : ℝ), ∀ (z : ℝ × (Fin d → ℝ)), g z = c • z
+D13 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D10 v → D11 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D10 v) =>
+  Quot.mk
+    (fun (w w' : D10 v) =>
+      D7 (↑w) (↑w') (Equiv.refl V))
+    w
+D14 : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℝ (Fin d)
+  := fun {d : ℕ} (x : Fin d → ℝ) => WithLp.toLp 2 x
+(D3 is a structure and D4 is its only constructor: D3 holds exactly when all premises of D4 hold.)
+
+
+=== ITEM I010
+PRINTED
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ that acts on a non-empty basic set $S$ by basic maps, and suppose that
+
+$$\tag{1.1}
+\text{no element of $G$ that is a reflection in a hyperplane fixes a point of $S$.}$$
+
+Let $G$ also act on a finite set $J$, which can be empty, such that only $1$ fixes an element of $J$. For $j\in J$ let $F_j(y)$, $y\in S$, be realizations of a polytope $\Phi_j$ of dimension less than $d$ whose coordinates are basic maps on $S$, for example regular functions, with $\Phi_{hj}=\Phi_j$ and
+
+$$\tag{1.2}
+F_{hj}(hy)=F_j(y)\qquad(h\in G,\ j\in J,\ y\in S).$$
+
+For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ of $P$ in the class $\Theta^{-1}(y)$ that are continuous in $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ such that
+
+**(i)** $\Theta(s(g)c)=g\,\Theta(c)$ for all $g\in G$ and $c\in\mathcal M(P)$;
+
+**(ii)** the isometry $g$ takes the vertex $a$ of $W(y)$ to the vertex $s(g)a$ of $W(gy)$, for all $g\in G$, $y\in S$ and all names $a$;
+
+**(iii)** $e_{hj}=s(h)e_j$, vertex by vertex, and in *every* realization $w$ of $P$ the list $e_j$ is a marked face with the shape $F_j(\Theta([w]))$;
+
+**(iv)** in every realization of $P$ a projective map that fixes each vertex is the identity.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:A}
+Let $d\ge4$, let $G$ be a finite subgroup of $O(d)$ that acts on a non-empty basic set $S$ by basic maps, and suppose that
+\begin{equation}\label{eq:noref}
+\text{no element of $G$ that is a reflection in a hyperplane fixes a point of $S$.}
+\end{equation}
+Let $G$ also act on a finite set $J$, which can be empty, such that only $1$ fixes an element of $J$. For $j\in J$ let $F_j(y)$, $y\in S$, be realizations of a polytope $\Phi_j$ of dimension less than $d$ whose coordinates are basic maps on $S$, for example regular functions, with $\Phi_{hj}=\Phi_j$ and
+\begin{equation}\label{eq:Fj}
+F_{hj}(hy)=F_j(y)\qquad(h\in G,\ j\in J,\ y\in S).
+\end{equation}
+For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\Aut(P)$, a homeomorphism $\Theta\colon\M(P)\to S$, realizations $W(y)$ of $P$ in the class $\Theta^{-1}(y)$ that are continuous in $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ such that
+\begin{enumerate}
+\item[(i)] $\Theta(s(g)c)=g\,\Theta(c)$ for all $g\in G$ and $c\in\M(P)$;
+\item[(ii)] the isometry $g$ takes the vertex $a$ of $W(y)$ to the vertex $s(g)a$ of $W(gy)$, for all $g\in G$, $y\in S$ and all names $a$;
+\item[(iii)] $e_{hj}=s(h)e_j$, vertex by vertex, and in \emph{every} realization $w$ of $P$ the list $e_j$ is a marked face with the shape $F_j(\Theta([w]))$;
+\item[(iv)] in every realization of $P$ a projective map that fixes each vertex is the identity.
+\end{enumerate}
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (G : Type) [inst : Group G] [Finite G] (ρ : G →* D14 d),
+      Function.Injective ⇑ρ →
+        ∀ (ν : Type) [Finite ν] (S : Set (ν → ℝ)) [inst_3 : MulAction G ↑S],
+          D3 S →
+            S.Nonempty →
+              D1 G S →
+                (∀ (g : G), D12 (ρ g) → ∀ (y : ↑S), g • y ≠ y) →
+                  ∀ (J : Type) [Finite J] [inst_5 : MulAction G J],
+                    (∀ (h : G) (j : J), h • j = j → h = 1) →
+                      ∀ (I : J → Type) [∀ (j : J), Finite (I j)] (r : J → ℕ)
+                        (φ : (j : J) → I j → Fin (r j) → ℝ),
+                        (∀ (j : J), r j < d) →
+                          (∀ (j : J), D10 (φ j)) →
+                            ∀ (F : (j : J) → ↑S → D15 (φ j)),
+                              (∀ (j : J) (i : I j) (a : Fin (r j)),
+                                  D4 fun (y : ↑S) (x : Unit) =>
+                                    ↑(F j y) i a) →
+                                ∀ (eI : ∀ (h : G) (j : J), I (h • j) = I j)
+                                  (er : ∀ (h : G) (j : J), r (h • j) = r j),
+                                  (∀ (h : G) (j : J) (i : I (h • j)) (a : Fin (r (h • j))),
+                                      φ (h • j) i a = φ j (cast ⋯ i) (Fin.cast ⋯ a)) →
+                                    (∀ (h : G) (j : J) (y : ↑S) (i : I (h • j)) (a : Fin (r (h • j))),
+                                        ↑(F (h • j) (h • y)) i a = ↑(F j y) (cast ⋯ i) (Fin.cast ⋯ a)) →
+                                      ∀ (N : ℕ),
+                                        ∀ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ) (s :
+                                          G ≃* ↥(D2 v)) (Θ :
+                                          D16 v ≃ₜ ↑S) (W :
+                                          ↑S → D15 v) (e :
+                                          (j : J) → I j → V),
+                                          N < Fintype.card V ∧
+                                            D10 v ∧
+                                              D6 ρ v s Θ W ∧
+                                                (∀ (i j : J),
+                                                    i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))) ∧
+                                                  (∀ (h : G) (j : J) (i : I (h • j)),
+                                                      e (h • j) i = ↑(s h) (e j (cast ⋯ i))) ∧
+                                                    (∀ (w : D15 v) (j : J),
+                                                        D9
+                                                          (↑(F j (Θ (D18 w)))) (↑w)
+                                                          (e j)) ∧
+                                                      D17 v
+
+DEFINITIONS OF THE ITEM
+D1 : (G : Type) → [inst : Group G] → {ν : Type} → (S : Set (ν → ℝ)) → [MulAction G ↑S] → Prop
+  := fun (G : Type) [Group G] {ν : Type} (S : Set (ν → ℝ)) [MulAction G ↑S] =>
+  ∀ (g : G), D4 fun (y : ↑S) => ↑(g • y)
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { carrier := {σ : Equiv.Perm V | D5 v v σ}, mul_mem' := ⋯, one_mem' := ⋯,
+    inv_mem' := ⋯ }
+D3 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D4 : {ν μ : Type} → {S : Set (ν → ℝ)} → (↑S → μ → ℝ) → Prop
+  := fun {ν μ : Type} {S : Set (ν → ℝ)} (f : ↑S → μ → ℝ) =>
+  Continuous f ∧
+    ∃ (κ : Type) (_ : Finite κ) (e : ↑S → κ → ℝ),
+      Continuous e ∧
+        D3 (Set.range fun (y : ↑S) => Sum.elim (↑y) (Sum.elim (e y) (f y)))
+D5 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D8 v Z ↔ D8 w (⇑σ '' Z)
+D6 : {G : Type} →
+  [inst : Group G] →
+    {d : ℕ} →
+      (G →* D14 d) →
+        {S : Type} →
+          [inst_1 : TopologicalSpace S] →
+            [MulAction G S] →
+              {V : Type} →
+                (v : V → Fin d → ℝ) →
+                  G ≃* ↥(D2 v) →
+                    D16 v ≃ₜ S →
+                      (S → D15 v) → Prop
+D7 : ∀ {G : Type} [inst : Group G] {d : ℕ} {ρ : G →* D14 d} {S : Type}
+  [inst_1 : TopologicalSpace S] [inst_2 : MulAction G S] {V : Type} {v : V → Fin d → ℝ}
+  {s : G ≃* ↥(D2 v)} {Θ : D16 v ≃ₜ S}
+  {W : S → D15 v},
+  Continuous W →
+    (∀ (y : S), D18 (W y) = Θ.symm y) →
+      (∀ (g : G) (w w' : D15 v),
+          D13 (↑(s g)) w w' →
+            Θ (D18 w') = g • Θ (D18 w)) →
+        (∀ (g : G) (y : S) (a : V),
+            (ρ g) (D19 (↑(W y) a)) =
+              D19 (↑(W (g • y)) (↑(s g) a))) →
+          D6 ρ v s Θ W
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D9 : {I V : Type} → {r d : ℕ} → (I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → Prop
+  := fun {I V : Type} {r d : ℕ} (F : I → Fin r → ℝ) (w : V → Fin d → ℝ) (e : I → V) =>
+  Function.Injective e ∧
+    D8 w (Set.range e) ∧
+      ∃ (φ : ℝ × (Fin r → ℝ) →ₗ[ℝ] ℝ × (Fin d → ℝ)) (c : I → ℝ),
+        Function.Injective ⇑φ ∧ ∀ (i : I), 0 < c i ∧ φ (1, F i) = c i • (1, w (e i))
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D11 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D12 : {d : ℕ} → D14 d → Prop
+  := fun {d : ℕ} (r : D14 d) =>
+  ∃ (a : EuclideanSpace ℝ (Fin d)), a ≠ 0 ∧ r = (ℝ ∙ a)ᗮ.reflection
+D13 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} →
+      Equiv.Perm V → D15 v → D15 v → Prop
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (σ : Equiv.Perm V)
+    (w w' : D15 v) =>
+  ∀ (a : V), ↑w' (σ a) = ↑w a
+D14 : ℕ → Type
+  := fun (d : ℕ) => EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
+D15 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D10 w ∧ D5 v w (Equiv.refl V) }
+D16 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D15 v) =>
+    D11 (↑w) (↑w') (Equiv.refl V)
+D17 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  ∀ (w : D15 v) (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    (∀ (a : V), g (1, ↑w a) = k a • (1, ↑w a)) → ∃ (c : ℝ), ∀ (z : ℝ × (Fin d → ℝ)), g z = c • z
+D18 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D15 v → D16 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D15 v) =>
+  Quot.mk
+    (fun (w w' : D15 v) =>
+      D11 (↑w) (↑w') (Equiv.refl V))
+    w
+D19 : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℝ (Fin d)
+  := fun {d : ℕ} (x : Fin d → ℝ) => WithLp.toLp 2 x
+(D6 is a structure and D7 is its only constructor: D6 holds exactly when all premises of D7 hold.)
+
+
+=== ITEM I011
+PRINTED
+Let $P$ be a $4$-polytope, and let an affine reflection take the set of the vertices of a realization $w$ of $P$ onto itself. If the component of $[w]$ in $\mathcal M(P)$ is compact, then $P$ is projectively unique, and $P$ has at most nine vertices. The product of two triangles shows that nine is attained.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:mirror4}
+Let $P$ be a $4$-polytope, and let an affine reflection take the set of the vertices of a realization $w$ of $P$ onto itself. If the component of $[w]$ in $\M(P)$ is compact, then $P$ is projectively unique, and $P$ has at most nine vertices. The product of two triangles shows that nine is attained.
+
+FORMAL
+(∀ (V : Type) [Finite V] (v : V → Fin 4 → ℝ),
+    D7 v →
+      D1 v →
+        D2 v ∧ Nat.card V ≤ 9) ∧
+  ∀ (p q : Fin 3 → Fin 2 → ℝ),
+    D7 p →
+      D7 q →
+        D7 (D3 p q) ∧
+          Nat.card (Fin 3 × Fin 3) = 9 ∧
+            D1 (D3 p q)
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  ∃ (w : D9 v) (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ),
+    D4 T ∧
+      ⇑T '' Set.range ↑w = Set.range ↑w ∧ IsCompact (connectedComponent (D11 w))
+D2 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  ∃ (c : D10 v), ∀ (c' : D10 v), c' = c
+D3 : {I J : Type} → (I → Fin 2 → ℝ) → (J → Fin 2 → ℝ) → I × J → Fin 4 → ℝ
+  := fun {I J : Type} (p : I → Fin 2 → ℝ) (q : J → Fin 2 → ℝ) (x : I × J) => ![p x.1 0, p x.1 1, q x.2 0, q x.2 1]
+D4 : {d : ℕ} → ((Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) → Prop
+  := fun {d : ℕ} (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) =>
+  T ≠ AffineMap.id ℝ (Fin d → ℝ) ∧
+    (∀ (x : Fin d → ℝ), T (T x) = x) ∧
+      ∃ (b : ℝ) (a : Fin d → ℝ), a ≠ 0 ∧ ∀ (x : Fin d → ℝ), b + ∑ k : Fin d, a k * x k = 0 → T x = x
+D5 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D6 v Z ↔ D6 w (⇑σ '' Z)
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D7 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D8 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D7 w ∧ D5 v w (Equiv.refl V) }
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D9 v) =>
+    D8 (↑w) (↑w') (Equiv.refl V)
+D11 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D9 v → D10 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D9 v) =>
+  Quot.mk
+    (fun (w w' : D9 v) =>
+      D8 (↑w) (↑w') (Equiv.refl V))
+    w
+
+
+=== ITEM I012
+PRINTED
+Let $P$ be a $d$-polytope, $d\ge1$, and let $T$ be an affine reflection that takes the set of vertices of a realization $w$ of $P$ onto itself. Let $s\in\operatorname{Aut}(P)$ be the automorphism with $T(w_a)=w_{s(a)}$. If the connected component of $[w]$ in $\mathcal M(P)$ is compact, then one of the following holds.
+
+**(i)** $P$ has a facet $A$ with $s(A)\ne A$ such that each vertex of $P$ is in $A$ or in $s(A)$.
+
+**(ii)** $P$ has a vertex $a$ with $s(a)\ne a$ such that each facet of $P$ contains $a$ or $s(a)$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:E}
+Let $P$ be a $d$-polytope, $d\ge1$, and let $T$ be an affine reflection that takes the set of vertices of a realization $w$ of $P$ onto itself. Let $s\in\Aut(P)$ be the automorphism with $T(w_a)=w_{s(a)}$. If the connected component of $[w]$ in $\M(P)$ is compact, then one of the following holds.
+\begin{enumerate}
+\item[(i)] $P$ has a facet $A$ with $s(A)\ne A$ such that each vertex of $P$ is in $A$ or in $s(A)$.
+\item[(ii)] $P$ has a vertex $a$ with $s(a)\ne a$ such that each facet of $P$ contains $a$ or $s(a)$.
+\end{enumerate}
+
+FORMAL
+∀ (d : ℕ) (V : Type) [Finite V] (v : V → Fin d → ℝ),
+  D6 v →
+    ∀ (w : D8 v) (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ),
+      D2 T →
+        ⇑T '' Set.range ↑w = Set.range ↑w →
+          ∃! s : Equiv.Perm V,
+            (∀ (a : V), T (↑w a) = ↑w (s a)) ∧
+              s ∈ D1 v ∧
+                (IsCompact (connectedComponent (D10 w)) →
+                  (∃ (A : Set V),
+                      D5 v A ∧
+                        D5 v (⇑s '' A) ∧ ⇑s '' A ≠ A ∨ A ∪ ⇑s '' A = Set.univ) ∨
+                    ∃ (a : V),
+                      s a ≠ a ∧ ∀ (Z : Set V), D5 v Z → a ∈ Z ∨ s a ∈ Z)
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { carrier := {σ : Equiv.Perm V | D3 v v σ}, mul_mem' := ⋯, one_mem' := ⋯,
+    inv_mem' := ⋯ }
+D2 : {d : ℕ} → ((Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) → Prop
+  := fun {d : ℕ} (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) =>
+  T ≠ AffineMap.id ℝ (Fin d → ℝ) ∧
+    (∀ (x : Fin d → ℝ), T (T x) = x) ∧
+      ∃ (b : ℝ) (a : Fin d → ℝ), a ≠ 0 ∧ ∀ (x : Fin d → ℝ), b + ∑ k : Fin d, a k * x k = 0 → T x = x
+D3 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∀ (Z : Set V), D4 v Z ↔ D4 w (⇑σ '' Z)
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  D4 v Z ∧
+    Z ≠ Set.univ ∧ ∀ (Z' : Set V), D4 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D7 : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop
+  := fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ) (σ : V ≃ V') =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D6 w ∧ D3 v w (Equiv.refl V) }
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D8 v) =>
+    D7 (↑w) (↑w') (Equiv.refl V)
+D10 : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → D8 v → D9 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D8 v) =>
+  Quot.mk
+    (fun (w w' : D8 v) =>
+      D7 (↑w) (↑w') (Equiv.refl V))
+    w

@@ -1,8 +1,8 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.1`. "Section 1", "Section 4" and "Section 5" are sections of that file.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.2`. "Section 1", "Section 4" and "Section 5" are sections of that file.
 
-One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table; the six rows that release `shape-spaces-v2.1` adds are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
+One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table; the six rows that release `shape-spaces-v2.1` added and the three that release `shape-spaces-v2.2` adds are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
 A long statement can use many definitions. The entry names those that the statement mentions directly; the text of each definition names those that it uses in turn.
 
@@ -3228,6 +3228,8 @@ theorem NamelessShapes.Reflections.least_dimension (r : ℕ) (hr : 3 ≤ r) :
 **Informal statement** (printed text):
 
 > Let $P$ be a $4$-polytope, and let an affine reflection take the set of the vertices of a realization $w$ of $P$ onto itself. If the component of $[w]$ in $\mathcal M(P)$ is compact, then $P$ is projectively unique, and $P$ has at most nine vertices. The product of two triangles shows that nine is attained.
+
+**One statement with all clauses:** `AuditExtra.Solution.Theorem_8_9`; [VERIFY.md](VERIFY.md), Section 1.11, has it. The two theorems below are the parts from which it is proved.
 
 **Status:** proved.
 

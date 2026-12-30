@@ -7,6 +7,7 @@
 #         That file imports every module PAPER/*.lean, without Separate.lean and the modules of PAPER that Separate.lean imports.
 #         Names that these last modules state are looked up in a second file, because they cannot be imported together with the others.
 #         The names in column 8 (`second_proof`) are looked up in a third file, which imports every module of PAPER/ShortProofs/.
+#         The folder AuditExtra/ (the main statements again, with Theorem 8.9, and tests of the definitions) is built and listed too, in a file of its own: every theorem in it.
 # Step 3: the list is compared with the committed PAPER/AXIOMS.txt. With --write the list replaces that file instead.
 # The script does not show that the statements are those of a release: a statement that was changed together with its proof passes. The file hashes in the VERIFY.md of the release show that.
 # Needs: elan, git, bash, and the Mathlib cache (lake exe cache get). To use fewer processors: LEAN_NUM_THREADS=4 bash check.sh PAPER
@@ -18,7 +19,8 @@ mode=${2:-}
 [ -f "$paper/CLAIMS.tsv" ] || { echo "FAIL: there is no folder $paper with a CLAIMS.tsv"; exit 2; }
 
 echo "step 1: lake build $paper (nothing more is printed until the build ends; to follow it: tail -f .lake/build-$paper.log)"
-lake build "$paper" > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
+extra=""; [ ! -f AuditExtra/Solution.lean ] || extra=AuditExtra
+lake build "$paper" $extra > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
 tail -1 ".lake/build-$paper.log"
 
 echo "step 2: axioms"
@@ -27,7 +29,10 @@ names=$( { tail -n +2 "$paper/CLAIMS.tsv" | cut -f4 | tr ' ' '\n' | grep -v '^-*
 short=""; [ ! -d "$paper/ShortProofs" ] || short=$(tail -n +2 "$paper/CLAIMS.tsv" | cut -f8 | tr ' ' '\n' | grep -v '^-*$' | awk '!seen[$0]++' || true)
 modules=""; [ ! -d "$paper/ShortProofs" ] || modules=$(cd "$paper/ShortProofs" && ls *.lean | sed "s/\.lean$//; s/^/$paper.ShortProofs./")
 [ -z "$modules" ] || [ -n "$short" ] || { echo "FAIL: $paper/ShortProofs has modules, but column 8 of CLAIMS.tsv is empty"; exit 4; }
-count=$(printf '%s\n' "$names" "$short" | grep -c .)
+extras=""; [ -z "$extra" ] || extras=$(for f in AuditExtra/*.lean; do m=${f%.lean}; sed -n 's/^theorem \([^ :]*\).*/\1/p' "$f" | sed "s/^/${m//\//.}./"; done)
+for n in $(printf '%s\n' "$names" | grep '^AuditExtra\.' || true); do printf '%s\n' "$extras" | grep -qxF "$n" || { echo "FAIL: CLAIMS.tsv names $n, which AuditExtra/ does not have"; exit 4; }; done
+names=$(printf '%s\n' "$names" | grep -v '^AuditExtra\.')
+count=$(printf '%s\n' "$names" "$short" "$extras" | grep -c .)
 list() { # list "MODULES" NAMES [FILE]: one line `name: axioms` for each name
   local file=.lake/axioms-${3:-$1}.lean
   { echo "import Lean"
@@ -53,6 +58,7 @@ together=$(cd "$paper" && ls *.lean | sed "s/\.lean$//; s/^/$paper./" | grep -vx
 { list "$together" "$(printf '%s\n' "$names" | grep -vxF "${apart:-none}")" "$paper.$top"
   if [ -n "$apart" ]; then list "$paper.Separate" "$apart"; fi
   if [ -n "$short" ]; then list "$modules" "$short" "$paper.ShortProofs"; fi
+  if [ -n "$extras" ]; then list "$(cd AuditExtra && ls *.lean | sed 's/\.lean$//; s/^/AuditExtra./')" "$extras" AuditExtra; fi
 } > ".lake/axioms-$paper.txt" || { cat ".lake/axioms-$paper.txt"; exit 4; }
 listed=$(wc -l < ".lake/axioms-$paper.txt")
 [ "$listed" -eq "$count" ] || { echo "FAIL: step 2 ($listed of $count theorems listed)"; exit 4; }
