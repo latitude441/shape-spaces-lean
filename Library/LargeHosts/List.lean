@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Defs
-import Library.Classes.Code
-import Library.Classes.Exist
-import Library.Classes.Model
-import Library.Classes.Sys
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetGeneric.Shift
-import Library.FacetLists.Reg
-import Library.MarkedFacetSteps.LockAddCore
-import Library.MarkedFacetSteps.LockLayout
-import Library.NumberFields.Defs
-import Library.PerClass.Core
-import Library.Universal.Caps
-import Library.Universal.Lay
-import Library.Universal.Plan
-import Library.LargeHosts.Input
-import Library.FacetFamilyDim.Host
+module
+
+public import Library.BasicSys.Defs
+public import Library.Classes.Code
+public import Library.Classes.Exist
+public import Library.Classes.Model
+public import Library.Classes.Sys
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetGeneric.Shift
+public import Library.FacetLists.Reg
+public import Library.MarkedFacetSteps.LockAddCore
+public import Library.MarkedFacetSteps.LockLayout
+public import Library.NumberFields.Defs
+public import Library.PerClass.Core
+public import Library.Universal.Caps
+public import Library.Universal.Lay
+public import Library.Universal.Plan
+public import Library.LargeHosts.Input
+public import Library.FacetFamilyDim.Host
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

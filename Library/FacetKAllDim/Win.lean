@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetKAllDim.Fam
-import Library.FacetK.Red
-import Library.FacetAllDim.Win
-import Library.Joint.Exist
+module
+
+public import Library.FacetKAllDim.Fam
+public import Library.FacetK.Red
+public import Library.FacetAllDim.Win
+public import Library.Joint.Exist
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

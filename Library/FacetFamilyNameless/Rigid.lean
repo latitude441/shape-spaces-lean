@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyNameless.Sym
-import Library.FacetGeneric.Family
-import Library.RestrictNoNames.Same
-import Library.Classes.Model
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Main
-import Library.Restriction.Defs
+module
+
+public import Library.FacetFamilyNameless.Sym
+public import Library.FacetGeneric.Family
+public import Library.RestrictNoNames.Same
+public import Library.Classes.Model
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Main
+public import Library.Restriction.Defs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacesAnyDim.Main
-import Library.RestrictNoNames.Free
-import Library.FacesNoSymmetry.Glue
+module
+
+public import Library.FacesAnyDim.Main
+public import Library.RestrictNoNames.Free
+public import Library.FacesNoSymmetry.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

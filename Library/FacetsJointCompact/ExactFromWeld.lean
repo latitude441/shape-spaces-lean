@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointCompact.AllChoices
-import Library.FacetsJointCompact.Fan
-import Library.FacetsJointCompact.Start
-import Library.FacetsJointCompact.Triangles
-import Library.FacetsJointCompact.GrowForms
-import Library.FacetsJointCompact.SmallExtensionAll
-import Library.FacetsJointCompact.Move
-import Library.FacetsJointCompact.Push
-import Library.FacetsJointCompact.RealCompact
+module
+
+public import Library.FacetsJointCompact.AllChoices
+public import Library.FacetsJointCompact.Fan
+public import Library.FacetsJointCompact.Start
+public import Library.FacetsJointCompact.Triangles
+public import Library.FacetsJointCompact.GrowForms
+public import Library.FacetsJointCompact.SmallExtensionAll
+public import Library.FacetsJointCompact.Move
+public import Library.FacetsJointCompact.Push
+public import Library.FacetsJointCompact.RealCompact
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,25 +2,31 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetAllDim.Def
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetEveryDimension.Defs
-import Library.FacetEveryDimension.Facts
-import Library.FacetEveryDimension.Frame
-import Library.FacetEveryDimension.Open
-import Library.FacetEveryDimension.Parabola
-import Library.FacetEveryDimension.Rays
-import Library.FacetEveryDimension.WinDefs
-import Library.FacetFamilyDim.Cap
-import Library.FacetFamilyDim.Cone
-import Library.FacetFamilyDim.Facts
-import Library.FacetFamilyDim.Parabola
-import Library.FacetFamilyDim.Win
-import Library.FacetFamilyDim.WinDefs
-import Library.FacetFamilyEveryType.StepDefs
-import Library.FacetGeneric.Pins
-import Library.LargeHosts.Frame
-import Library.NamelessSpaces.StrongWindow
+module
+
+public import Library.FacetAllDim.Def
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetEveryDimension.Defs
+public import Library.FacetEveryDimension.Facts
+public import Library.FacetEveryDimension.Frame
+public import Library.FacetEveryDimension.Open
+public import Library.FacetEveryDimension.Parabola
+public import Library.FacetEveryDimension.Rays
+public import Library.FacetEveryDimension.WinDefs
+public import Library.FacetFamilyDim.Cap
+public import Library.FacetFamilyDim.Cone
+public import Library.FacetFamilyDim.Facts
+public import Library.FacetFamilyDim.Parabola
+public import Library.FacetFamilyDim.Win
+public import Library.FacetFamilyDim.WinDefs
+public import Library.FacetFamilyEveryType.StepDefs
+public import Library.FacetGeneric.Pins
+public import Library.LargeHosts.Frame
+public import Library.NamelessSpaces.StrongWindow
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

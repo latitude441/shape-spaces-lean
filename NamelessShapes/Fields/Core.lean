@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GroupWithMarkedFaces.Core
-import Library.GroupWithMarkedFaces.AssemblyFormEveryClass
-import Library.NamelessSpaces.GroupBase
-import NamelessShapes.Fields.States
-import NamelessShapes.Fields.InvariantPolytope
-import NamelessShapes.Fields.HyperplaneElements
+module
+
+public import Library.GroupWithMarkedFaces.Core
+public import Library.GroupWithMarkedFaces.AssemblyFormEveryClass
+public import Library.NamelessSpaces.GroupBase
+public import NamelessShapes.Fields.States
+public import NamelessShapes.Fields.InvariantPolytope
+public import NamelessShapes.Fields.HyperplaneElements
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

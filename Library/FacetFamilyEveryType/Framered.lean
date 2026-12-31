@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyEveryType.StepDefs
-import Library.FacetFamilyEveryType.Good
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetEveryType.Framered
+module
+
+public import Library.FacetFamilyEveryType.StepDefs
+public import Library.FacetFamilyEveryType.Good
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetEveryType.Framered
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

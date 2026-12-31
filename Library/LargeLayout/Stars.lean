@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GlueBlocksToChambers.AffineCones
-import Library.TwoFacetsJoint.Slabs
-import Library.MarkedFacetSteps.StarsTable
-import Library.FacetEveryDimension.Defs
-import Library.LargeLayout.Notions
+module
+
+public import Library.GlueBlocksToChambers.AffineCones
+public import Library.TwoFacetsJoint.Slabs
+public import Library.MarkedFacetSteps.StarsTable
+public import Library.FacetEveryDimension.Defs
+public import Library.LargeLayout.Notions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

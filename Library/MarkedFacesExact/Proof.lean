@@ -2,26 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Polytopes.FacetExact
-import Library.AllDims.Main
-import Library.AllDims.Up
-import Library.Restrict.Main
-import Library.Universal.Imp
-import Library.Classes.Main
-import Library.Faces.Defs
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
-import Library.Restriction.Defs
-import Library.PerClass.Core
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Model
-import Library.Classes.Lattice
-import Library.Universal.Main
-import Library.PerClass.Lay
-import Library.PerClass.Copy
+module
+
+public import Library.Polytopes.FacetExact
+public import Library.AllDims.Main
+public import Library.AllDims.Up
+public import Library.Restrict.Main
+public import Library.Universal.Imp
+public import Library.Classes.Main
+public import Library.Faces.Defs
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+public import Library.Restriction.Defs
+public import Library.PerClass.Core
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Model
+public import Library.Classes.Lattice
+public import Library.Universal.Main
+public import Library.PerClass.Lay
+public import Library.PerClass.Copy
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

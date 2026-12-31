@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FaceExactDim.Defs
-import Library.FacetFamilyDim.Main
-import Library.MarkedFacesExact.Proof
-import Library.FaceShapes.Face
-import Library.FacetAllDim.Parts
+module
+
+public import Library.FaceExactDim.Defs
+public import Library.FacetFamilyDim.Main
+public import Library.MarkedFacesExact.Proof
+public import Library.FaceShapes.Face
+public import Library.FacetAllDim.Parts
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

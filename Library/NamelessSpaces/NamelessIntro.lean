@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GroupWithMarkedFaces.Main
-import Library.NamelessSpacesExact.Main
-import Library.SymmetryExactClasses.AffineMaps
-import Library.SymmetryExactAnyDim.Main
-import Library.ClassParity.Main
-import Library.MirrorCompactAnyDim.Main
+module
+
+public import Library.GroupWithMarkedFaces.Main
+public import Library.NamelessSpacesExact.Main
+public import Library.SymmetryExactClasses.AffineMaps
+public import Library.SymmetryExactAnyDim.Main
+public import Library.ClassParity.Main
+public import Library.MirrorCompactAnyDim.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: nameless intro
 

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryType.Alg
-import Library.FacetEveryDimension.Pol
-import Library.FacetEveryDimension.LimitStar
-import Library.FacetEveryDimension.Tables
+module
+
+public import Library.FacetEveryType.Alg
+public import Library.FacetEveryDimension.Pol
+public import Library.FacetEveryDimension.LimitStar
+public import Library.FacetEveryDimension.Tables
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

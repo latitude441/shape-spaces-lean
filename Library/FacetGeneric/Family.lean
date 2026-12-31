@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetGeneric.Shift
-import Library.FacetLists.Reg
-import Library.FacetLists.Block
-import Library.PerClass.Copy
-import Library.PerClass.Lay
-import Library.BasicSys.Defs
+module
+
+public import Library.FacetGeneric.Shift
+public import Library.FacetLists.Reg
+public import Library.FacetLists.Block
+public import Library.PerClass.Copy
+public import Library.PerClass.Lay
+public import Library.BasicSys.Defs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FlagCounterexample.Layout
-import Library.Classes.Main
-import Library.NumberFields.ProjectiveUniqueness
+module
+
+public import Library.FlagCounterexample.Layout
+public import Library.Classes.Main
+public import Library.NumberFields.ProjectiveUniqueness
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

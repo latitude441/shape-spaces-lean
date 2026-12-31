@@ -2,50 +2,56 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedSym.Main
-import Library.TwoPolygonsJoint.GlueTheorem
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
-import Library.Restriction.Defs
-import Library.Group.Aut
-import Mathlib.Algebra.Polynomial.Roots
-import Library.MirrorCompact.Main
-import Library.SymmetryNoMirror.Defs
-import Library.Group.AbsLift
-import Library.Mirror.FinFold
-import Library.FinitelyManyFacets.Main
-import Library.FaceShapes.Face
-import Library.MirrorNoncompact.Main
-import Library.Polytopes.TwoMirrors
-import Library.AllDims.Base
-import Library.Restrict.Main
-import Library.Restrict.Lin
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Library.SymmetryNoMirror.Trivial
-import Library.Classes.Model
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Lattice
-import Library.Polar.SpaceDc
-import Library.PerClass.Core
-import Library.Classes.Main
-import Library.Universal.Main
-import Library.Faces.Defs
-import Library.PerClass.Copy
-import Library.PerClass.Lay
-import Library.Universal.Imp
-import Library.RestrictNoNames.Wide
-import Library.RestrictNoNames.Same
-import Library.RestrictNoNames.Sym
-import Library.RestrictNoNames.Free
-import Library.SymmetryNoMirror.DoubleCells
-import Library.PerClass.Ext
-import Library.BasicSys.Any
-import Mathlib.Topology.Instances.Matrix
-import Library.FacetEveryType.HostDef
-import Library.FacetK.Conf
+module
+
+public import Library.MarkedSym.Main
+public import Library.TwoPolygonsJoint.GlueTheorem
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+public import Library.Restriction.Defs
+public import Library.Group.Aut
+public import Mathlib.Algebra.Polynomial.Roots
+public import Library.MirrorCompact.Main
+public import Library.SymmetryNoMirror.Defs
+public import Library.Group.AbsLift
+public import Library.Mirror.FinFold
+public import Library.FinitelyManyFacets.Main
+public import Library.FaceShapes.Face
+public import Library.MirrorNoncompact.Main
+public import Library.Polytopes.TwoMirrors
+public import Library.AllDims.Base
+public import Library.Restrict.Main
+public import Library.Restrict.Lin
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Library.SymmetryNoMirror.Trivial
+public import Library.Classes.Model
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Lattice
+public import Library.Polar.SpaceDc
+public import Library.PerClass.Core
+public import Library.Classes.Main
+public import Library.Universal.Main
+public import Library.Faces.Defs
+public import Library.PerClass.Copy
+public import Library.PerClass.Lay
+public import Library.Universal.Imp
+public import Library.RestrictNoNames.Wide
+public import Library.RestrictNoNames.Same
+public import Library.RestrictNoNames.Sym
+public import Library.RestrictNoNames.Free
+public import Library.SymmetryNoMirror.DoubleCells
+public import Library.PerClass.Ext
+public import Library.BasicSys.Any
+public import Mathlib.Topology.Instances.Matrix
+public import Library.FacetEveryType.HostDef
+public import Library.FacetK.Conf
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoPolygonsJointAll.ClassFlags
-import Library.TwoFacetsJoint.FrameMapDefs
+module
+
+public import Library.TwoPolygonsJointAll.ClassFlags
+public import Library.TwoFacetsJoint.FrameMapDefs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

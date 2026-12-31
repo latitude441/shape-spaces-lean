@@ -1,9 +1,10 @@
 # Verification guide: *Projective realization spaces of unlabeled polytopes and equivariant universality*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `shape-spaces-v2.2` of https://github.com/latitude441/shape-spaces-lean.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `shape-spaces-v2.3` of https://github.com/latitude441/shape-spaces-lean.
 The paper: W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661).
 The statements and the axiom lists below were printed by Lean from the compiled files; "Look at one theorem yourself" in Section 5 names the options of the printer and prints the same text. `CORRESPONDENCE.md` compares each statement with the printed text.
 Version 2 of the paper adds nine statements: Theorem 4.3, Corollaries 4.4 to 4.6, Corollary 5.2, Theorem 8.16, Lemmas 8.17 and 8.18 and Theorem 8.19. They are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and `README.md` names their files. Release `shape-spaces-v2.1` added claims of the text that have no number; they are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Release `shape-spaces-v2.2` adds one statement for Theorem 8.9 (Section 1.11), new readings of the main statements, and [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md), the list of the mathematical sentences without a number.
+Release `shape-spaces-v2.3` has the same theorems as `shape-spaces-v2.2`. Its Lean files are converted to the module system of Lean, and four files for a registry are new in the root folder. Section 5 says what was run on the converted files.
 
 What you must trust, and what you need not:
 
@@ -105,7 +106,7 @@ def NamelessShapes.Challenge.Theorem_A : Prop :=
 
 **Note.** Lean proves all four parts without a hypothesis. The paper cites Łojasiewicz for the triangulation in part (iv); here it is proved (Theorem 6.1 in `VERIFY-STATEMENTS.md`); the triangulation of a compact semialgebraic set is a changed copy of a proof in PaperLib (https://github.com/google-deepmind/formal-papers), and the step from closed sets to the printed form is in `NamelessShapes/Triangulation.lean`. In part (iv) a topological space is a type `X : Type` of the lowest universe of Lean. This loses nothing: the points of a space that is homeomorphic to a subset of some `ℝ^n` can be named by the elements of a type in the lowest universe.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_A`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_A`; Section 5 has all commands.
 
 ### 1.2 Theorem B
 
@@ -171,7 +172,7 @@ def NamelessShapes.Challenge.Theorem_B : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_D` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_B`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_B`; Section 5 has all commands.
 
 ### 1.3 Corollary 1.1
 
@@ -225,7 +226,7 @@ def NamelessShapes.Challenge.Corollary_1_1 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_count` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_1`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_1`; Section 5 has all commands.
 
 ### 1.4 Theorem C
 
@@ -403,7 +404,7 @@ Hypotheses of `NamelessShapes.Reflections.theorem_C_printed`:
 
 **Hand proof.** `NamelessShapes/PrintedSolution.lean` (before `theorem_C_print`) and `NamelessShapes/TheoremCGroups.lean` (first comment, block HAND PROOF) for the printed form. `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_B` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_C`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_C`; Section 5 has all commands.
 
 ### 1.5 Theorem D
 
@@ -663,7 +664,7 @@ Hypotheses of `NamelessShapes.Reflections.theorem_D_basic_marks`:
 
 **Hand proof.** `NamelessShapes/ProjectiveStabilizer.lean` (clause (iv)) and `NamelessShapes/BasicMarks.lean` (basic coordinates), first comments, blocks HAND PROOF; `NamelessShapes/PrintedSolution.lean` (before `theorem_D_print`) has the last step. For the clauses (i) to (iii): `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.thm_A` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_D`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_D`; Section 5 has all commands.
 
 ### 1.6 Corollary 1.2
 
@@ -831,7 +832,7 @@ Hypotheses of `NamelessShapes.Reflections.projMap_eq`:
 
 **Note.** The Lean forms have the data of Theorem D as conditions: the clauses (i) and (ii) (`IsEquivariant`) and the clause (iv). `theorem_D_print` gives polytopes with these properties, so the Lean corollary holds for all polytopes of Theorem D and for more.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_2`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_2`; Section 5 has all commands.
 
 ### 1.7 Corollary 1.3
 
@@ -889,7 +890,7 @@ def NamelessShapes.Challenge.Corollary_1_3 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_finite` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_3`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_3`; Section 5 has all commands.
 
 ### 1.8 Corollary 1.4
 
@@ -970,7 +971,7 @@ def NamelessShapes.Challenge.Corollary_1_4 : Prop :=
 
 **Hand proof.** `NamelessShapes/Solution.lean`, first comment, block HAND PROOF, has the step from the library to `Challenge.lean`. The theorem in the terms of `Library/` is in `NamelessShapes/Statements.lean`, whose first comment has the proof in short; the full proof is written before `PL.N1.cor_exchange` in `Library/NamelessSpaces/NamelessIntro.lean`.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_4`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.corollary_1_4`; Section 5 has all commands.
 
 ### 1.9 Theorem E
 
@@ -1035,7 +1036,7 @@ def NamelessShapes.Challenge.Theorem_E : Prop :=
 
 **Note.** Lean says more than the print: the permutation `s` with `T(w_a) = w_(s(a))` exists, is unique, and is an automorphism. The print takes these three facts for granted. Lean does not ask `d ≥ 1`; for `d = 0` there is no affine reflection.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_E`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.theorem_E`; Section 5 has all commands.
 
 ### 1.10 The condition (1.1) is needed (text after Theorem E)
 
@@ -1126,7 +1127,7 @@ fun (d : ℕ) (condition : Prop) ↦
 
 **Note.** Lean says more than the print in one point: Theorem D without (1.1) is false already in the weaker form of `Challenge.lean` (regular coordinates, no clause (iv)). The Lean statement does not name the group. The proof uses the group of all signed permutations of the coordinates, as the paper does.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.condition_is_needed`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms NamelessShapes.Solution.condition_is_needed`; Section 5 has all commands.
 
 ### 1.11 Theorem 8.9
 
@@ -1177,7 +1178,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 
 **Note.** Two AI readers compared this statement with the print and found no difference (`NamelessShapes/Readings/main-statements/`). The print says "the product of two triangles"; Lean proves the last clause for every two triangles.
 
-**Commit and toolchain.** Release `shape-spaces-v2.2`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms AuditExtra.Solution.Theorem_8_9` with `import AuditExtra.Solution`; Section 5 has all commands.
+**Commit and toolchain.** Release `shape-spaces-v2.3`, leanprover/lean4:v4.36.0-rc1; Section 4 says how you get and compare the commit hash. **Reproduction.** `bash check.sh NamelessShapes`, then `#print axioms AuditExtra.Solution.Theorem_8_9` with `import AuditExtra.Solution`; Section 5 has all commands.
 
 ## 2. The other statements of the paper
 
@@ -1190,7 +1191,7 @@ Each definition of the project that a statement of Section 1 uses, directly or t
 ### File `NamelessShapes/Challenge.lean`
 
 <a id="def-namelessshapes-challenge-ispolytope"></a>
-**`NamelessShapes.Challenge.IsPolytope`** (line 50). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+**`NamelessShapes.Challenge.IsPolytope`** (line 56). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
 
 ```lean
 def NamelessShapes.Challenge.IsPolytope : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -1198,7 +1199,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ affineSpan ℝ (Set.range
 ```
 
 <a id="def-namelessshapes-challenge-isface"></a>
-**`NamelessShapes.Challenge.IsFace`** (line 54). `Z` is the set of the names of the vertices of a face: an affine function `b + ∑ a_k x_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+**`NamelessShapes.Challenge.IsFace`** (line 60). `Z` is the set of the names of the vertices of a face: an affine function `b + ∑ a_k x_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
 
 ```lean
 def NamelessShapes.Challenge.IsFace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -1208,7 +1209,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 ```
 
 <a id="def-namelessshapes-challenge-isfacet"></a>
-**`NamelessShapes.Challenge.IsFacet`** (line 59). A facet: a maximal proper face.
+**`NamelessShapes.Challenge.IsFacet`** (line 65). A facet: a maximal proper face.
 
 ```lean
 def NamelessShapes.Challenge.IsFacet : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -1219,7 +1220,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 Uses: [`NamelessShapes.Challenge.IsFace`](#def-namelessshapes-challenge-isface).
 
 <a id="def-namelessshapes-challenge-iscombiso"></a>
-**`NamelessShapes.Challenge.IsCombIso`** (line 63). The bijection `σ` of the names is an isomorphism of the face lattices.
+**`NamelessShapes.Challenge.IsCombIso`** (line 69). The bijection `σ` of the names is an isomorphism of the face lattices.
 
 ```lean
 def NamelessShapes.Challenge.IsCombIso : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop :=
@@ -1230,7 +1231,7 @@ fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ)
 Uses: [`NamelessShapes.Challenge.IsFace`](#def-namelessshapes-challenge-isface).
 
 <a id="def-namelessshapes-challenge-isprojiso"></a>
-**`NamelessShapes.Challenge.IsProjIso`** (line 67). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+**`NamelessShapes.Challenge.IsProjIso`** (line 73). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
 
 ```lean
 def NamelessShapes.Challenge.IsProjIso : {V V' : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V' → Fin d → ℝ) → V ≃ V' → Prop :=
@@ -1239,7 +1240,7 @@ fun {V V' : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : V' → Fin d → ℝ)
 ```
 
 <a id="def-namelessshapes-challenge-realization"></a>
-**`NamelessShapes.Challenge.Realization`** (line 74). `Real(P)`: the polytopes in `ℝ^d` with the names and the faces of `v`, with the topology of the lists of points.
+**`NamelessShapes.Challenge.Realization`** (line 80). `Real(P)`: the polytopes in `ℝ^d` with the names and the faces of `v`, with the topology of the lists of points.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.Realization : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -1249,7 +1250,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { w : V → Fin d → ℝ
 Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-shapespace"></a>
-**`NamelessShapes.Challenge.ShapeSpace`** (line 77). `𝓜(P)`, the shape space with names: the realizations modulo the projective maps that keep the names, with the quotient topology.
+**`NamelessShapes.Challenge.ShapeSpace`** (line 83). `𝓜(P)`, the shape space with names: the realizations modulo the projective maps that keep the names, with the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.ShapeSpace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -1259,7 +1260,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quot fun (w w' : Realizat
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-shapespace-sub0"></a>
-**`NamelessShapes.Challenge.ShapeSpace₀`** (line 80). `𝓜₀(P)`, the shape space without names: the realizations modulo all projective maps, with the quotient topology.
+**`NamelessShapes.Challenge.ShapeSpace₀`** (line 86). `𝓜₀(P)`, the shape space without names: the realizations modulo all projective maps, with the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.ShapeSpace₀ : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -1269,7 +1270,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quot fun (w w' : Realizat
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-cls"></a>
-**`NamelessShapes.Challenge.cls`** (line 83). The class with names of a realization.
+**`NamelessShapes.Challenge.cls`** (line 89). The class with names of a realization.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.cls : {V : Type} →
@@ -1281,7 +1282,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Realization v) ↦
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-cls-sub0"></a>
-**`NamelessShapes.Challenge.cls₀`** (line 86). The class without names of a realization.
+**`NamelessShapes.Challenge.cls₀`** (line 92). The class without names of a realization.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.cls₀ : {V : Type} →
@@ -1293,7 +1294,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Realization v) ↦
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.ShapeSpace₀`](#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-challenge-aut"></a>
-**`NamelessShapes.Challenge.Aut`** (line 89). `Aut(P)`: the automorphisms of the face lattice, as permutations of the names.
+**`NamelessShapes.Challenge.Aut`** (line 95). `Aut(P)`: the automorphisms of the face lattice, as permutations of the names.
 
 ```lean
 def NamelessShapes.Challenge.Aut : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subgroup (Equiv.Perm V) :=
@@ -1305,7 +1306,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso).
 
 <a id="def-namelessshapes-challenge-isrenamed"></a>
-**`NamelessShapes.Challenge.IsRenamed`** (line 101). `w' = σ w`, the realization `w` with the names changed by `σ`: `w'_{σ a} = w_a`.
+**`NamelessShapes.Challenge.IsRenamed`** (line 107). `w' = σ w`, the realization `w` with the names changed by `σ`: `w'_{σ a} = w_a`.
 
 ```lean
 def NamelessShapes.Challenge.IsRenamed : {V : Type} →
@@ -1316,7 +1317,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (σ : Equiv.Perm V) (w w' : R
 Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-ismarkedface"></a>
-**`NamelessShapes.Challenge.IsMarkedFace`** (line 105). `e` is a marked face of `w` with the shape of `F`: the points `w (e i)` are the vertices of one face of `w`, each listed once, and an injective linear map of the vectors `(1, x)` carries each vertex `F i` to a positive multiple of `w (e i)`.
+**`NamelessShapes.Challenge.IsMarkedFace`** (line 111). `e` is a marked face of `w` with the shape of `F`: the points `w (e i)` are the vertices of one face of `w`, each listed once, and an injective linear map of the vectors `(1, x)` carries each vertex `F i` to a positive multiple of `w (e i)`.
 
 ```lean
 def NamelessShapes.Challenge.IsMarkedFace : {I V : Type} →
@@ -1331,7 +1332,7 @@ fun {I V : Type} {r d : ℕ} (F : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`NamelessShapes.Challenge.IsFace`](#def-namelessshapes-challenge-isface).
 
 <a id="def-namelessshapes-challenge-isbasic"></a>
-**`NamelessShapes.Challenge.IsBasic`** (line 114). A basic set: the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
+**`NamelessShapes.Challenge.IsBasic`** (line 120). A basic set: the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
 
 ```lean
 def NamelessShapes.Challenge.IsBasic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -1341,7 +1342,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-namelessshapes-challenge-isregular"></a>
-**`NamelessShapes.Challenge.IsRegular`** (line 118). A regular function on `S`: one quotient of two polynomials with rational coefficients whose denominator has no zero on `S`.
+**`NamelessShapes.Challenge.IsRegular`** (line 124). A regular function on `S`: one quotient of two polynomials with rational coefficients whose denominator has no zero on `S`.
 
 ```lean
 def NamelessShapes.Challenge.IsRegular : {ν : Type} → {S : Set (ν → ℝ)} → (↑S → ℝ) → Prop :=
@@ -1351,7 +1352,7 @@ fun {ν : Type} {S : Set (ν → ℝ)} (f : ↑S → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-challenge-isbasicmap"></a>
-**`NamelessShapes.Challenge.IsBasicMap`** (line 122). A basic map on `S`: it is continuous, and for some continuous map `e` the set of the points `(y, e y, f y)` is a basic set.
+**`NamelessShapes.Challenge.IsBasicMap`** (line 128). A basic map on `S`: it is continuous, and for some continuous map `e` the set of the points `(y, e y, f y)` is a basic set.
 
 ```lean
 def NamelessShapes.Challenge.IsBasicMap : {ν μ : Type} → {S : Set (ν → ℝ)} → (↑S → μ → ℝ) → Prop :=
@@ -1364,7 +1365,7 @@ fun {ν μ : Type} {S : Set (ν → ℝ)} (f : ↑S → μ → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic).
 
 <a id="def-namelessshapes-challenge-actsbybasicmaps"></a>
-**`NamelessShapes.Challenge.ActsByBasicMaps`** (line 127). `G` acts on `S` by basic maps.
+**`NamelessShapes.Challenge.ActsByBasicMaps`** (line 133). `G` acts on `S` by basic maps.
 
 ```lean
 def NamelessShapes.Challenge.ActsByBasicMaps : (G : Type) →
@@ -1375,7 +1376,7 @@ fun (G : Type) [Group G] {ν : Type} (S : Set (ν → ℝ)) [MulAction G ↑S] �
 Uses: [`NamelessShapes.Challenge.IsBasicMap`](#def-namelessshapes-challenge-isbasicmap).
 
 <a id="def-namelessshapes-challenge-issemialgebraic"></a>
-**`NamelessShapes.Challenge.IsSemialgebraic`** (line 131). Semialgebraic over `ℚ`: a finite union of basic sets.
+**`NamelessShapes.Challenge.IsSemialgebraic`** (line 137). Semialgebraic over `ℚ`: a finite union of basic sets.
 
 ```lean
 def NamelessShapes.Challenge.IsSemialgebraic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -1385,7 +1386,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦ ∃ (F : Set (Set (ν → ℝ))), F.F
 Uses: [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic).
 
 <a id="def-namelessshapes-challenge-orbitspace"></a>
-**`NamelessShapes.Challenge.OrbitSpace`** (line 134). `S/G`, the space of the orbits, with the quotient topology.
+**`NamelessShapes.Challenge.OrbitSpace`** (line 140). `S/G`, the space of the orbits, with the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.OrbitSpace : (G : Type) →
@@ -1394,7 +1395,7 @@ fun (G : Type) [Group G] (S : Type) [MulAction G S] ↦ Quot fun (y y' : S) ↦ 
 ```
 
 <a id="def-namelessshapes-challenge-o"></a>
-**`NamelessShapes.Challenge.O`** (line 139). The group `O(d)`: the linear isometries of the Euclidean space `ℝ^d`.
+**`NamelessShapes.Challenge.O`** (line 145). The group `O(d)`: the linear isometries of the Euclidean space `ℝ^d`.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.O : ℕ → Type :=
@@ -1402,7 +1403,7 @@ fun (d : ℕ) ↦ EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (
 ```
 
 <a id="def-namelessshapes-challenge-point"></a>
-**`NamelessShapes.Challenge.point`** (line 142). The list `x` of coordinates as a point of the Euclidean space.
+**`NamelessShapes.Challenge.point`** (line 148). The list `x` of coordinates as a point of the Euclidean space.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.point : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℝ (Fin d) :=
@@ -1410,7 +1411,7 @@ fun {d : ℕ} (x : Fin d → ℝ) ↦ WithLp.toLp 2 x
 ```
 
 <a id="def-namelessshapes-challenge-isreflection"></a>
-**`NamelessShapes.Challenge.IsReflection`** (line 145). The orthogonal reflection in a hyperplane through `0`: the hyperplane is the orthogonal complement of a vector `a ≠ 0`.
+**`NamelessShapes.Challenge.IsReflection`** (line 151). The orthogonal reflection in a hyperplane through `0`: the hyperplane is the orthogonal complement of a vector `a ≠ 0`.
 
 ```lean
 def NamelessShapes.Challenge.IsReflection : {d : ℕ} → O d → Prop :=
@@ -1420,7 +1421,7 @@ fun {d : ℕ} (r : O d) ↦ ∃ (a : EuclideanSpace ℝ (Fin d)), a ≠ 0 ∧ r 
 Uses: [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o).
 
 <a id="def-namelessshapes-challenge-isaffinereflection"></a>
-**`NamelessShapes.Challenge.IsAffineReflection`** (line 148). An affine reflection: an affine map `T ≠ 1` with `T T = 1` that fixes each point of the hyperplane `b + ∑ a_k x_k = 0`, `a ≠ 0`.
+**`NamelessShapes.Challenge.IsAffineReflection`** (line 154). An affine reflection: an affine map `T ≠ 1` with `T T = 1` that fixes each point of the hyperplane `b + ∑ a_k x_k = 0`, `a ≠ 0`.
 
 ```lean
 def NamelessShapes.Challenge.IsAffineReflection : {d : ℕ} → ((Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) → Prop :=
@@ -1431,7 +1432,7 @@ fun {d : ℕ} (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-challenge-iscomplex"></a>
-**`NamelessShapes.Challenge.IsComplex`** (line 154). A complex on the set `ι`: a set of non-empty subsets of `ι` that contains all non-empty subsets of its members.
+**`NamelessShapes.Challenge.IsComplex`** (line 160). A complex on the set `ι`: a set of non-empty subsets of `ι` that contains all non-empty subsets of its members.
 
 ```lean
 def NamelessShapes.Challenge.IsComplex : {ι : Type} → Set (Finset ι) → Prop :=
@@ -1439,7 +1440,7 @@ fun {ι : Type} (K : Set (Finset ι)) ↦ ∀ F ∈ K, F.Nonempty ∧ ∀ F' ⊆
 ```
 
 <a id="def-namelessshapes-challenge-space"></a>
-**`NamelessShapes.Challenge.space`** (line 158). `|K|`: the points `x` with `x_i ≥ 0` and `∑ x_i = 1` whose support is a member of `K`.
+**`NamelessShapes.Challenge.space`** (line 164). `|K|`: the points `x` with `x_i ≥ 0` and `∑ x_i = 1` whose support is a member of `K`.
 
 ```lean
 def NamelessShapes.Challenge.space : {ι : Type} → [Fintype ι] → Set (Finset ι) → Set (ι → ℝ) :=
@@ -1448,7 +1449,7 @@ fun {ι : Type} [Fintype ι] (K : Set (Finset ι)) ↦
 ```
 
 <a id="def-namelessshapes-challenge-star"></a>
-**`NamelessShapes.Challenge.Star`** (line 167). `T_m`, the star with `m` legs: `m` copies of `[0,1)` with their points `0` identified, with the quotient topology.
+**`NamelessShapes.Challenge.Star`** (line 173). `T_m`, the star with `m` legs: `m` copies of `[0,1)` with their points `0` identified, with the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.Challenge.Star : ℕ → Type :=
@@ -1456,7 +1457,7 @@ fun (m : ℕ) ↦ Quot fun (p q : Fin m × ↑(Set.Ico 0 1)) ↦ p = q ∨ ↑p.
 ```
 
 <a id="def-namelessshapes-challenge-isequivariant"></a>
-**`NamelessShapes.Challenge.IsEquivariant`** (line 230). The clauses (i) and (ii) of Theorem D, and the words before them: the realizations `W y` are continuous in `y` and `W y` is in the class `Θ⁻¹(y)`; (i) `Θ(s(g) c) = g Θ(c)`; (ii) the isometry `g` takes the vertex `a` of `W y` to the vertex `s(g) a` of `W (g y)`.
+**`NamelessShapes.Challenge.IsEquivariant`** (line 236). The clauses (i) and (ii) of Theorem D, and the words before them: the realizations `W y` are continuous in `y` and `W y` is in the class `Θ⁻¹(y)`; (i) `Θ(s(g) c) = g Θ(c)`; (ii) the isometry `g` takes the vertex `a` of `W y` to the vertex `s(g) a` of `W (g y)`.
 
 ```lean
 structure NamelessShapes.Challenge.IsEquivariant {G : Type} [Group G] {d : ℕ} (ρ : G →* O d) {S : Type}
@@ -1482,7 +1483,7 @@ constructor:
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.Aut`](#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.point`](#def-namelessshapes-challenge-point).
 
 <a id="def-namelessshapes-challenge-statementd"></a>
-**`NamelessShapes.Challenge.StatementD`** (line 239). The statement of Theorem D in the dimension `d`.
+**`NamelessShapes.Challenge.StatementD`** (line 245). The statement of Theorem D in the dimension `d`.
 
 ```lean
 def NamelessShapes.Challenge.StatementD : ℕ → Prop → Prop :=
@@ -1525,7 +1526,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-ispro
 ### File `NamelessShapes/PrintedStatements.lean`
 
 <a id="def-namelessshapes-challenge-theorem-c-printed"></a>
-**`NamelessShapes.Challenge.Theorem_C_printed`** (line 28). **Theorem C, as printed.** "Let `G` be a finite group that acts on a non-empty basic set `S` by basic maps, let `d ≥ 4`, and suppose that `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
+**`NamelessShapes.Challenge.Theorem_C_printed`** (line 34). **Theorem C, as printed.** "Let `G` be a finite group that acts on a non-empty basic set `S` by basic maps, let `d ≥ 4`, and suppose that `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
 
 ```lean
 def NamelessShapes.Challenge.Theorem_C_printed : Prop :=
@@ -1566,7 +1567,7 @@ def NamelessShapes.Challenge.Theorem_C_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ActsByBasicMaps`](#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.OrbitSpace`](#def-namelessshapes-challenge-orbitspace), [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.Aut`](#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsReflection`](#def-namelessshapes-challenge-isreflection), [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls₀`](#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.cls`](#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-challenge-vertexfixingisidentity"></a>
-**`NamelessShapes.Challenge.VertexFixingIsIdentity`** (line 49). Clause (iv) of Theorem D: "in every realization of `P` a projective map that fixes each vertex is the identity".
+**`NamelessShapes.Challenge.VertexFixingIsIdentity`** (line 55). Clause (iv) of Theorem D: "in every realization of `P` a projective map that fixes each vertex is the identity".
 
 ```lean
 def NamelessShapes.Challenge.VertexFixingIsIdentity : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -1578,7 +1579,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-theorem-d-printed"></a>
-**`NamelessShapes.Challenge.Theorem_D_printed`** (line 57). **Theorem D, as printed.** "Let `d ≥ 4`, let `G` be a finite subgroup of `O(d)` that acts on a non-empty basic set `S` by basic maps, and suppose that (1.1) no element of `G` that is a reflection in a hyperplane fixes a point of `S`.
+**`NamelessShapes.Challenge.Theorem_D_printed`** (line 63). **Theorem D, as printed.** "Let `d ≥ 4`, let `G` be a finite subgroup of `O(d)` that acts on a non-empty basic set `S` by basic maps, and suppose that (1.1) no element of `G` that is a reflection in a hyperplane fixes a point of `S`.
 
 ```lean
 def NamelessShapes.Challenge.Theorem_D_printed : Prop :=
@@ -1624,7 +1625,7 @@ def NamelessShapes.Challenge.Theorem_D_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ActsByBasicMaps`](#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.ShapeSpace`](#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`NamelessShapes.Challenge.Realization`](#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.VertexFixingIsIdentity`](#def-namelessshapes-challenge-vertexfixingisidentity), [`NamelessShapes.Challenge.Aut`](#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsEquivariant`](#def-namelessshapes-challenge-isequivariant), [`NamelessShapes.Challenge.IsMarkedFace`](#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsReflection`](#def-namelessshapes-challenge-isreflection), [`NamelessShapes.Challenge.IsBasic`](#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.IsBasicMap`](#def-namelessshapes-challenge-isbasicmap), [`NamelessShapes.Challenge.cls`](#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-challenge-corollary-1-2-printed"></a>
-**`NamelessShapes.Challenge.Corollary_1_2_printed`** (line 85). **Corollary 1.2, as printed.** "Let `P` and `W(y)` be as in Theorem D.
+**`NamelessShapes.Challenge.Corollary_1_2_printed`** (line 91). **Corollary 1.2, as printed.** "Let `P` and `W(y)` be as in Theorem D.
 
 ```lean
 def NamelessShapes.Challenge.Corollary_1_2_printed : Prop :=
@@ -1648,7 +1649,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](#def-namelessshapes-challenge-ispro
 ### File `NamelessShapes/ProjectiveStabilizer.lean`
 
 <a id="def-namelessshapes-reflections-namesdetermine"></a>
-**`NamelessShapes.Reflections.NamesDetermine`** (line 201). Clause (iv): a linear map that keeps the line of each vector `(1, w_a)` is a multiple of the identity.
+**`NamelessShapes.Reflections.NamesDetermine`** (line 207). Clause (iv): a linear map that keeps the line of each vector `(1, w_a)` is a multiple of the identity.
 
 ```lean
 def NamelessShapes.Reflections.NamesDetermine : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -1662,7 +1663,7 @@ Uses: [`NamelessShapes.Challenge.IsCombIso`](#def-namelessshapes-challenge-iscom
 ### File `NamelessShapes/ProjectiveSymmetriesIff.lean`
 
 <a id="def-namelessshapes-reflections-projmap"></a>
-**`NamelessShapes.Reflections.projMap`** (line 31). The projective map of the linear map `g`; the value has a meaning if the first coordinate of `g (1, x)` is not `0`.
+**`NamelessShapes.Reflections.projMap`** (line 37). The projective map of the linear map `g`; the value has a meaning if the first coordinate of `g (1, x)` is not `0`.
 
 ```lean
 def NamelessShapes.Reflections.projMap : {d : ℕ} →
@@ -1673,7 +1674,7 @@ fun {d : ℕ} (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) 
 ### File `NamelessShapes/ReflectionsCompact.lean`
 
 <a id="def-namelessshapes-reflections-coordmap"></a>
-**`NamelessShapes.Reflections.coordMap`** (line 287). The isometry as an affine map of the coordinates.
+**`NamelessShapes.Reflections.coordMap`** (line 293). The isometry as an affine map of the coordinates.
 
 ```lean
 def NamelessShapes.Reflections.coordMap : {d : ℕ} → NamelessShapes.Challenge.O d → (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ :=
@@ -1686,7 +1687,7 @@ Uses: [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o).
 ### File `NamelessShapes/TheoremCGroups.lean`
 
 <a id="def-namelessshapes-reflections-hasreflectionfree"></a>
-**`NamelessShapes.Reflections.HasReflectionFree`** (line 27). `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
+**`NamelessShapes.Reflections.HasReflectionFree`** (line 33). `G` is isomorphic to a subgroup of `O(d)` that contains no reflection.
 
 ```lean
 def NamelessShapes.Reflections.HasReflectionFree : ℕ → (G : Type) → [Group G] → Prop :=
@@ -1701,7 +1702,7 @@ Uses: [`NamelessShapes.Challenge.O`](#def-namelessshapes-challenge-o), [`Nameles
 
 | What | Value |
 |---|---|
-| Release tag | `shape-spaces-v2.2` |
+| Release tag | `shape-spaces-v2.3` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -1724,29 +1725,33 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'shape-spaces-v2.2^{commit}'
+git rev-parse 'shape-spaces-v2.3^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.2:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.3:$f")  $f"; done
 ```
 
 ```text
 9e61c961585f2db330e7ceed80ba79c02f6e7dc5  check.sh
-225ee95de38b67c0a821751c3e414f96878a3b6b  lakefile.toml
+6a001db32c8d7df34b3465cc03b4c12b2e4ff72e  lakefile.toml
 1dd297e35299aee7c5777c13f2ec818d603205b2  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-f303a8e183e0d486e8e89b8849b36c85157b128a  Library
-84ba0486938564b22959cffca864b60ab4c1c763  NamelessShapes
-32c01c50bfabe1364fee1eadd1ca6626938a4d94  AuditExtra
+9d031ee2488a5244351a351c34328e4183d44d9b  comparator.json
+58347050761e78f0df6686106fb93eb4ecf56e3e  formalization.yaml
+3cece4c48f18a27e38fbaa2160829028d20a656d  Challenge.lean
+21a2b78dabfba0187a866c44453246c07b0097b4  Solution.lean
+d540281da6f5b1f9fedd604c439a56a1848da0c9  Library
+0ab298b5bb5f752459d11f464951e2dd36bff8b6  NamelessShapes
+2e6f67e5cbb78f0ca83ae4e84c2fd9469d3446ec  AuditExtra
 ```
 
 These hashes do not cover this guide with its other parts, `README.md`, `TEXT-WITHOUT-NUMBERS.md` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. The command reads the tag and not the files on your disk; `git status --porcelain` must print nothing, and then your files are those of the tag. A ZIP download has no tag, so use `git clone`. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline shape-spaces-v2.2` and the changes of this file show what is new. A later revision gets a new tag (`-v2.3`, `-v3`); a published tag is not moved.
+or a different revision was cited; `git log --oneline shape-spaces-v2.3` and the changes of this file show what is new. A later revision gets a new tag (`-v2.4`, `-v3`); a published tag is not moved.
 
 ## 5. How to repeat the check
 
@@ -1755,7 +1760,7 @@ You need Linux (macOS not tested), `git`, `curl`, `bash` and [elan](https://gith
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v2.2
+git checkout shape-spaces-v2.3
 # now do step 2 of Section 4: compare the hashes
 git status --porcelain                      # must print nothing
 lake exe cache get                          # compiled Mathlib
@@ -1763,6 +1768,28 @@ bash check.sh NamelessShapes
 ```
 
 The last line must be `CHECK PASS: NamelessShapes`. The script builds the paper, `AuditExtra/` and the library, lists the axioms of 348 names (the theorems of the table and of `Solution.lean`, every theorem of `AuditExtra/`, and the proposition `SurfacesAreTriangulable`; the script calls them all theorems), and compares the list with `NamelessShapes/AXIOMS.txt`. It does not compare the statements of theorems with this guide; the hashes of Section 4 do. If a file has a changed statement together with a proof of it, the script can still pass.
+
+**What was run for `shape-spaces-v2.3`, and what was not.** All runs in this table were on 31 December 2026, on a rented Linux machine, on the Lean files of this release with the toolchain and the packages of Section 4 and the compiled Mathlib. A comparison of the hashes of all Lean files showed that the files on that machine and the files of this release are the same.
+
+| Run | Result |
+|---|---|
+| `lake build` of `Library/`, `NamelessShapes/` and `AuditExtra/` (893 files) | completed, no error (19948 jobs) |
+| `lake build Challenge Solution` | completed, no error (19723 jobs) |
+| `lake comparator --config` with the challenge, the solution, the theorem names and the axioms of `comparator.json`, and with the two checkers `con-ron` and `nanoda` of the toolchain named in the configuration | exit code 0: the 10 theorems of `Solution.lean` have the statements of `Challenge.lean` and use no axioms other than the three permitted ones; `con-ron`, `nanoda` and the kernel of Lean accept the proofs; last line `Your solution is okay!` |
+
+In that comparison the sandbox was on, but the machine does not let `bwrap` make a new `/proc` and a new process space. A small script stood in for `bwrap`: it makes a private process space first and then starts `bwrap` with a read-only view of its `/proc`. We did not repeat the test with a wrong statement for this release.
+
+**Not run for this release:** `check.sh`, the comparison of 32 statements below, and `leanchecker`. So no run has compared `AXIOMS.txt` with the converted files; it is the list of `shape-spaces-v2.2`. The results of these programs that this section gives are for the earlier releases that it names. The statements and definitions in this guide were printed from the compiled files of `shape-spaces-v2.2`. Apart from the module header and the word `public` before the imports, the text of the 893 Lean files of that release is not changed.
+
+**Line numbers.** The conversion moved the lines of the Lean files, and the line numbers in this guide were computed again for this release. 
+
+**The two files `Challenge.lean` and `Solution.lean` in the root folder.** They are new in `shape-spaces-v2.3`, with `comparator.json` and `formalization.yaml`, for the Palomar registry of formal proofs. `Challenge.lean` imports Mathlib only. It repeats the definitions and propositions of `NamelessShapes/Challenge.lean` and states 10 theorems (Theorems A to E, Corollaries 1.1 to 1.4 and the sentence that condition (1.1) is needed; Theorems C and D and Corollary 1.2 in the weaker form of that file) with `sorry` in the place of the proof. `Solution.lean` proves them from `NamelessShapes/Solution.lean`. This command compares the two; it needs `bwrap`, as below:
+
+```bash
+lake exe cache get
+lake build Challenge Solution
+lake comparator --config comparator.json
+```
 
 **What it costs.** Measured on 28 December 2026 on a busy shared machine with 32 processors, Ubuntu 22.04, all from an empty folder, with `LEAN_NUM_THREADS=8`:
 

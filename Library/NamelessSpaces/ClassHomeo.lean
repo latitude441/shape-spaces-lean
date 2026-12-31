@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.NamelessSpaces.EveryReal
-import Library.Polytopes.TwoMirrors
-import Library.Universal.Normal
-import Library.Universal.Imp
+module
+
+public import Library.NamelessSpaces.EveryReal
+public import Library.Polytopes.TwoMirrors
+public import Library.Universal.Normal
+public import Library.Universal.Imp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: class homeo
 

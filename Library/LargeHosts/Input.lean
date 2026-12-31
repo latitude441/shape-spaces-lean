@@ -2,35 +2,41 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Any
-import Library.BasicSys.Defs
-import Library.Classes.Cone
-import Library.Classes.Lattice
-import Library.Classes.Model
-import Library.Classes.Sys
-import Library.FacetEveryDimension.Base
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetEveryDimension.BaseGhost
-import Library.FacetEveryDimension.BaseHost
-import Library.FacetEveryDimension.Box
-import Library.FacetFamilyEveryType.Regcore
-import Library.FacetGeneric.Family
-import Library.FacetGeneric.Host
-import Library.FacetGeneric.Shift
-import Library.FacetLists.Reg
-import Library.FacetLists.Weak
-import Library.MarkedFacetSteps.LockAddCore
-import Library.MarkedFacetSteps.LockLayout
-import Library.NumberFields.Columns
-import Library.NumberFields.Defs
-import Library.PerClass.Core
-import Library.Universal.Bridge
-import Library.Universal.Caps
-import Library.Universal.Col
-import Library.Universal.Lay
-import Library.Universal.Main
-import Library.Universal.Top
-import Library.LargeHosts.Window
+module
+
+public import Library.BasicSys.Any
+public import Library.BasicSys.Defs
+public import Library.Classes.Cone
+public import Library.Classes.Lattice
+public import Library.Classes.Model
+public import Library.Classes.Sys
+public import Library.FacetEveryDimension.Base
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetEveryDimension.BaseGhost
+public import Library.FacetEveryDimension.BaseHost
+public import Library.FacetEveryDimension.Box
+public import Library.FacetFamilyEveryType.Regcore
+public import Library.FacetGeneric.Family
+public import Library.FacetGeneric.Host
+public import Library.FacetGeneric.Shift
+public import Library.FacetLists.Reg
+public import Library.FacetLists.Weak
+public import Library.MarkedFacetSteps.LockAddCore
+public import Library.MarkedFacetSteps.LockLayout
+public import Library.NumberFields.Columns
+public import Library.NumberFields.Defs
+public import Library.PerClass.Core
+public import Library.Universal.Bridge
+public import Library.Universal.Caps
+public import Library.Universal.Col
+public import Library.Universal.Lay
+public import Library.Universal.Main
+public import Library.Universal.Top
+public import Library.LargeHosts.Window
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Good
-import Library.FacetFamilyDim.State
-import Library.Family.Host
-import Library.MarkedFacetSteps.StarFrame
+module
+
+public import Library.FacetFamilyDim.Good
+public import Library.FacetFamilyDim.State
+public import Library.Family.Host
+public import Library.MarkedFacetSteps.StarFrame
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

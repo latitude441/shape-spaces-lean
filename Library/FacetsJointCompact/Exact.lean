@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointCompact.ExactFromWeld
-import Library.FacetsJointCompact.Circle
-import Library.FacetsJointCompact.Weld
-import Library.FacetsJointCompact.Gauge
-import Library.FacetsJointCompact.TableFamily
+module
+
+public import Library.FacetsJointCompact.ExactFromWeld
+public import Library.FacetsJointCompact.Circle
+public import Library.FacetsJointCompact.Weld
+public import Library.FacetsJointCompact.Gauge
+public import Library.FacetsJointCompact.TableFamily
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

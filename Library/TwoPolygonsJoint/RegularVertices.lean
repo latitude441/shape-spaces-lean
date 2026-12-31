@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoPolygonsJoint.Layerparts
-import Library.FacetEveryDimension.Pol
-import Library.FacetFamilyDim.Forms
-import Library.TwoPolygonsJoint.Table
-import Library.FacetLists.Two
+module
+
+public import Library.TwoPolygonsJoint.Layerparts
+public import Library.FacetEveryDimension.Pol
+public import Library.FacetFamilyDim.Forms
+public import Library.TwoPolygonsJoint.Table
+public import Library.FacetLists.Two
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

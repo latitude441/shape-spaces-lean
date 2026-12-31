@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GroupWithMarkedFaces.Core
-import Library.NamelessSpaces.GroupFine
-import Library.NamelessSpaces.GroupCarrier
+module
+
+public import Library.GroupWithMarkedFaces.Core
+public import Library.NamelessSpaces.GroupFine
+public import Library.NamelessSpaces.GroupCarrier
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: group base
 

@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetLists.Block
-import Library.Facet3.Main
-import Library.Classes.Main
-import Library.Faces.Defs
-import Mathlib
-import Library.PerClass.Core
-import Library.FacetLists.Reg
-import Library.PerClass.Copy
-import Library.PerClass.Lay
-import Library.BasicSys.Defs
-import Library.KFields.Fin
+module
+
+public import Library.FacetLists.Block
+public import Library.Facet3.Main
+public import Library.Classes.Main
+public import Library.Faces.Defs
+public import Mathlib
+public import Library.PerClass.Core
+public import Library.FacetLists.Reg
+public import Library.PerClass.Copy
+public import Library.PerClass.Lay
+public import Library.BasicSys.Defs
+public import Library.KFields.Fin
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

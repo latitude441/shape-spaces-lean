@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MirrorEverySpace.Definitions
-import Library.SymmetryNoMirror.Defs
-import Library.Classes.Model
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Lattice
-import Mathlib
-import Library.Polar.SpaceDc
+module
+
+public import Library.MirrorEverySpace.Definitions
+public import Library.SymmetryNoMirror.Defs
+public import Library.Classes.Model
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Lattice
+public import Mathlib
+public import Library.Polar.SpaceDc
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

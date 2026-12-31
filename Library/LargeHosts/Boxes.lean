@@ -2,43 +2,49 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Defs
-import Library.Classes.Cone
-import Library.Classes.Lattice
-import Library.Classes.Model
-import Library.DimFour.Defs
-import Library.FacetAllDim.Def
-import Library.FacetAllDim.LayDef
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetEveryDimension.Box
-import Library.FacetEveryDimension.HostRank
-import Library.FacetEveryDimension.Whole
-import Library.FacetEveryDimension.Win
-import Library.FacetEveryDimension.WinDefs
-import Library.FacetFamilyDim.Cap
-import Library.FacetFamilyDim.HostRank
-import Library.FacetFamilyDim.Known
-import Library.FacetFamilyDim.Local
-import Library.FacetFamilyDim.Win
-import Library.FacetFamilyDim.WinDefs
-import Library.FacetFamilyDim.Winreg
-import Library.FacetFamilyEveryType.Core
-import Library.FacetFamilyEveryType.Framered
-import Library.FacetFamilyEveryType.Regcore
-import Library.FacetFamilyEveryType.Reghost
-import Library.FacetFamilyEveryType.StepDefs
-import Library.FacetGeneric.Lattice
-import Library.FacetGeneric.Shift
-import Library.FacetK.Conf
-import Library.FacetK.Loc
-import Library.FacetLists.Reg
-import Library.NamelessSpaces.StrongWindow
-import Library.NumberFields.Defs
-import Library.NumberFields.Reduct
-import Library.PerClass.Core
-import Library.Polytopes.PairsDefs
-import Library.LargeHosts.List
-import Library.NamelessSpaces.StrongShape
+module
+
+public import Library.BasicSys.Defs
+public import Library.Classes.Cone
+public import Library.Classes.Lattice
+public import Library.Classes.Model
+public import Library.DimFour.Defs
+public import Library.FacetAllDim.Def
+public import Library.FacetAllDim.LayDef
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetEveryDimension.Box
+public import Library.FacetEveryDimension.HostRank
+public import Library.FacetEveryDimension.Whole
+public import Library.FacetEveryDimension.Win
+public import Library.FacetEveryDimension.WinDefs
+public import Library.FacetFamilyDim.Cap
+public import Library.FacetFamilyDim.HostRank
+public import Library.FacetFamilyDim.Known
+public import Library.FacetFamilyDim.Local
+public import Library.FacetFamilyDim.Win
+public import Library.FacetFamilyDim.WinDefs
+public import Library.FacetFamilyDim.Winreg
+public import Library.FacetFamilyEveryType.Core
+public import Library.FacetFamilyEveryType.Framered
+public import Library.FacetFamilyEveryType.Regcore
+public import Library.FacetFamilyEveryType.Reghost
+public import Library.FacetFamilyEveryType.StepDefs
+public import Library.FacetGeneric.Lattice
+public import Library.FacetGeneric.Shift
+public import Library.FacetK.Conf
+public import Library.FacetK.Loc
+public import Library.FacetLists.Reg
+public import Library.NamelessSpaces.StrongWindow
+public import Library.NumberFields.Defs
+public import Library.NumberFields.Reduct
+public import Library.PerClass.Core
+public import Library.Polytopes.PairsDefs
+public import Library.LargeHosts.List
+public import Library.NamelessSpaces.StrongShape
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

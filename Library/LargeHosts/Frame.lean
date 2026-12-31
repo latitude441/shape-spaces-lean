@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyNameless.Wide
-import Library.MarkedFacetSteps.LockAddCore
-import Library.MarkedFacetSteps.LockLayout
-import Library.PerClass.Core
-import Library.Universal.Caps
-import Library.Universal.Lay
-import Library.MarkedFacetSteps.LockSteps
+module
+
+public import Library.FacetFamilyNameless.Wide
+public import Library.MarkedFacetSteps.LockAddCore
+public import Library.MarkedFacetSteps.LockLayout
+public import Library.PerClass.Core
+public import Library.Universal.Caps
+public import Library.Universal.Lay
+public import Library.MarkedFacetSteps.LockSteps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

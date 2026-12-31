@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.StepsForTheHosts
-import Library.LargeLayout.Hosts
-import Library.MarkedFacetSteps.CornerStar
+module
+
+public import NamelessShapes.StepsForTheHosts
+public import Library.LargeLayout.Hosts
+public import Library.MarkedFacetSteps.CornerStar
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

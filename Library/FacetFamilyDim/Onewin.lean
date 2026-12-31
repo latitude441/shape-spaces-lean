@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Open
-import Library.FacetEveryDimension.Onewin
-import Library.FacetEveryDimension.Apart
+module
+
+public import Library.FacetFamilyDim.Open
+public import Library.FacetEveryDimension.Onewin
+public import Library.FacetEveryDimension.Apart
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

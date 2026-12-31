@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.OddStabilizers
-import NamelessShapes.DiagonalLemma
-import NamelessShapes.SymmetryLociAll
-import NamelessShapes.SmallClaims
-import NamelessShapes.ExampleInterval
+module
+
+public import NamelessShapes.OddStabilizers
+public import NamelessShapes.DiagonalLemma
+public import NamelessShapes.SymmetryLociAll
+public import NamelessShapes.SmallClaims
+public import NamelessShapes.ExampleInterval
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Shape spaces with names and basic sets; stars with an odd number of legs; actions with odd stabilizers

@@ -1,6 +1,6 @@
 # The mathematical text without a number
 
-The paper has numbered statements, and it has mathematical sentences in the text between them, in the abstract, in the tables and in the captions of the figures. Every numbered statement has a Lean proof. This file lists the other sentences, in the order of the paper, and says for each one if it is formalized. It is for release `shape-spaces-v2.2`; the printed text is that of version 2 of the paper. We shortened the sentences here; `NamelessShapes/CORRESPONDENCE.md` quotes the printed words of those with an entry of their own.
+The paper has numbered statements, and it has mathematical sentences in the text between them, in the abstract, in the tables and in the captions of the figures. Every numbered statement has a Lean proof. This file lists the other sentences, in the order of the paper, and says for each one if it is formalized. It is for release `shape-spaces-v2.3`; the printed text is that of version 2 of the paper. We shortened the sentences here; `NamelessShapes/CORRESPONDENCE.md` quotes the printed words of those with an entry of their own.
 
 The list does not have definitions, notation, open questions, plans of proofs, references inside the paper, and the steps inside a printed proof. An AI system made it by reading the paper from the first to the last page. We know of no gap, but no program can check that it is complete.
 

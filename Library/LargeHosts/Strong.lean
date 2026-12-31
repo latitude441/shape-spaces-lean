@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Defs
-import Library.DimFour.Defs
-import Library.FacetAllDim.Def
-import Library.FacetEveryDimension.Defs
-import Library.FacetEveryDimension.Open
-import Library.FacetFamilyDim.Host
-import Library.FacetGeneric.Shift
-import Library.FacetLists.Reg
-import Library.LargeHosts.Boxes
-import Library.NamelessSpaces.HostStrong
+module
+
+public import Library.BasicSys.Defs
+public import Library.DimFour.Defs
+public import Library.FacetAllDim.Def
+public import Library.FacetEveryDimension.Defs
+public import Library.FacetEveryDimension.Open
+public import Library.FacetFamilyDim.Host
+public import Library.FacetGeneric.Shift
+public import Library.FacetLists.Reg
+public import Library.LargeHosts.Boxes
+public import Library.NamelessSpaces.HostStrong
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

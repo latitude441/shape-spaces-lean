@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.Challenge
-import Library.SpacesNamelessDim.Step
-import Library.AllDims.Main
-import Library.AllDims.Up
-import Library.AllDims.Base
-import Library.Universal.Map
-import Library.Universal.Normal
-import Library.Restriction.Defs
-import Library.Restrict.Main
-import Library.FaceShapes.Face
-import Mathlib
+module
+
+public import NamelessShapes.Challenge
+public import Library.SpacesNamelessDim.Step
+public import Library.AllDims.Main
+public import Library.AllDims.Up
+public import Library.AllDims.Base
+public import Library.Universal.Map
+public import Library.Universal.Normal
+public import Library.Restriction.Defs
+public import Library.Restrict.Main
+public import Library.FaceShapes.Face
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

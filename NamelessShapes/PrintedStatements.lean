@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.Challenge
+module
+
+public import NamelessShapes.Challenge
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The printed forms of Theorem C, Theorem D, Corollary 1.2, Theorem 4.3 and Corollaries 4.4 to 4.6

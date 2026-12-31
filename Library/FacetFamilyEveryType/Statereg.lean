@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyEveryType.Good
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetEveryType.Glue
-import Library.Restriction.Defs
-import Library.Universal.Top
+module
+
+public import Library.FacetFamilyEveryType.Good
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetEveryType.Glue
+public import Library.Restriction.Defs
+public import Library.Universal.Top
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetGeneric.Host
-import Library.FacetKAllDim.Host
-import Library.FacetKAllDim.Win
-import Library.PerClass.Lay
-import Library.FacetEveryDimension.Link
+module
+
+public import Library.FacetGeneric.Host
+public import Library.FacetKAllDim.Host
+public import Library.FacetKAllDim.Win
+public import Library.PerClass.Lay
+public import Library.FacetEveryDimension.Link
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

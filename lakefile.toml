@@ -24,3 +24,12 @@ globs = ["NamelessShapes.+"]
 [[lean_lib]]
 name = "AuditExtra"
 globs = ["AuditExtra.+"]
+
+# Statements and proofs for the Palomar registry (comparator.json).
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

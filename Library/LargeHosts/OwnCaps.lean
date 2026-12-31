@@ -2,43 +2,49 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Defs
-import Library.Classes.Lattice
-import Library.Classes.Model
-import Library.DimSix.Main
-import Library.FacetAllDim.Def
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetEveryDimension.Defs
-import Library.FacetEveryDimension.DenseHost
-import Library.FacetEveryDimension.Host
-import Library.FacetEveryDimension.Onewin
-import Library.FacetEveryDimension.Open
-import Library.FacetEveryDimension.Pol
-import Library.FacetEveryDimension.Rank
-import Library.FacetEveryDimension.Whole
-import Library.FacetEveryDimension.WinDefs
-import Library.FacetEveryType.Alg
-import Library.FacetFamilyDim.Good
-import Library.FacetFamilyDim.Host
-import Library.FacetFamilyDim.HostRank
-import Library.FacetFamilyDim.Known
-import Library.FacetFamilyDim.Lock
-import Library.FacetFamilyDim.Main
-import Library.FacetFamilyDim.Onewin
-import Library.FacetFamilyDim.OpenStar
-import Library.FacetFamilyDim.Serve
-import Library.FacetFamilyDim.Vertex
-import Library.FacetFamilyDim.WinDefs
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetFamilyEveryType.Framered
-import Library.FacetFamilyEveryType.StepDefs
-import Library.FacetLists.Reg
-import Library.NamelessSpaces.HostStrong
-import Library.NamelessSpaces.StrongShape
-import Library.NamelessSpaces.StrongWindow
-import Library.NumberFields.Defs
-import Library.LargeHosts.Strong
-import Library.NamelessSpaces.HostOwn
+module
+
+public import Library.BasicSys.Defs
+public import Library.Classes.Lattice
+public import Library.Classes.Model
+public import Library.DimSix.Main
+public import Library.FacetAllDim.Def
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetEveryDimension.Defs
+public import Library.FacetEveryDimension.DenseHost
+public import Library.FacetEveryDimension.Host
+public import Library.FacetEveryDimension.Onewin
+public import Library.FacetEveryDimension.Open
+public import Library.FacetEveryDimension.Pol
+public import Library.FacetEveryDimension.Rank
+public import Library.FacetEveryDimension.Whole
+public import Library.FacetEveryDimension.WinDefs
+public import Library.FacetEveryType.Alg
+public import Library.FacetFamilyDim.Good
+public import Library.FacetFamilyDim.Host
+public import Library.FacetFamilyDim.HostRank
+public import Library.FacetFamilyDim.Known
+public import Library.FacetFamilyDim.Lock
+public import Library.FacetFamilyDim.Main
+public import Library.FacetFamilyDim.Onewin
+public import Library.FacetFamilyDim.OpenStar
+public import Library.FacetFamilyDim.Serve
+public import Library.FacetFamilyDim.Vertex
+public import Library.FacetFamilyDim.WinDefs
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetFamilyEveryType.Framered
+public import Library.FacetFamilyEveryType.StepDefs
+public import Library.FacetLists.Reg
+public import Library.NamelessSpaces.HostStrong
+public import Library.NamelessSpaces.StrongShape
+public import Library.NamelessSpaces.StrongWindow
+public import Library.NumberFields.Defs
+public import Library.LargeHosts.Strong
+public import Library.NamelessSpaces.HostOwn
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

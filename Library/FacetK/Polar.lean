@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Polytopes.PairsReal
-import Library.Polar.Gen
-import Library.Facet3.Main
+module
+
+public import Library.Polytopes.PairsReal
+public import Library.Polar.Gen
+public import Library.Facet3.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

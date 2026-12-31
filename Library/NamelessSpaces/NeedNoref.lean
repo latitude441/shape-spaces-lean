@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MirrorNoncompact.Main
-import Library.GroupWithMarkedFaces.Main
-import Library.MirrorEverySpace.Main
+module
+
+public import Library.MirrorNoncompact.Main
+public import Library.GroupWithMarkedFaces.Main
+public import Library.MirrorEverySpace.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: need noref
 

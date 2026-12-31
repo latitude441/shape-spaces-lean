@@ -13,25 +13,31 @@ Attribution in the source: adapted from Qi Lü and Yu Wang, "A Unified Kalman-Ty
 https://arxiv.org/abs/2610.14975v2. Copyright (c) 2026 Qi Lü and Yu Wang. The paper is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and is provided without
 warranties. The mathematical statements and proofs are expressed in Lean 4.
 -/
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Order.CountableDenseLinearOrder
-import Mathlib.Tactic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.CancelLeads
-import Mathlib.Algebra.Polynomial.EraseLead
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Sort
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Order.Hom.Set
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Data.Multiset.DershowitzManna
-import Mathlib.Data.Finset.Max
+module
+
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Order.CountableDenseLinearOrder
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.CancelLeads
+public import Mathlib.Algebra.Polynomial.EraseLead
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Data.Multiset.DershowitzManna
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

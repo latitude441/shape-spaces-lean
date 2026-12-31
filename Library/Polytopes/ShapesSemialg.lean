@@ -2,25 +2,31 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SemialgProj.Main
-import Library.FaceShapes.Face
-import Library.Classes.Lattice
-import Library.PerClass.Core
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Model
-import Library.Universal.Main
-import Library.Classes.Main
-import Library.Restriction.Defs
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
-import Library.Faces.Defs
-import Library.PerClass.Copy
-import Library.PerClass.Lay
-import Library.FaceShapes.Joint
-import Library.Restrict.Main
+module
+
+public import Library.SemialgProj.Main
+public import Library.FaceShapes.Face
+public import Library.Classes.Lattice
+public import Library.PerClass.Core
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Model
+public import Library.Universal.Main
+public import Library.Classes.Main
+public import Library.Restriction.Defs
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+public import Library.Faces.Defs
+public import Library.PerClass.Copy
+public import Library.PerClass.Lay
+public import Library.FaceShapes.Joint
+public import Library.Restrict.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

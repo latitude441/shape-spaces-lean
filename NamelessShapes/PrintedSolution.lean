@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.PrintedStatements
-import NamelessShapes.TheoremCGroups
-import NamelessShapes.BasicMarks
-import NamelessShapes.ProjectiveSymmetriesIff
-import NamelessShapes.Fields.TheoremF
-import NamelessShapes.Fields.EveryGroup
+module
+
+public import NamelessShapes.PrintedStatements
+public import NamelessShapes.TheoremCGroups
+public import NamelessShapes.BasicMarks
+public import NamelessShapes.ProjectiveSymmetriesIff
+public import NamelessShapes.Fields.TheoremF
+public import NamelessShapes.Fields.EveryGroup
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Proofs of the printed forms of Theorem C, Theorem D, Corollary 1.2, Theorem 4.3 and Corollaries 4.4 to 4.6

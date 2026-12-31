@@ -1,6 +1,6 @@
 # Verification guide, fourth part: statements without a number that the releases `shape-spaces-v2.1` and `shape-spaces-v2.2` add
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.2`. It has the 6 entries for claims in the text without a number that release `shape-spaces-v2.1` added (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use. The last part has the 3 entries (5 theorems) that release `shape-spaces-v2.2` adds to the table. Their proofs are older; no reader has compared them with the print.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.3`. It has the 6 entries for claims in the text without a number that release `shape-spaces-v2.1` added (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use. The last part has the 3 entries (5 theorems) that release `shape-spaces-v2.2` adds to the table. Their proofs are older; no reader has compared them with the print.
 
 The printed text is quoted from `CORRESPONDENCE.md`. The statements, the axioms and the definitions are what Lean prints for the compiled files. The verdicts of the readers are in the notes of each entry; the folder `NamelessShapes/Readings/` has what the readers saw and wrote. Three of the six entries are FAITHFUL ON A SMALLER SCOPE: the note says what is missing.
 
@@ -468,7 +468,7 @@ The definitions that are not here are in `VERIFY.md`, Section 3, and in `VERIFY-
 ### File `NamelessShapes/OnlyTheCentre.lean`
 
 <a id="def-namelessshapes-printedsentences-hassymmetryofordertwo"></a>
-**`NamelessShapes.PrintedSentences.HasSymmetryOfOrderTwo`** (line 35). p is the class without names of a realization w with a projective symmetry of order two: a permutation s ≠ 1 of the names with s s = 1 that is induced by a projective map of w to itself.
+**`NamelessShapes.PrintedSentences.HasSymmetryOfOrderTwo`** (line 41). p is the class without names of a realization w with a projective symmetry of order two: a permutation s ≠ 1 of the names with s s = 1 that is induced by a projective map of w to itself.
 
 ```lean
 def NamelessShapes.PrintedSentences.HasSymmetryOfOrderTwo : {V : Type} →
@@ -483,7 +483,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/OrientedShapes.lean`
 
 <a id="def-namelessshapes-printedsentences-isorientediso"></a>
-**`NamelessShapes.PrintedSentences.IsOrientedIso`** (line 30). A projective map with positive determinant takes `w` to `w'` and keeps the names.
+**`NamelessShapes.PrintedSentences.IsOrientedIso`** (line 36). A projective map with positive determinant takes `w` to `w'` and keeps the names.
 
 ```lean
 def NamelessShapes.PrintedSentences.IsOrientedIso : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → (V → Fin d → ℝ) → Prop :=
@@ -493,7 +493,7 @@ fun {V : Type} {d : ℕ} (w w' : V → Fin d → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-printedsentences-orientedshapespace"></a>
-**`NamelessShapes.PrintedSentences.OrientedShapeSpace`** (line 34). The realizations modulo the projective maps that keep the names and preserve the orientation, with the quotient topology.
+**`NamelessShapes.PrintedSentences.OrientedShapeSpace`** (line 40). The realizations modulo the projective maps that keep the names and preserve the orientation, with the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.PrintedSentences.OrientedShapeSpace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -504,7 +504,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.PrintedSentences.IsOrientedIso`](#def-namelessshapes-printedsentences-isorientediso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-printedsentences-mirrorpoint"></a>
-**`NamelessShapes.PrintedSentences.mirrorPoint`** (line 37). The point x with the sign of its first coordinate changed, for d ≥ 1.
+**`NamelessShapes.PrintedSentences.mirrorPoint`** (line 43). The point x with the sign of its first coordinate changed, for d ≥ 1.
 
 ```lean
 def NamelessShapes.PrintedSentences.mirrorPoint : {d : ℕ} → (Fin d → ℝ) → Fin d → ℝ :=
@@ -514,7 +514,7 @@ fun {d : ℕ} (x : Fin d → ℝ) (k : Fin d) ↦ if ↑k = 0 then -x k else x k
 ### File `NamelessShapes/SignQuotients.lean`
 
 <a id="def-namelessshapes-printedsentences-issignquotient"></a>
-**`NamelessShapes.PrintedSentences.IsSignQuotient`** (line 31). X is homeomorphic to S/(Z/2)^r for a basic set S on which (Z/2)^r acts by basic maps.
+**`NamelessShapes.PrintedSentences.IsSignQuotient`** (line 37). X is homeomorphic to S/(Z/2)^r for a basic set S on which (Z/2)^r acts by basic maps.
 
 ```lean
 def NamelessShapes.PrintedSentences.IsSignQuotient : (X : Type) → [TopologicalSpace X] → ℕ → Prop :=
@@ -528,7 +528,7 @@ fun (X : Type) [TopologicalSpace X] (r : ℕ) ↦
 Uses: [`NamelessShapes.Challenge.ActsByBasicMaps`](VERIFY.md#def-namelessshapes-challenge-actsbybasicmaps), [`NamelessShapes.Challenge.OrbitSpace`](VERIFY.md#def-namelessshapes-challenge-orbitspace), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic).
 
 <a id="def-namelessshapes-printedsentences-leastrank"></a>
-**`NamelessShapes.PrintedSentences.leastRank`** (line 35). The number q(X): the least r such that X is homeomorphic to S/(Z/2)^r for a basic set S and an action by basic maps.
+**`NamelessShapes.PrintedSentences.leastRank`** (line 41). The number q(X): the least r such that X is homeomorphic to S/(Z/2)^r for a basic set S and an action by basic maps.
 
 ```lean
 def NamelessShapes.PrintedSentences.leastRank : (X : Type) → [TopologicalSpace X] → ℕ :=
@@ -540,7 +540,7 @@ Uses: [`NamelessShapes.PrintedSentences.IsSignQuotient`](#def-namelessshapes-pri
 ### File `NamelessShapes/StarFourLegs.lean`
 
 <a id="def-namelessshapes-printedsentences-cross"></a>
-**`NamelessShapes.PrintedSentences.cross`** (line 29). The basic set {x y = 0, x^2 + y^2 < 1} of the plane.
+**`NamelessShapes.PrintedSentences.cross`** (line 35). The basic set {x y = 0, x^2 + y^2 < 1} of the plane.
 
 ```lean
 def NamelessShapes.PrintedSentences.cross : Set (Fin 2 → ℝ) :=
@@ -548,7 +548,7 @@ def NamelessShapes.PrintedSentences.cross : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-namelessshapes-printedsentences-turn"></a>
-**`NamelessShapes.PrintedSentences.turn`** (line 41). The three legs 0, 1, 2 are permuted, and the leg 3 is fixed.
+**`NamelessShapes.PrintedSentences.turn`** (line 47). The three legs 0, 1, 2 are permuted, and the leg 3 is fixed.
 
 ```lean
 def NamelessShapes.PrintedSentences.turn : Fin 4 → Fin 4 :=
@@ -556,7 +556,7 @@ def NamelessShapes.PrintedSentences.turn : Fin 4 → Fin 4 :=
 ```
 
 <a id="def-namelessshapes-printedsentences-turns"></a>
-**`NamelessShapes.PrintedSentences.turns`** (line 44). The element a of ℤ/3 on the numbers of the legs.
+**`NamelessShapes.PrintedSentences.turns`** (line 50). The element a of ℤ/3 on the numbers of the legs.
 
 ```lean
 def NamelessShapes.PrintedSentences.turns : ZMod 3 → Fin 4 → Fin 4 :=

@@ -13,7 +13,13 @@ Attribution in the source: adapted from Qi Lü and Yu Wang, "A Unified Kalman-Ty
 https://arxiv.org/abs/2610.14975v2. Copyright (c) 2026 Qi Lü and Yu Wang. The paper is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and is provided without
 warranties. The mathematical statements and proofs are expressed in Lean 4.
 -/
-import Library.SemialgProj.Qea
+module
+
+public import Library.SemialgProj.Qea
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

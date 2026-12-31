@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.NamelessSpaces.FactA
-import Library.NamelessSpaces.FactB
-import Library.NamelessSpaces.FiveSteps
-import Library.NamelessSpaces.StepExact
-import Library.NamelessSpaces.StepPoly
-import Library.NamelessSpaces.LargeHost
-import Library.NamelessSpaces.HostFacts
+module
+
+public import Library.NamelessSpaces.FactA
+public import Library.NamelessSpaces.FactB
+public import Library.NamelessSpaces.FiveSteps
+public import Library.NamelessSpaces.StepExact
+public import Library.NamelessSpaces.StepPoly
+public import Library.NamelessSpaces.LargeHost
+public import Library.NamelessSpaces.HostFacts
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

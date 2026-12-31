@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.ShapeSpacesAndBasicSets
-import NamelessShapes.FigureOne
+module
+
+public import NamelessShapes.ShapeSpacesAndBasicSets
+public import NamelessShapes.FigureOne
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # In Figure 1 only the centre of the star has a projective symmetry of order two

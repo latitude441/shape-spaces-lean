@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoPolygonsJointAll.FrameChoice
-import Library.TwoPolygonsJoint.RegularVertices
-import Library.TwoPolygonsJoint.GlueTheorem
-import Library.TwoPolygonsJoint.Truncation
-import Library.TwoPolygonsJoint.Layerparts
-import Library.TwoPolygonsJoint.Defs
-import Library.Restrict.Main
-import Library.FinitelyManyFacets.Main
-import Library.Mirror.FinFold
-import Mathlib
-import Library.Caps.Glue
-import Library.Caps.Levels
-import Library.Caps.Centre
-import Library.LinkedCaps.Points
-import Library.TwoPolygonsJoint.PolygonPath
-import Library.TwoPolygonsJoint.Frames
-import Library.TwoPolygonsJointAll.Words
+module
+
+public import Library.TwoPolygonsJointAll.FrameChoice
+public import Library.TwoPolygonsJoint.RegularVertices
+public import Library.TwoPolygonsJoint.GlueTheorem
+public import Library.TwoPolygonsJoint.Truncation
+public import Library.TwoPolygonsJoint.Layerparts
+public import Library.TwoPolygonsJoint.Defs
+public import Library.Restrict.Main
+public import Library.FinitelyManyFacets.Main
+public import Library.Mirror.FinFold
+public import Mathlib
+public import Library.Caps.Glue
+public import Library.Caps.Levels
+public import Library.Caps.Centre
+public import Library.LinkedCaps.Points
+public import Library.TwoPolygonsJoint.PolygonPath
+public import Library.TwoPolygonsJoint.Frames
+public import Library.TwoPolygonsJointAll.Words
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

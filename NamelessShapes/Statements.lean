@@ -2,18 +2,24 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.NamelessSpaces.BasicModel
-import Library.NamelessSpaces.CutEdges
-import Library.NamelessSpaces.CutStar
-import Library.NamelessSpaces.EveryHomeo
-import Library.NamelessSpaces.ExactSetup
-import Library.NamelessSpaces.FiveSteps
-import Library.NamelessSpaces.FixedFlag
-import Library.NamelessSpaces.GroupBase
-import Library.NamelessSpaces.GroupMarks
-import Library.NamelessSpaces.NamelessIntro
-import Library.NamelessSpaces.NeedNoref
-import Library.NamelessSpaces.NumberField
+module
+
+public import Library.NamelessSpaces.BasicModel
+public import Library.NamelessSpaces.CutEdges
+public import Library.NamelessSpaces.CutStar
+public import Library.NamelessSpaces.EveryHomeo
+public import Library.NamelessSpaces.ExactSetup
+public import Library.NamelessSpaces.FiveSteps
+public import Library.NamelessSpaces.FixedFlag
+public import Library.NamelessSpaces.GroupBase
+public import Library.NamelessSpaces.GroupMarks
+public import Library.NamelessSpaces.NamelessIntro
+public import Library.NamelessSpaces.NeedNoref
+public import Library.NamelessSpaces.NumberField
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

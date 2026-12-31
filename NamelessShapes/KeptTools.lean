@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.KeptPolygon
-import NamelessShapes.BasicMaps
-import Library.SymmetryNoMirror.Trivial
-import Library.FacetEveryDimension.Pol
-import Library.FacetFamilyEveryType.Depth
-import Library.Restrict.Lin
-import Library.NamelessSpaces.SetupExists
+module
+
+public import NamelessShapes.KeptPolygon
+public import NamelessShapes.BasicMaps
+public import Library.SymmetryNoMirror.Trivial
+public import Library.FacetEveryDimension.Pol
+public import Library.FacetFamilyEveryType.Depth
+public import Library.Restrict.Lin
+public import Library.NamelessSpaces.SetupExists
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

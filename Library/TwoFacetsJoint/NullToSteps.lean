@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoFacetsJoint.FrameMapDefs
-import Library.TwoPolygonsJointAll.LayerFamily
-import Library.TwoPolygonsJointAll.CompactSteps
-import Library.TwoPolygonsJointAll.Approximation
-import Library.TwoPolygonsJointAll.Models
-import Library.TwoPolygonsJointAll.CompactSame
+module
+
+public import Library.TwoFacetsJoint.FrameMapDefs
+public import Library.TwoPolygonsJointAll.LayerFamily
+public import Library.TwoPolygonsJointAll.CompactSteps
+public import Library.TwoPolygonsJointAll.Approximation
+public import Library.TwoPolygonsJointAll.Models
+public import Library.TwoPolygonsJointAll.CompactSame
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

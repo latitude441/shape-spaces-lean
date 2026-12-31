@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Known
-import Library.FacetFamilyDim.Winreg
-import Library.FacetEveryDimension.Box
+module
+
+public import Library.FacetFamilyDim.Known
+public import Library.FacetFamilyDim.Winreg
+public import Library.FacetEveryDimension.Box
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

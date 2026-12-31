@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.theorem_A",
+    "Palomar.theorem_B",
+    "Palomar.corollary_1_1",
+    "Palomar.theorem_C",
+    "Palomar.theorem_D",
+    "Palomar.condition_is_needed",
+    "Palomar.corollary_1_2",
+    "Palomar.corollary_1_3",
+    "Palomar.corollary_1_4",
+    "Palomar.theorem_E"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

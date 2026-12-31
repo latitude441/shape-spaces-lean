@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.OpenStar
-import Library.FacetFamilyDim.Facts
-import Library.FacetFamilyDim.Vertex
-import Library.FacetFamilyDim.Good
-import Library.FacetFamilyDim.FromHost
-import Library.FacetEveryDimension.DenseHost
+module
+
+public import Library.FacetFamilyDim.OpenStar
+public import Library.FacetFamilyDim.Facts
+public import Library.FacetFamilyDim.Vertex
+public import Library.FacetFamilyDim.Good
+public import Library.FacetFamilyDim.FromHost
+public import Library.FacetEveryDimension.DenseHost
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

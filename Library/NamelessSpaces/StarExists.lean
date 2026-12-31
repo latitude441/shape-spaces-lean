@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LargeHosts.OwnCaps
-import Library.NamelessSpaces.CutStar
-import Library.NamelessSpaces.StarOwn
+module
+
+public import Library.LargeHosts.OwnCaps
+public import Library.NamelessSpaces.CutStar
+public import Library.NamelessSpaces.StarOwn
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -1,0 +1,46 @@
+version: "v0.4"
+
+project:
+  name: "Projective realization spaces of unlabeled polytopes and equivariant universality"
+  description: "Lean 4 formalization of the paper of the same title. The projective realization space of a convex polytope consists of all polytopes with the same face lattice and labeled vertices, modulo projective transformations. The compared statements describe the spaces obtained when the labels are forgotten, the difference from the labeled case, the symmetric case in dimension four, the universality of finite group actions, and the joint realization of a finite group as automorphism group and a real number field as smallest coordinate field."
+  authors:
+    - "W. J. Cahill"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "W. J. Cahill"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52B11", "52B15", "14P10", "57S17"]
+
+sources:
+  - title: "Projective realization spaces of unlabeled polytopes and equivariant universality"
+    authors:
+      - "W. J. Cahill"
+    id: "doi:10.5281/zenodo.25703661"
+    type: "article"
+    location: "https://doi.org/10.5281/zenodo.25703661"
+    relationship: "formalizes"
+    note: "The paper of which this is the formalization; same author. The DOI was reserved when the release was made."
+    author_endorsement: "participated"
+
+status:
+  scope: "Compared: the statements of NamelessShapes/Challenge.lean. The repository holds further statements of the paper that are not part of the comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "GPT models through Codex (OpenAI)"]
+      framework: "Claude Code and Codex"
+      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
+  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+
+fidelity:
+  divergences: "See NamelessShapes/CORRESPONDENCE.md."
+
+review:
+  status: "agent-reviewed"
+  notes: "No person has compared the formal statements with the printed text. AI readers of two makers who did not see the proofs compared the main statements with the print."

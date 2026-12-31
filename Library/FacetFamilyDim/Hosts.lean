@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Depth
-import Library.FacetFamilyDim.Good
-import Library.FacetFamilyDim.Glue
-import Library.FacetFamilyDim.State
-import Library.FacetLists.Two
-import Library.Restriction.Defs
+module
+
+public import Library.FacetFamilyDim.Depth
+public import Library.FacetFamilyDim.Good
+public import Library.FacetFamilyDim.Glue
+public import Library.FacetFamilyDim.State
+public import Library.FacetLists.Two
+public import Library.Restriction.Defs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

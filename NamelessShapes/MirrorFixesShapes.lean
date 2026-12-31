@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NamelessShapes.MirrorWedge
-import NamelessShapes.MirrorDimensionFour
-import NamelessShapes.BasicMaps
-import NamelessShapes.ReflectionFreeGroups
-import NamelessShapes.ReflectionsCompact
-import Library.Restrict.Lin
-import Library.Universal.Imp
+module
+
+public import NamelessShapes.MirrorWedge
+public import NamelessShapes.MirrorDimensionFour
+public import NamelessShapes.BasicMaps
+public import NamelessShapes.ReflectionFreeGroups
+public import NamelessShapes.ReflectionsCompact
+public import Library.Restrict.Lin
+public import Library.Universal.Imp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

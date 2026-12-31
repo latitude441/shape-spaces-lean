@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Facts
-import Library.FacetFamilyDim.Cone
-import Library.FacetFamilyEveryType.StepDefs
+module
+
+public import Library.FacetEveryDimension.Facts
+public import Library.FacetFamilyDim.Cone
+public import Library.FacetFamilyEveryType.StepDefs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Defs
-import Library.FacetFamilyEveryType.Good
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetEveryType.Glue
-import Library.FacetFamilyEveryType.Forms
-import Library.FacetFamilyEveryType.Regdef
-import Library.Restriction.Defs
-import Library.FacetFamilyEveryType.Statereg
-import Library.FacetLists.Two
-import Library.FacetFamilyEveryType.HostLemma
+module
+
+public import Library.FacetEveryDimension.Defs
+public import Library.FacetFamilyEveryType.Good
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetEveryType.Glue
+public import Library.FacetFamilyEveryType.Forms
+public import Library.FacetFamilyEveryType.Regdef
+public import Library.Restriction.Defs
+public import Library.FacetFamilyEveryType.Statereg
+public import Library.FacetLists.Two
+public import Library.FacetFamilyEveryType.HostLemma
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,28 +2,34 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.BasicSys.Defs
-import Library.FacesAnyDim.MarkedFacets
-import Library.FacetAllDim.Def
-import Library.FacetEveryDimension.Defs
-import Library.FacetEveryType.Alg
-import Library.FacetFamilyDim.Defs
-import Library.FacetFamilyDim.Good
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetFamilyEveryType.Good
-import Library.FacetLists.Reg
-import Library.NamelessSpaces.FactA
-import Library.NamelessSpaces.FactFrame
-import Library.NamelessSpaces.HostFacts
-import Library.NamelessSpaces.HostOwn
-import Library.NamelessSpaces.HostStrong
-import Library.NamelessSpaces.LargeHost
-import Library.NamelessSpaces.ShapeHost
-import Library.NamelessSpaces.StepExact
-import Library.NamelessSpaces.StrongShape
-import Library.NumberFields.Defs
-import Library.LargeHosts.Strata
-import Library.LargeHosts.OwnCaps
+module
+
+public import Library.BasicSys.Defs
+public import Library.FacesAnyDim.MarkedFacets
+public import Library.FacetAllDim.Def
+public import Library.FacetEveryDimension.Defs
+public import Library.FacetEveryType.Alg
+public import Library.FacetFamilyDim.Defs
+public import Library.FacetFamilyDim.Good
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetFamilyEveryType.Good
+public import Library.FacetLists.Reg
+public import Library.NamelessSpaces.FactA
+public import Library.NamelessSpaces.FactFrame
+public import Library.NamelessSpaces.HostFacts
+public import Library.NamelessSpaces.HostOwn
+public import Library.NamelessSpaces.HostStrong
+public import Library.NamelessSpaces.LargeHost
+public import Library.NamelessSpaces.ShapeHost
+public import Library.NamelessSpaces.StepExact
+public import Library.NamelessSpaces.StrongShape
+public import Library.NumberFields.Defs
+public import Library.LargeHosts.Strata
+public import Library.LargeHosts.OwnCaps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

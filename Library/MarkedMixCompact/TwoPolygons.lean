@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoPolygonsJointAll.OnlyIf
-import Library.FacetsJointOnlyIf.Defs
-import Library.FacetsJointOnlyIf.FrameNull
-import Library.FacetsJointOnlyIf.Tokens
-import Library.FacetsJointOnlyIf.WhichLists
-import Library.TwoFacetsJoint.CornerChange
-import Library.TwoFacetsJoint.FullTurn
-import Library.FacetsJointOnlyIf.Sphere
-import Library.TwoPolygonsJointAll.CompactSame
-import Library.FacetsJointCompact.CaseTwo
+module
+
+public import Library.TwoPolygonsJointAll.OnlyIf
+public import Library.FacetsJointOnlyIf.Defs
+public import Library.FacetsJointOnlyIf.FrameNull
+public import Library.FacetsJointOnlyIf.Tokens
+public import Library.FacetsJointOnlyIf.WhichLists
+public import Library.TwoFacetsJoint.CornerChange
+public import Library.TwoFacetsJoint.FullTurn
+public import Library.FacetsJointOnlyIf.Sphere
+public import Library.TwoPolygonsJointAll.CompactSame
+public import Library.FacetsJointCompact.CaseTwo
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

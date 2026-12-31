@@ -2,46 +2,52 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyEveryType.Good
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetEveryType.Glue
-import Library.FacetFamilyEveryType.Regdef
-import Library.Restriction.Defs
-import Library.FacetFamilyNameless.Wide
-import Library.FacetFamilyEveryType.Reghost
-import Library.FacetFamilyEveryType.HostLemma
-import Library.FacetFamilyEveryType.Forms
-import Library.FacetFamilyEveryType.Statereg
-import Library.FacetLists.Two
-import Library.FacetEveryType.Alg
-import Library.FacetEveryType.HostDef
-import Library.FacetEveryType.Cut
-import Library.FacetEveryType.HostPol
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Library.AllDims.Base
-import Library.Universal.Imp
-import Library.FaceShapes.Face
-import Library.Restrict.Main
-import Library.AllDims.Main
-import Library.AllDims.Up
-import Library.Classes.Main
-import Library.Faces.Defs
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
-import Library.PerClass.Core
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Model
-import Library.Classes.Lattice
-import Library.Universal.Main
-import Library.PerClass.Lay
-import Library.PerClass.Copy
-import Library.Polytopes.FacetShapeSetsTag
-import Library.Polytopes.ShapesSemialg
-import Library.FaceShapes.Joint
+module
+
+public import Library.FacetFamilyEveryType.Good
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetEveryType.Glue
+public import Library.FacetFamilyEveryType.Regdef
+public import Library.Restriction.Defs
+public import Library.FacetFamilyNameless.Wide
+public import Library.FacetFamilyEveryType.Reghost
+public import Library.FacetFamilyEveryType.HostLemma
+public import Library.FacetFamilyEveryType.Forms
+public import Library.FacetFamilyEveryType.Statereg
+public import Library.FacetLists.Two
+public import Library.FacetEveryType.Alg
+public import Library.FacetEveryType.HostDef
+public import Library.FacetEveryType.Cut
+public import Library.FacetEveryType.HostPol
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Library.AllDims.Base
+public import Library.Universal.Imp
+public import Library.FaceShapes.Face
+public import Library.Restrict.Main
+public import Library.AllDims.Main
+public import Library.AllDims.Up
+public import Library.Classes.Main
+public import Library.Faces.Defs
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+public import Library.PerClass.Core
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Model
+public import Library.Classes.Lattice
+public import Library.Universal.Main
+public import Library.PerClass.Lay
+public import Library.PerClass.Copy
+public import Library.Polytopes.FacetShapeSetsTag
+public import Library.Polytopes.ShapesSemialg
+public import Library.FaceShapes.Joint
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

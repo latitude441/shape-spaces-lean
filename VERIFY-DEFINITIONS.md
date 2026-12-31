@@ -1,13 +1,13 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.2`.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.3`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the paper, and for standard notions with the usual definition from general knowledge (no book page was opened), and gives examples on which you can test them.
 
 ### File `NamelessShapes/Challenge.lean`
 
 <a id="def-namelessshapes-challenge-isrealsemialgebraic"></a>
-**`NamelessShapes.Challenge.IsRealSemialgebraic`** (line 162). Semialgebraic over `ℝ`: a finite union of sets that are given by finitely many equations and strict inequalities with real coefficients.
+**`NamelessShapes.Challenge.IsRealSemialgebraic`** (line 168). Semialgebraic over `ℝ`: a finite union of sets that are given by finitely many equations and strict inequalities with real coefficients.
 
 ```lean
 def NamelessShapes.Challenge.IsRealSemialgebraic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -23,7 +23,7 @@ fun {ν : Type} (B : Set (ν → ℝ)) ↦
 ### File `Library/AllDims/Base.lean`
 
 <a id="def-pt4-g-pyr"></a>
-**`PT4.G.pyr`** (line 72). THE PYRAMID over v: the names V and one more name `none`; the old points in the hyperplane x_last = 0, the apex (0, .., 0, 1).
+**`PT4.G.pyr`** (line 78). THE PYRAMID over v: the names V and one more name `none`; the old points in the hyperplane x_last = 0, the apex (0, .., 0, 1).
 
 ```lean
 def PT4.G.pyr : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Option V → Fin (d + 1) → ℝ :=
@@ -36,7 +36,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (x : Option V) ↦
 ### File `Library/BasicSys/Defs.lean`
 
 <a id="def-pt4-ari-ev"></a>
-**`PT4.Ari.ev`** (line 25). The value of a polynomial with rational coefficients at a real point.
+**`PT4.Ari.ev`** (line 31). The value of a polynomial with rational coefficients at a real point.
 
 ```lean
 def PT4.Ari.ev.{u_1} : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ :=
@@ -44,7 +44,7 @@ fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) ↦ (MvPolynomial.ae
 ```
 
 <a id="def-pt4-ari-basic"></a>
-**`PT4.Ari.Basic`** (line 28). The basic set of the equations f = 0, f in E, and the strict inequalities f > 0, f in H.
+**`PT4.Ari.Basic`** (line 34). The basic set of the equations f = 0, f in E, and the strict inequalities f > 0, f in H.
 
 ```lean
 def PT4.Ari.Basic.{u_1} : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ) :=
@@ -57,7 +57,7 @@ Uses: [`PT4.Ari.ev`](#def-pt4-ari-ev).
 ### File `Library/Classes/Exist.lean`
 
 <a id="def-pt4-cls-sys0"></a>
-**`PT4.Cls.Sys0`** (line 122). The conditions (I1) to (I3) of `ArithSys`, without the rigidity (I4).
+**`PT4.Cls.Sys0`** (line 128). The conditions (I1) to (I3) of `ArithSys`, without the rigidity (I4).
 
 ```lean
 structure PT4.Cls.Sys0 {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) : Prop
@@ -91,7 +91,7 @@ Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.Cols`](#def-pt4-arith-c
 ### File `Library/Classes/Lattice.lean`
 
 <a id="def-pt4-cls-gvec"></a>
-**`PT4.Cls.gvec`** (line 40). The vectors of the sides of A, the sides of B and the caps.
+**`PT4.Cls.gvec`** (line 46). The vectors of the sides of A, the sides of B and the caps.
 
 ```lean
 def PT4.Cls.gvec : {κ : Type} → (n m : ℕ) → (ℕ → ℝ) → (ℕ → ℝ) → (κ → PT4.Arith.Ell) → ZMod n ⊕ ZMod m ⊕ κ → Fin 5 → ℝ :=
@@ -107,7 +107,7 @@ Uses: [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Ell.vec`](#def-pt4-ar
 ### File `Library/Classes/Model.lean`
 
 <a id="def-pt4-cls-ee"></a>
-**`PT4.Cls.EE`** (line 38). All caps of a system.
+**`PT4.Cls.EE`** (line 44). All caps of a system.
 
 ```lean
 def PT4.Cls.EE : {ι : Type} →
@@ -125,7 +125,7 @@ Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-a
 ### File `Library/DimSix/Main.lean`
 
 <a id="def-pu6-ispolytope"></a>
-**`PU6.IsPolytope`** (line 54). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+**`PU6.IsPolytope`** (line 60). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
 
 ```lean
 def PU6.IsPolytope : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -133,7 +133,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ affineSpan ℝ (Set.ran
 ```
 
 <a id="def-pu6-isface"></a>
-**`PU6.IsFace`** (line 58). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+**`PU6.IsFace`** (line 64). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
 
 ```lean
 def PU6.IsFace : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
@@ -143,7 +143,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
 ```
 
 <a id="def-pu6-iscombiso"></a>
-**`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+**`PU6.IsCombIso`** (line 68). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
 
 ```lean
 def PU6.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -154,7 +154,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pu6-isprojiso"></a>
-**`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+**`PU6.IsProjIso`** (line 76). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
 
 ```lean
 def PU6.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -163,7 +163,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 ```
 
 <a id="def-pu6-projequiv"></a>
-**`PU6.ProjEquiv`** (line 76). Projective equivalence.
+**`PU6.ProjEquiv`** (line 82). Projective equivalence.
 
 ```lean
 def PU6.ProjEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop :=
@@ -175,7 +175,7 @@ Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso).
 ### File `Library/EveryGroupActionOccurs/Main.lean`
 
 <a id="def-pt4-cor-orb"></a>
-**`PT4.Cor.Orb`** (line 46). S/G: the space of the orbits, with the quotient topology.
+**`PT4.Cor.Orb`** (line 52). S/G: the space of the orbits, with the quotient topology.
 
 ```lean
 @[reducible] def PT4.Cor.Orb : (G : Type) → [inst : Group G] → (S : Type) → [MulAction G S] → Type :=
@@ -185,7 +185,7 @@ fun (G : Type) [Group G] (S : Type) [MulAction G S] ↦ Quot fun (y y' : S) ↦ 
 ### File `Library/FacetAllDim/Def.lean`
 
 <a id="def-pt4-dim-f5"></a>
-**`PT4.Dim.F5`** (line 112). The functions a0 + a1 x + a2 X + a3 z + a4 Z, by their coefficients.
+**`PT4.Dim.F5`** (line 118). The functions a0 + a1 x + a2 X + a3 z + a4 Z, by their coefficients.
 
 ```lean
 @[reducible] def PT4.Dim.F5 : Type :=
@@ -193,7 +193,7 @@ Fin 5 → ℝ
 ```
 
 <a id="def-pt4-dim-ff"></a>
-**`PT4.Dim.FF`** (line 115). (1.1): the affine functions on ℝ^(4+r), by their coefficients.
+**`PT4.Dim.FF`** (line 121). (1.1): the affine functions on ℝ^(4+r), by their coefficients.
 
 ```lean
 @[reducible] def PT4.Dim.FF : ℕ → Type :=
@@ -203,7 +203,7 @@ fun (r : ℕ) ↦ PT4.Dim.F5 × (Fin r → ℝ)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-one"></a>
-**`PT4.Dim.one`** (line 118). The constant function 1.
+**`PT4.Dim.one`** (line 124). The constant function 1.
 
 ```lean
 def PT4.Dim.one : PT4.Dim.F5 :=
@@ -213,7 +213,7 @@ def PT4.Dim.one : PT4.Dim.F5 :=
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-pp"></a>
-**`PT4.Dim.pp`** (line 127). p_j = s_j.
+**`PT4.Dim.pp`** (line 133). p_j = s_j.
 
 ```lean
 def PT4.Dim.pp : {r : ℕ} → Fin r → PT4.Dim.FF r :=
@@ -223,7 +223,7 @@ fun {r : ℕ} (j : Fin r) ↦ (0, Pi.single j 1)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-pt4-dim-qq"></a>
-**`PT4.Dim.qq`** (line 130). q_j = 1 - s_j.
+**`PT4.Dim.qq`** (line 136). q_j = 1 - s_j.
 
 ```lean
 def PT4.Dim.qq : {r : ℕ} → Fin r → PT4.Dim.FF r :=
@@ -233,7 +233,7 @@ fun {r : ℕ} (j : Fin r) ↦ (PT4.Dim.one, -Pi.single j 1)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.one`](#def-pt4-dim-one).
 
 <a id="def-pt4-dim-base"></a>
-**`PT4.Dim.Base`** (line 135). A base: the side functions v, u of two polygons with n and m vertices, the caps C_T, the forms A t c = T(t,c), and the set OK.
+**`PT4.Dim.Base`** (line 141). A base: the side functions v, u of two polygons with n and m vertices, the caps C_T, the forms A t c = T(t,c), and the set OK.
 
 ```lean
 structure PT4.Dim.Base (n m : ℕ) (κ : Type) : Type
@@ -252,7 +252,7 @@ constructor:
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-ix"></a>
-**`PT4.Dim.Ix`** (line 178). The names of the vectors LL.
+**`PT4.Dim.Ix`** (line 184). The names of the vectors LL.
 
 ```lean
 inductive PT4.Dim.Ix : ℕ → ℕ → Type → ℕ → Type → Type
@@ -267,7 +267,7 @@ PT4.Dim.Ix.l : {n m : ℕ} → {κ : Type} → {r : ℕ} → {Λ : Type} → Λ 
 ```
 
 <a id="def-pt4-dim-base-vec"></a>
-**`PT4.Dim.Base.vec`** (line 186). The vectors LL.
+**`PT4.Dim.Base.vec`** (line 192). The vectors LL.
 
 ```lean
 def PT4.Dim.Base.vec : {n m r : ℕ} →
@@ -287,7 +287,7 @@ Uses: [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT
 ### File `Library/FacetEveryDimension/BaseDefs.lean`
 
 <a id="def-pt4-dm-gbase"></a>
-**`PT4.Dm.gbase`** (line 75). The base of the columns f, the rows g and the caps E.
+**`PT4.Dm.gbase`** (line 81). The base of the columns f, the rows g and the caps E.
 
 ```lean
 def PT4.Dm.gbase : {κ : Type} →
@@ -301,7 +301,7 @@ fun {κ : Type} (n m : ℕ) (f g : ℕ → ℝ) (E : κ → PT4.Arith.Ell) (ok :
 Uses: [`PT4.Cls.gvec`](#def-pt4-cls-gvec), [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Arith.TL`](#def-pt4-arith-tl), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-dm-pnt"></a>
-**`PT4.Dm.pnt`** (line 117). The value at the point (p, q; τ).
+**`PT4.Dm.pnt`** (line 123). The value at the point (p, q; τ).
 
 ```lean
 def PT4.Dm.pnt : {r : ℕ} → ℝ × ℝ → ℝ × ℝ → (Fin r → ℝ) → Module.Dual ℝ (PT4.Dim.FF r) :=
@@ -313,7 +313,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Ar
 ### File `Library/FacetEveryDimension/CutDefs.lean`
 
 <a id="def-pt4-dm-ct-hz"></a>
-**`PT4.Dm.Ct.hz`** (line 39). The cap form of the limit star.
+**`PT4.Dm.Ct.hz`** (line 45). The cap form of the limit star.
 
 ```lean
 def PT4.Dm.Ct.hz : (D : ℕ) → PT4.Dm.EV (D + 2) :=
@@ -325,7 +325,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/Defs.lean`
 
 <a id="def-pt4-dm-ev"></a>
-**`PT4.Dm.EV`** (line 31). The space `ℝ^m` of the lists of `m` real numbers.
+**`PT4.Dm.EV`** (line 37). The space `ℝ^m` of the lists of `m` real numbers.
 
 ```lean
 @[reducible] def PT4.Dm.EV : ℕ → Type :=
@@ -333,7 +333,7 @@ fun (m : ℕ) ↦ Fin m → ℝ
 ```
 
 <a id="def-pt4-dm-pol"></a>
-**`PT4.Dm.Pol`** (line 34). x lists the extreme rays, h the facet forms of a pointed cone with inner points, each once.
+**`PT4.Dm.Pol`** (line 40). x lists the extreme rays, h the facet forms of a pointed cone with inner points, each once.
 
 ```lean
 structure PT4.Dm.Pol {m : ℕ} {ι φ : Type} [Fintype ι] [Fintype φ] (x : ι → PT4.Dm.EV m) (h : φ → PT4.Dm.EV m) : Prop
@@ -363,7 +363,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-star"></a>
-**`PT4.Dm.Star`** (line 45). A star: h = 0, p_e >= 0 is the cone over a simple (m-2)-polytope with exactly the facets p_e, and the side h < 0 is open.
+**`PT4.Dm.Star`** (line 51). A star: h = 0, p_e >= 0 is the cone over a simple (m-2)-polytope with exactly the facets p_e, and the side h < 0 is open.
 
 ```lean
 structure PT4.Dm.Star {m : ℕ} {I : Type} [Fintype I] (h : PT4.Dm.EV m) (p : I → PT4.Dm.EV m) : Prop
@@ -395,7 +395,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-fct"></a>
-**`PT4.Dm.fct`** (line 52). The facet forms of a host: -h, the second facets p, the hidden facets s.
+**`PT4.Dm.fct`** (line 58). The facet forms of a host: -h, the second facets p, the hidden facets s.
 
 ```lean
 def PT4.Dm.fct : {m : ℕ} →
@@ -410,7 +410,7 @@ fun {m : ℕ} {I S : Type} (h : PT4.Dm.EV m) (p : I → PT4.Dm.EV m) (s : S → 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-comb"></a>
-**`PT4.Dm.Comb`** (line 70). The names: forms N, corners G, edges L, bottom vertices B; a corner lies in D+1 forms, the edge ed v a in the D forms of v without Hv v a; the last form of a corner is in each of its edges.
+**`PT4.Dm.Comb`** (line 76). The names: forms N, corners G, edges L, bottom vertices B; a corner lies in D+1 forms, the edge ed v a in the D forms of v without Hv v a; the last form of a corner is in each of its edges.
 
 ```lean
 structure PT4.Dm.Comb (D : ℕ) (G N L B : Type) : Type
@@ -460,7 +460,7 @@ constructor:
 ### File `Library/FacetEveryDimension/Open.lean`
 
 <a id="def-pt4-dm-w-ce"></a>
-**`PT4.Dm.W.cE`** (line 40). The i-th coordinate function.
+**`PT4.Dm.W.cE`** (line 46). The i-th coordinate function.
 
 ```lean
 def PT4.Dm.W.cE : (r : ℕ) → Fin 5 → PT4.Dim.FF r :=
@@ -472,7 +472,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 ### File `Library/FacetFamilyDim/Star.lean`
 
 <a id="def-pt4-fdm-lsr"></a>
-**`PT4.Fdm.LSR`** (line 50). The forms of the limit star.
+**`PT4.Fdm.LSR`** (line 56). The forms of the limit star.
 
 ```lean
 def PT4.Fdm.LSR : {D : ℕ} →
@@ -491,7 +491,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetFamilyDim/Table.lean`
 
 <a id="def-pt4-fdm-tabr"></a>
-**`PT4.Fdm.TabR`** (line 174). What the cuts use of the numbers a^r_s, rows Fin 3 + mu, columns 1..D.
+**`PT4.Fdm.TabR`** (line 180). What the cuts use of the numbers a^r_s, rows Fin 3 + mu, columns 1..D.
 
 ```lean
 structure PT4.Fdm.TabR {D : ℕ} {μ : Type} [Fintype μ] (η : ℝ) (α : Fin 3 ⊕ μ → Fin D → ℝ) : Prop
@@ -537,7 +537,7 @@ constructor:
 ### File `Library/FacetLists/Reg.lean`
 
 <a id="def-pt4-fp-reg"></a>
-**`PT4.Fp.Reg`** (line 31). A regular function on a basic set: one quotient of two polynomials with rational coefficients whose denominator has no zero on the set.
+**`PT4.Fp.Reg`** (line 37). A regular function on a basic set: one quotient of two polynomials with rational coefficients whose denominator has no zero on the set.
 
 ```lean
 def PT4.Fp.Reg : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(PT4.Ari.Basic E H) → ℝ) → Prop :=
@@ -551,7 +551,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Ari.ev`](#def-pt4-ari-ev).
 ### File `Library/FinitelyManyFacets/Main.lean`
 
 <a id="def-pt4fin-eh"></a>
-**`PT4Fin.Eh`** (line 85). The space `ℝ × ℝ^d` of the homogeneous coordinates.
+**`PT4Fin.Eh`** (line 91). The space `ℝ × ℝ^d` of the homogeneous coordinates.
 
 ```lean
 @[reducible] def PT4Fin.Eh : ℕ → Type :=
@@ -559,7 +559,7 @@ fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
 ```
 
 <a id="def-pt4fin-isfacet"></a>
-**`PT4Fin.IsFacet`** (line 409). `Z` is the vertex set of a facet: a maximal proper face.
+**`PT4Fin.IsFacet`** (line 415). `Z` is the vertex set of a facet: a maximal proper face.
 
 ```lean
 def PT4Fin.IsFacet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
@@ -570,7 +570,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pt4fin-hom"></a>
-**`PT4Fin.hom`** (line 414). The homogenized vertices.
+**`PT4Fin.hom`** (line 420). The homogenized vertices.
 
 ```lean
 @[reducible] def PT4Fin.hom : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → PT4Fin.Eh d :=
@@ -582,7 +582,7 @@ Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
 ### File `Library/GlueBlocksToChambers/AffineCones.lean`
 
 <a id="def-pt4-mf-chm"></a>
-**`PT4.Mf.chM`** (line 45). (t, p) as a vector of R^(m+1).
+**`PT4.Mf.chM`** (line 51). (t, p) as a vector of R^(m+1).
 
 ```lean
 def PT4.Mf.chM : (m : ℕ) → PT4Fin.Eh m ≃ₗ[ℝ] PT4.Dm.EV (m + 1) :=
@@ -595,7 +595,7 @@ fun (m : ℕ) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pt4-mf-hm"></a>
-**`PT4.Mf.hm`** (line 54). The vector (1, v i).
+**`PT4.Mf.hm`** (line 60). The vector (1, v i).
 
 ```lean
 def PT4.Mf.hm : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → V → PT4.Dm.EV (d + 1) :=
@@ -607,7 +607,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/Group/AbsLift.lean`
 
 <a id="def-pt4-abs-ed"></a>
-**`PT4.Abs.Ed`** (line 33). The Euclidean space of dimension d.
+**`PT4.Abs.Ed`** (line 39). The Euclidean space of dimension d.
 
 ```lean
 @[reducible] def PT4.Abs.Ed : ℕ → Type :=
@@ -617,7 +617,7 @@ fun (d : ℕ) ↦ EuclideanSpace ℝ (Fin d)
 ### File `Library/Group/Aut.lean`
 
 <a id="def-pt4-grp-combaut"></a>
-**`PT4.Grp.combAut`** (line 45). All automorphisms of the face lattice, as permutations of the vertices.
+**`PT4.Grp.combAut`** (line 51). All automorphisms of the face lattice, as permutations of the vertices.
 
 ```lean
 def PT4.Grp.combAut : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Subgroup (Equiv.Perm ι) :=
@@ -631,7 +631,7 @@ Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso).
 ### File `Library/GroupWithMarkedFaces/Names.lean`
 
 <a id="def-pt4-gf-av"></a>
-**`PT4.Gf.av`** (line 43). The action on the names of the vertices.
+**`PT4.Gf.av`** (line 49). The action on the names of the vertices.
 
 ```lean
 def PT4.Gf.av : {G Q A : Type} → [inst : Group G] → [MulAction G A] → G → A ⊕ G × Q → A ⊕ G × Q :=
@@ -643,7 +643,7 @@ Uses: [`PT4.Syd.sh`](#def-pt4-syd-sh).
 ### File `Library/LargeLayout/Hosts.lean`
 
 <a id="def-markedfacets-largelayouts-facetforms"></a>
-**`MarkedFacets.LargeLayouts.facetForms`** (line 68). The facet forms of a host: the name `inl none` is for `-h`, the name `inl (some i)` for `p i`, the name `inr k` for the further form `q k`.
+**`MarkedFacets.LargeLayouts.facetForms`** (line 74). The facet forms of a host: the name `inl none` is for `-h`, the name `inl (some i)` for `p i`, the name `inr k` for the further form `q k`.
 
 ```lean
 def MarkedFacets.LargeLayouts.facetForms : {n : ℕ} →
@@ -653,7 +653,7 @@ fun {n : ℕ} {I K : Type} (h : Fin n → ℝ) (p : I → Fin n → ℝ) (q : K 
 ```
 
 <a id="def-markedfacets-largelayouts-ishostfamily"></a>
-**`MarkedFacets.LargeLayouts.IsHostFamily`** (line 72). **(H1), (H2), (H3).** The cones `R y`, `y ∈ S`, with the vertex vectors `x y a` and the facet forms `-h y`, `p y i`, `q y k`, are hosts of the family `(h y; p y)` of stars.
+**`MarkedFacets.LargeLayouts.IsHostFamily`** (line 78). **(H1), (H2), (H3).** The cones `R y`, `y ∈ S`, with the vertex vectors `x y a` and the facet forms `-h y`, `p y i`, `q y k`, are hosts of the family `(h y; p y)` of stars.
 
 ```lean
 structure MarkedFacets.LargeLayouts.IsHostFamily {ν I U K : Type} {S : Set (ν → ℝ)} (d : ℕ) (h : ↑S → Fin (d + 1) → ℝ)
@@ -709,7 +709,7 @@ constructor:
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegularOn`](#def-markedfacets-largelayouts-notions-isregularon), [`MarkedFacets.LargeLayouts.IsConeOver`](#def-markedfacets-largelayouts-isconeover), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.facetForms`](#def-markedfacets-largelayouts-facetforms).
 
 <a id="def-markedfacets-largelayouts-containscorner"></a>
-**`MarkedFacets.LargeLayouts.ContainsCorner`** (line 93). The facet `φ` contains the sides `a (t - 1)`, `a t`, `b (c - 1)`, `b c`, all `s i` with `i ∉ J` and all `s' i` with `i ∈ J`.
+**`MarkedFacets.LargeLayouts.ContainsCorner`** (line 99). The facet `φ` contains the sides `a (t - 1)`, `a t`, `b (c - 1)`, `b c`, all `s i` with `i ∉ J` and all `s' i` with `i ∈ J`.
 
 ```lean
 def MarkedFacets.LargeLayouts.ContainsCorner : {Φ U : Type} →
@@ -724,7 +724,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 ```
 
 <a id="def-markedfacets-largelayouts-isvalid"></a>
-**`MarkedFacets.LargeLayouts.IsValid`** (line 97). `(t, c, J)` is valid: there is a facet `F(t, c, J)`.
+**`MarkedFacets.LargeLayouts.IsValid`** (line 103). `(t, c, J)` is valid: there is a facet `F(t, c, J)`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsValid : {Φ U : Type} →
@@ -740,7 +740,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 Uses: [`MarkedFacets.LargeLayouts.ContainsCorner`](#def-markedfacets-largelayouts-containscorner).
 
 <a id="def-markedfacets-largelayouts-isemptycell"></a>
-**`MarkedFacets.LargeLayouts.IsEmptyCell`** (line 101). The cell `(t, c)` is empty: `(t, c, J)` is valid for no `J`.
+**`MarkedFacets.LargeLayouts.IsEmptyCell`** (line 107). The cell `(t, c)` is empty: `(t, c, J)` is valid for no `J`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsEmptyCell : {Φ U : Type} →
@@ -756,7 +756,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 Uses: [`MarkedFacets.LargeLayouts.IsValid`](#def-markedfacets-largelayouts-isvalid).
 
 <a id="def-markedfacets-largelayouts-iscap"></a>
-**`MarkedFacets.LargeLayouts.IsCap`** (line 105). A cap: a vertex that is not a side and not a cube vertex.
+**`MarkedFacets.LargeLayouts.IsCap`** (line 111). A cap: a vertex that is not a side and not a cube vertex.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsCap : {U : Type} →
@@ -767,7 +767,7 @@ fun {U : Type} {r N f : ℕ} (a : Fin (N + 101 + f) → U) (b : Fin (N + 101) �
 ```
 
 <a id="def-markedfacets-largelayouts-islargelayout"></a>
-**`MarkedFacets.LargeLayouts.IsLargeLayout`** (line 108). **Definition A.1.** The table `Z` of the vertices and facets of a host, of dimension `d = r + 4`, has a large layout with the numbers `(N, k, f)`; the printed `b` is `k` here, and the printed `N_*` is `N`.
+**`MarkedFacets.LargeLayouts.IsLargeLayout`** (line 114). **Definition A.1.** The table `Z` of the vertices and facets of a host, of dimension `d = r + 4`, has a large layout with the numbers `(N, k, f)`; the printed `b` is `k` here, and the printed `N_*` is `N`.
 
 ```lean
 structure MarkedFacets.LargeLayouts.IsLargeLayout {Φ U : Type} {r : ℕ} (own : Φ → Prop) (Z : Φ → U → Prop) (N k f : ℕ)
@@ -882,7 +882,7 @@ constructor:
 Uses: [`MarkedFacets.LargeLayouts.IsEmptyCell`](#def-markedfacets-largelayouts-isemptycell), [`MarkedFacets.LargeLayouts.IsCap`](#def-markedfacets-largelayouts-iscap), [`MarkedFacets.LargeLayouts.IsValid`](#def-markedfacets-largelayouts-isvalid), [`MarkedFacets.LargeLayouts.ContainsCorner`](#def-markedfacets-largelayouts-containscorner).
 
 <a id="def-markedfacets-largelayouts-isnearfamily"></a>
-**`MarkedFacets.LargeLayouts.IsNearFamily`** (line 147). The family `(h y; p y)` of stars over `S` is a regular family whose coefficients differ from those of `(h0; p0)` by less than `ε`.
+**`MarkedFacets.LargeLayouts.IsNearFamily`** (line 153). The family `(h y; p y)` of stars over `S` is a regular family whose coefficients differ from those of `(h0; p0)` by less than `ε`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsNearFamily : {ν I : Type} →
@@ -903,7 +903,7 @@ fun {ν I : Type} {S : Set (ν → ℝ)} (D : ℕ) (ε : ℝ) (h0 : Fin (D + 2) 
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegularOn`](#def-markedfacets-largelayouts-notions-isregularon), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form).
 
 <a id="def-markedfacets-largelayouts-hashostsofeverylargesize"></a>
-**`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`** (line 152). The star `(h0; p0)` in `ℝ^(d+1)`, `d = r + 4`, has **hosts of every large size**.
+**`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`** (line 158). The star `(h0; p0)` in `ℝ^(d+1)`, `d = r + 4`, has **hosts of every large size**.
 
 ```lean
 def MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize : (r : ℕ) →
@@ -934,7 +934,7 @@ fun (r : ℕ) {I : Type} (h0 : Fin (r + 3 + 2) → ℝ) (p0 : I → Fin (r + 3 +
 Uses: [`MarkedFacets.LargeLayouts.IsHostFamily`](#def-markedfacets-largelayouts-ishostfamily), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.IsLargeLayout`](#def-markedfacets-largelayouts-islargelayout), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.Notions.IsBasic`](#def-markedfacets-largelayouts-notions-isbasic), [`MarkedFacets.LargeLayouts.IsNearFamily`](#def-markedfacets-largelayouts-isnearfamily).
 
 <a id="def-markedfacets-largelayouts-isgood"></a>
-**`MarkedFacets.LargeLayouts.IsGood`** (line 159). The star `(h0; p0)` is **good**: near it each regular family of stars is served for every number `N`.
+**`MarkedFacets.LargeLayouts.IsGood`** (line 165). The star `(h0; p0)` is **good**: near it each regular family of stars is served for every number `N`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsGood : (r : ℕ) →
@@ -958,7 +958,7 @@ fun (r : ℕ) {I : Type} (h0 : Fin (r + 3 + 2) → ℝ) (p0 : I → Fin (r + 3 +
 Uses: [`MarkedFacets.LargeLayouts.IsHostFamily`](#def-markedfacets-largelayouts-ishostfamily), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.Notions.IsBasic`](#def-markedfacets-largelayouts-notions-isbasic), [`MarkedFacets.LargeLayouts.IsNearFamily`](#def-markedfacets-largelayouts-isnearfamily).
 
 <a id="def-markedfacets-largelayouts-proposition-a-2-ii"></a>
-**`MarkedFacets.LargeLayouts.Proposition_A_2_ii`** (line 170). **Proposition A.2 (ii)**, as a statement: each star near a star with hosts of every large size has them, and so has the image under a rational linear bijection `L`, also after the forms `p i` are multiplied by positive rational numbers `β i`.
+**`MarkedFacets.LargeLayouts.Proposition_A_2_ii`** (line 176). **Proposition A.2 (ii)**, as a statement: each star near a star with hosts of every large size has them, and so has the image under a rational linear bijection `L`, also after the forms `p i` are multiplied by positive rational numbers `β i`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Proposition_A_2_ii : Prop :=
@@ -986,7 +986,7 @@ Uses: [`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`](#def-markedfacets-l
 ### File `Library/LargeLayout/Notions.lean`
 
 <a id="def-markedfacets-largelayouts-notions-ispolytope"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsPolytope`** (line 23). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+**`MarkedFacets.LargeLayouts.Notions.IsPolytope`** (line 29). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsPolytope : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -994,7 +994,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ affineSpan ℝ (Set.range
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isface"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsFace`** (line 27). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+**`MarkedFacets.LargeLayouts.Notions.IsFace`** (line 33). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsFace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -1004,7 +1004,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isfacet"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsFacet`** (line 32). `Z` is the set of the vertices of a facet: a maximal proper face.
+**`MarkedFacets.LargeLayouts.Notions.IsFacet`** (line 38). `Z` is the set of the vertices of a facet: a maximal proper face.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsFacet : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -1016,7 +1016,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsFace`](#def-markedfacets-largelayouts-notions-isface).
 
 <a id="def-markedfacets-largelayouts-notions-isbasic"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsBasic`** (line 36). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
+**`MarkedFacets.LargeLayouts.Notions.IsBasic`** (line 42). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsBasic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -1026,7 +1026,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isregular"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsRegular`** (line 41). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
+**`MarkedFacets.LargeLayouts.Notions.IsRegular`** (line 47). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsRegular : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
@@ -1036,7 +1036,7 @@ fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isregularon"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsRegularOn`** (line 45). A function on a set `S` of points of `ℝ^ν` is regular.
+**`MarkedFacets.LargeLayouts.Notions.IsRegularOn`** (line 51). A function on a set `S` of points of `ℝ^ν` is regular.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsRegularOn : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop :=
@@ -1048,7 +1048,7 @@ Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegular`](#def-markedfacets-largelay
 ### File `Library/LargeLayout/Stars.lean`
 
 <a id="def-markedfacets-largelayouts-form"></a>
-**`MarkedFacets.LargeLayouts.form`** (line 43). The form with the coefficients `z`.
+**`MarkedFacets.LargeLayouts.form`** (line 49). The form with the coefficients `z`.
 
 ```lean
 def MarkedFacets.LargeLayouts.form : {n : ℕ} → (Fin n → ℝ) → Module.Dual ℝ (Fin n → ℝ) :=
@@ -1056,7 +1056,7 @@ fun {n : ℕ} (z : Fin n → ℝ) ↦ (dotProductBilin ℝ ℝ) z
 ```
 
 <a id="def-markedfacets-largelayouts-isconeover"></a>
-**`MarkedFacets.LargeLayouts.IsConeOver`** (line 48). The cone generated by the vectors `x a` is the cone over a `D`-polytope `v`, in the hyperplane that is spanned by the vectors: a linear injection takes `(1, v a)` to a positive multiple of `x a`.
+**`MarkedFacets.LargeLayouts.IsConeOver`** (line 54). The cone generated by the vectors `x a` is the cone over a `D`-polytope `v`, in the hyperplane that is spanned by the vectors: a linear injection takes `(1, v a)` to a positive multiple of `x a`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsConeOver : {W V Φ : Type} →
@@ -1074,7 +1074,7 @@ fun {W V Φ : Type} [AddCommGroup W] [_root_.Module ℝ W] (D : ℕ) (x : V → 
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsPolytope`](#def-markedfacets-largelayouts-notions-ispolytope), [`MarkedFacets.LargeLayouts.Notions.IsFacet`](#def-markedfacets-largelayouts-notions-isfacet).
 
 <a id="def-markedfacets-largelayouts-isstar"></a>
-**`MarkedFacets.LargeLayouts.IsStar`** (line 54). **Definition 4.1.** `W` is a real vector space of dimension `D + 2`.
+**`MarkedFacets.LargeLayouts.IsStar`** (line 60). **Definition 4.1.** `W` is a real vector space of dimension `D + 2`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsStar : {W I : Type} →
@@ -1093,7 +1093,7 @@ Uses: [`MarkedFacets.LargeLayouts.IsConeOver`](#def-markedfacets-largelayouts-is
 ### File `Library/MarkedFacesJoint/OnePolytope.lean`
 
 <a id="def-pt4-jc-iw"></a>
-**`PT4.Jc.iW`** (line 92). The set of the facets that are not marked is finite.
+**`PT4.Jc.iW`** (line 98). The set of the facets that are not marked is finite.
 
 ```lean
 @[instance_reducible] def PT4.Jc.iW : {Φ : Type} → [Fintype Φ] → {Mk : Set Φ} → Fintype { F : Φ // F ∉ Mk } :=
@@ -1103,7 +1103,7 @@ fun {Φ : Type} [Fintype Φ] {Mk : Set Φ} ↦ Fintype.ofFinite { F : Φ // F �
 ### File `Library/MarkedFacetSteps/CornerStar.lean`
 
 <a id="def-plm3-simp"></a>
-**`PLM3.Simp`** (line 49). T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent.
+**`PLM3.Simp`** (line 55). T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent.
 
 ```lean
 def PLM3.Simp : {D : ℕ} → {μ : Type} → [Fintype μ] → (Fin 3 ⊕ μ → Fin D → ℝ) → (Fin 3 ⊕ μ → ℝ) → Prop :=
@@ -1119,7 +1119,7 @@ fun {D : ℕ} {μ : Type} [Fintype μ] (α : Fin 3 ⊕ μ → Fin D → ℝ) (b 
 ```
 
 <a id="def-plm3-tw"></a>
-**`PLM3.Tw`** (line 156). What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet.
+**`PLM3.Tw`** (line 162). What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet.
 
 ```lean
 structure PLM3.Tw {D : ℕ} {μ : Type} [Fintype μ] (l : ℝ) (α : Fin 3 ⊕ μ → Fin D → ℝ) : Prop
@@ -1145,7 +1145,7 @@ constructor:
 Uses: [`PLM3.Simp`](#def-plm3-simp).
 
 <a id="def-plm3-hw"></a>
-**`PLM3.hw`** (line 191). The form Σ z_H - ω.
+**`PLM3.hw`** (line 197). The form Σ z_H - ω.
 
 ```lean
 def PLM3.hw : (D : ℕ) → ℝ → PT4.Dm.EV (D + 2) :=
@@ -1157,7 +1157,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/StarFrame.lean`
 
 <a id="def-plm3-cornerok"></a>
-**`PLM3.CornerOK`** (line 124). (A) and (B) of st:corner for the vectors a^r, r in Fin 3 + μ (the first three are a^1, a^2, a^3): positive entries; T = {z ≥ 0, ⟨a^r,z⟩ ≥ 1} is simple, that is, at each of its points the linear parts of the tight inequalities are linearly independent; for each of the D + R inequalities some point of T has only this one tight, so it gives a facet; and (B).
+**`PLM3.CornerOK`** (line 130). (A) and (B) of st:corner for the vectors a^r, r in Fin 3 + μ (the first three are a^1, a^2, a^3): positive entries; T = {z ≥ 0, ⟨a^r,z⟩ ≥ 1} is simple, that is, at each of its points the linear parts of the tight inequalities are linearly independent; for each of the D + R inequalities some point of T has only this one tight, so it gives a facet; and (B).
 
 ```lean
 structure PLM3.CornerOK {D : ℕ} {μ : Type} [Fintype μ] (α : Fin 3 ⊕ μ → Fin D → ℝ) : Prop
@@ -1206,7 +1206,7 @@ constructor:
 ### File `Library/MirrorEverySpace/Definitions.lean`
 
 <a id="def-pt4-syd-pe"></a>
-**`PT4.Syd.pE`** (line 40). The point of EuclideanSpace with the coordinates x.
+**`PT4.Syd.pE`** (line 46). The point of EuclideanSpace with the coordinates x.
 
 ```lean
 @[reducible] def PT4.Syd.pE : {d : ℕ} → (Fin d → ℝ) → PT4.Abs.Ed d :=
@@ -1216,7 +1216,7 @@ fun {d : ℕ} (x : Fin d → ℝ) ↦ WithLp.toLp 2 x
 Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed).
 
 <a id="def-pt4-syd-ismirror"></a>
-**`PT4.Syd.IsMirror`** (line 43). The orthogonal reflection in a hyperplane through 0.
+**`PT4.Syd.IsMirror`** (line 49). The orthogonal reflection in a hyperplane through 0.
 
 ```lean
 def PT4.Syd.IsMirror : {d : ℕ} → (PT4.Abs.Ed d ≃ₗᵢ[ℝ] PT4.Abs.Ed d) → Prop :=
@@ -1228,7 +1228,7 @@ Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed).
 ### File `Library/NamelessSpaces/ClassHomeo.lean`
 
 <a id="def-pl-n2-sg"></a>
-**`PL.N2.sg`** (line 139). `s(g)`: `h(gv, a) = (hgv, a)`, and the action on the vertices of `X_y` outside `V₀`.
+**`PL.N2.sg`** (line 145). `s(g)`: `h(gv, a) = (hgv, a)`, and the action on the vertices of `X_y` outside `V₀`.
 
 ```lean
 def PL.N2.sg : {m n : ℕ} →
@@ -1263,7 +1263,7 @@ Uses: [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N
 ### File `Library/NamelessSpaces/CutEdges.lean`
 
 <a id="def-pl-n2-ct"></a>
-**`PL.N2.Ct`** (line 37). A cut along the edge.
+**`PL.N2.Ct`** (line 43). A cut along the edge.
 
 ```lean
 def PL.N2.Ct : {E ι : Type} →
@@ -1277,7 +1277,7 @@ fun {E ι : Type} [AddCommGroup E] [_root_.Module ℝ E] [Fintype ι] (W : Set �
 ```
 
 <a id="def-pl-n2-isrefl"></a>
-**`PL.N2.IsRefl`** (line 151). The orthogonal matrix `M` is a reflection: the orthogonal reflection in the hyperplane `n^⊥`.
+**`PL.N2.IsRefl`** (line 157). The orthogonal matrix `M` is a reflection: the orthogonal reflection in the hyperplane `n^⊥`.
 
 ```lean
 def PL.N2.IsRefl : {d : ℕ} → Matrix (Fin d) (Fin d) ℝ → Prop :=
@@ -1286,7 +1286,7 @@ fun {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ) ↦
 ```
 
 <a id="def-pl-n2-eg"></a>
-**`PL.N2.Eg`** (line 154). `{v, w}` is an edge of the graph `Γ₀`: an edge of `X_y` with both ends in `V₀`.
+**`PL.N2.Eg`** (line 160). `{v, w}` is an edge of the graph `Γ₀`: an edge of `X_y` with both ends in `V₀`.
 
 ```lean
 def PL.N2.Eg : {m n : ℕ} → {V : Type} → {S : Set (Fin n → ℝ)} → (↑S → V → Fin (m + 1) → ℝ) → Set V → V → V → Prop :=
@@ -1297,7 +1297,7 @@ fun {m n : ℕ} {V : Type} {S : Set (Fin n → ℝ)} (X : ↑S → V → Fin (m 
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pl-n2-fc"></a>
-**`PL.N2.Fc`** (line 157). `Z` is the set of names of a facet of `X_y`.
+**`PL.N2.Fc`** (line 163). `Z` is the set of names of a facet of `X_y`.
 
 ```lean
 def PL.N2.Fc : {m n : ℕ} → {V : Type} → {S : Set (Fin n → ℝ)} → (↑S → V → Fin (m + 1) → ℝ) → Set V → Prop :=
@@ -1308,7 +1308,7 @@ fun {m n : ℕ} {V : Type} {S : Set (Fin n → ℝ)} (X : ↑S → V → Fin (m 
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
 
 <a id="def-pl-n2-carrier"></a>
-**`PL.N2.Carrier`** (line 160). A `G`-CARRIER (Section "Carriers with a group", (eq:equi), (P1)-(P3), (G1)-(G4)).
+**`PL.N2.Carrier`** (line 166). A `G`-CARRIER (Section "Carriers with a group", (eq:equi), (P1)-(P3), (G1)-(G4)).
 
 ```lean
 structure PL.N2.Carrier {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin n → ℝ)}
@@ -1373,7 +1373,7 @@ constructor:
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.HF`](#def-pl-n2-hf), [`PL.N2.IsRefl`](#def-pl-n2-isrefl), [`PL.N2.Eg`](#def-pl-n2-eg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.G.Reg`](#def-pt4-g-reg), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pl-n2-nofix"></a>
-**`PL.N2.NoFix`** (line 175). The hypothesis on the reflections: no reflection in `G` fixes a point of `S`.
+**`PL.N2.NoFix`** (line 181). The hypothesis on the reflections: no reflection in `G` fixes a point of `S`.
 
 ```lean
 def PL.N2.NoFix : {m n : ℕ} →
@@ -1388,7 +1388,7 @@ fun {m n : ℕ} {G : Type} [Group G] (ρ : G →* ↥(Matrix.orthogonalGroup (Fi
 Uses: [`PL.N2.IsRefl`](#def-pl-n2-isrefl).
 
 <a id="def-pl-n2-nsq"></a>
-**`PL.N2.nsq`** (line 178). `|y|²`.
+**`PL.N2.nsq`** (line 184). `|y|²`.
 
 ```lean
 def PL.N2.nsq : {n : ℕ} → (Fin n → ℝ) → ℝ :=
@@ -1396,7 +1396,7 @@ fun {n : ℕ} (y : Fin n → ℝ) ↦ ∑ i : Fin n, y i ^ 2
 ```
 
 <a id="def-pl-n2-bb"></a>
-**`PL.N2.bb`** (line 184). `b(y) = (y, 1)/(1 + |y|²)`; the index `none` is the last one.
+**`PL.N2.bb`** (line 190). `b(y) = (y, 1)/(1 + |y|²)`; the index `none` is the last one.
 
 ```lean
 def PL.N2.bb : {n : ℕ} → (Fin n → ℝ) → Option (Fin n) → ℝ :=
@@ -1409,7 +1409,7 @@ fun {n : ℕ} (y : Fin n → ℝ) (x : Option (Fin n)) ↦
 Uses: [`PL.N2.nsq`](#def-pl-n2-nsq).
 
 <a id="def-pl-n2-fi"></a>
-**`PL.N2.FI`** (line 189). The names of the slopes of a free edge: `0, 1/4, 1/2; (6 + b_i)/8`.
+**`PL.N2.FI`** (line 195). The names of the slopes of a free edge: `0, 1/4, 1/2; (6 + b_i)/8`.
 
 ```lean
 inductive PL.N2.FI : ℕ → Type
@@ -1422,7 +1422,7 @@ PL.N2.FI.co : {n : ℕ} → Option (Fin n) → PL.N2.FI n
 ```
 
 <a id="def-pl-n2-mi"></a>
-**`PL.N2.MI`** (line 194). The names of the slopes of a mirror edge: `0; o_i/2, o_i, o_i³; o_i e_j`.
+**`PL.N2.MI`** (line 200). The names of the slopes of a mirror edge: `0; o_i/2, o_i, o_i³; o_i e_j`.
 
 ```lean
 inductive PL.N2.MI : ℕ → Type
@@ -1436,7 +1436,7 @@ PL.N2.MI.mix : {n : ℕ} → Fin n → Option (Fin n) → PL.N2.MI n
 ```
 
 <a id="def-pl-n2-idx"></a>
-**`PL.N2.Idx`** (line 200). The names of the slopes; `t = none`: a free edge, `t = some s`: a mirror edge with the reflection `s`.
+**`PL.N2.Idx`** (line 206). The names of the slopes; `t = none`: a free edge, `t = some s`: a mirror edge with the reflection `s`.
 
 ```lean
 def PL.N2.Idx : {G : Type} → ℕ → Option G → Type :=
@@ -1449,7 +1449,7 @@ fun {G : Type} (n : ℕ) (x : Option G) ↦
 Uses: [`PL.N2.MI`](#def-pl-n2-mi), [`PL.N2.FI`](#def-pl-n2-fi).
 
 <a id="def-pl-n2-oo"></a>
-**`PL.N2.oo`** (line 205). `o_i = (b_i - b_i ∘ s)/2` and `e_i = (b_i + b_i ∘ s)/2`.
+**`PL.N2.oo`** (line 211). `o_i = (b_i - b_i ∘ s)/2` and `e_i = (b_i + b_i ∘ s)/2`.
 
 ```lean
 def PL.N2.oo : {n : ℕ} →
@@ -1461,7 +1461,7 @@ fun {n : ℕ} {G : Type} [Group G] {S : Set (Fin n → ℝ)} [MulAction G ↑S] 
 Uses: [`PL.N2.bb`](#def-pl-n2-bb).
 
 <a id="def-pl-n2-ee"></a>
-**`PL.N2.ee`** (line 208). The even part `(b_i + b_i ∘ s)/2` of the function `b_i` under the action of `s`.
+**`PL.N2.ee`** (line 214). The even part `(b_i + b_i ∘ s)/2` of the function `b_i` under the action of `s`.
 
 ```lean
 def PL.N2.ee : {n : ℕ} →
@@ -1473,7 +1473,7 @@ fun {n : ℕ} {G : Type} [Group G] {S : Set (Fin n → ℝ)} [MulAction G ↑S] 
 Uses: [`PL.N2.bb`](#def-pl-n2-bb).
 
 <a id="def-pl-n2-slo"></a>
-**`PL.N2.slo`** (line 210). The slopes, (eq:slopes).
+**`PL.N2.slo`** (line 216). The slopes, (eq:slopes).
 
 ```lean
 def PL.N2.slo : {n : ℕ} →
@@ -1495,7 +1495,7 @@ fun {n : ℕ} {G : Type} [Group G] {S : Set (Fin n → ℝ)} [MulAction G ↑S] 
 Uses: [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.bb`](#def-pl-n2-bb), [`PL.N2.ee`](#def-pl-n2-ee), [`PL.N2.oo`](#def-pl-n2-oo).
 
 <a id="def-pl-n2-turn"></a>
-**`PL.N2.turn`** (line 222). `some s` if the element `s ≠ 1` keeps the edge `{v, w}` (a mirror edge), `none` if there is none (a free edge).
+**`PL.N2.turn`** (line 228). `some s` if the element `s ≠ 1` keeps the edge `{v, w}` (a mirror edge), `none` if there is none (a free edge).
 
 ```lean
 def PL.N2.turn : {V : Type} → (G : Type) → [inst : Group G] → [MulAction G V] → V × V → Option G :=
@@ -1504,7 +1504,7 @@ fun {V : Type} (G : Type) [Group G] [MulAction G V] (p : V × V) ↦
 ```
 
 <a id="def-pl-n2-ta"></a>
-**`PL.N2.ta`** (line 226). `τ_l(x) = 2⟨x - (v+w)/2, w - v⟩/|w - v|²` as a form on `E`.
+**`PL.N2.ta`** (line 232). `τ_l(x) = 2⟨x - (v+w)/2, w - v⟩/|w - v|²` as a form on `E`.
 
 ```lean
 def PL.N2.ta : {d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) → Module.Dual ℝ (PT4Fin.Eh d) :=
@@ -1516,7 +1516,7 @@ fun {d : ℕ} (v w : Fin d → ℝ) ↦
 Uses: [`PL.N2.dt`](#def-pl-n2-dt), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pl-n2-nondeg"></a>
-**`PL.N2.NonDeg`** (line 230). (eq:B): the second difference of the entries at the first three slopes of a free edge, and at `0, o_i/2, o_i` of a mirror edge, is not 0.
+**`PL.N2.NonDeg`** (line 236). (eq:B): the second difference of the entries at the first three slopes of a free edge, and at `0, o_i/2, o_i` of a mirror edge, is not 0.
 
 ```lean
 def PL.N2.NonDeg : {n : ℕ} → {G : Type} → (t : Option G) → (PL.N2.Idx n t → ℝ) → Prop :=
@@ -1529,7 +1529,7 @@ fun {n : ℕ} {G : Type} (x : Option G) (x_1 : PL.N2.Idx n x → ℝ) ↦
 Uses: [`PL.N2.MI`](#def-pl-n2-mi), [`PL.N2.FI`](#def-pl-n2-fi), [`PL.N2.Idx`](#def-pl-n2-idx).
 
 <a id="def-pl-n2-cutdata"></a>
-**`PL.N2.CutData`** (line 235). The choices for the cuts: one edge `rep l` with an order of its ends in each orbit of edges `l` of `Γ₀`, an element `mv l` with `l = (mv l) (rep l)`, the vectors `a^r_l` with (eq:B), `κ ∈ (0, 1)` and `ε(y) = (C (1 + |y|²)^k)⁻¹`.
+**`PL.N2.CutData`** (line 241). The choices for the cuts: one edge `rep l` with an order of its ends in each orbit of edges `l` of `Γ₀`, an element `mv l` with `l = (mv l) (rep l)`, the vectors `a^r_l` with (eq:B), `κ ∈ (0, 1)` and `ε(y) = (C (1 + |y|²)^k)⁻¹`.
 
 ```lean
 structure PL.N2.CutData {m n : ℕ} {V : Type} {S : Set (Fin n → ℝ)} (G : Type) [Group G] [MulAction G V]
@@ -1579,7 +1579,7 @@ constructor:
 Uses: [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.Eg`](#def-pl-n2-eg), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PL.N2.NonDeg`](#def-pl-n2-nondeg).
 
 <a id="def-pl-n2-cutdata-ep"></a>
-**`PL.N2.CutData.ep`** (line 254). `ε(y)`.
+**`PL.N2.CutData.ep`** (line 260). `ε(y)`.
 
 ```lean
 def PL.N2.CutData.ep : {m n : ℕ} →
@@ -1595,7 +1595,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] {S : Set (Fin n → ℝ)}
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.nsq`](#def-pl-n2-nsq).
 
 <a id="def-pl-n2-cutdata-eo"></a>
-**`PL.N2.CutData.Eo`** (line 260). The first formula of (eq:cuts), for an edge `p = (v, w)` with an order of its ends: `E^r_p[y] = Σ_{H ⊃ p} a^r_{p,H} H[y] - ε(y)(1 + κ η_r(y) τ_p[y])`.
+**`PL.N2.CutData.Eo`** (line 266). The first formula of (eq:cuts), for an edge `p = (v, w)` with an order of its ends: `E^r_p[y] = Σ_{H ⊃ p} a^r_{p,H} H[y] - ε(y)(1 + κ η_r(y) τ_p[y])`.
 
 ```lean
 def PL.N2.CutData.Eo : {m n : ℕ} →
@@ -1619,7 +1619,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.CutData.ep`](#def-pl-n2-cutdata-ep), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.HF`](#def-pl-n2-hf), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PL.N2.Ct`](#def-pl-n2-ct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.ta`](#def-pl-n2-ta), [`PL.N2.slo`](#def-pl-n2-slo).
 
 <a id="def-pl-n2-cutdata-ec"></a>
-**`PL.N2.CutData.Ec`** (line 265). The second formula of (eq:cuts): `E^r_{gl}[y](x) = E^r_l[g⁻¹y](g⁻¹x)` for the chosen edge `l = rep l'` and the chosen `g = mv l'`.
+**`PL.N2.CutData.Ec`** (line 271). The second formula of (eq:cuts): `E^r_{gl}[y](x) = E^r_l[g⁻¹y](g⁻¹x)` for the chosen edge `l = rep l'` and the chosen `g = mv l'`.
 
 ```lean
 def PL.N2.CutData.Ec : {m n : ℕ} →
@@ -1644,7 +1644,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.ac`](#def-pl-n2-ac), [`PL.N2.CutData.Eo`](#def-pl-n2-cutdata-eo), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pl-n2-ap"></a>
-**`PL.N2.Ap`** (line 583). The same up to a positive factor: `φ ≈ ψ`.
+**`PL.N2.Ap`** (line 589). The same up to a positive factor: `φ ≈ ψ`.
 
 ```lean
 def PL.N2.Ap : {E : Type} →
@@ -1655,7 +1655,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (φ ψ : Module.Dual ℝ E
 ### File `Library/NamelessSpaces/CutForms.lean`
 
 <a id="def-pl-n2-dt"></a>
-**`PL.N2.dt`** (line 44). The form `x ↦ ⟨u, x⟩`.
+**`PL.N2.dt`** (line 50). The form `x ↦ ⟨u, x⟩`.
 
 ```lean
 def PL.N2.dt : {d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) →ₗ[ℝ] ℝ :=
@@ -1664,7 +1664,7 @@ fun {d : ℕ} (u : Fin d → ℝ) ↦
 ```
 
 <a id="def-pl-n2-dl"></a>
-**`PL.N2.dl`** (line 50). `δ_c(x) = det(X_{b_1} - X_a, ..., X_{b_{d-1}} - X_a, x - X_a)` for the list `c = (a; b_1, ..., b_{d-1})`, as a form on `E = ℝ × ℝ^d`.
+**`PL.N2.dl`** (line 56). `δ_c(x) = det(X_{b_1} - X_a, ..., X_{b_{d-1}} - X_a, x - X_a)` for the list `c = (a; b_1, ..., b_{d-1})`, as a form on `E = ℝ × ℝ^d`.
 
 ```lean
 def PL.N2.dl : {m : ℕ} → {V : Type} → (V → Fin (m + 1) → ℝ) → (Fin (m + 1) → V) → Module.Dual ℝ (PT4Fin.Eh (m + 1)) :=
@@ -1676,7 +1676,7 @@ fun {m : ℕ} {V : Type} (x : V → Fin (m + 1) → ℝ) (c : Fin (m + 1) → V)
 Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pl-n2-hf"></a>
-**`PL.N2.HF`** (line 72). The printed formula: `H_F[y](x) = Σ_{k ∉ F} Σ_c δ_c(x) δ_c(X_k)`, `c` over all lists of `d` names in `F`.
+**`PL.N2.HF`** (line 78). The printed formula: `H_F[y](x) = Σ_{k ∉ F} Σ_c δ_c(x) δ_c(X_k)`, `c` over all lists of `d` names in `F`.
 
 ```lean
 def PL.N2.HF : {m : ℕ} → {V : Type} → [Fintype V] → (V → Fin (m + 1) → ℝ) → Set V → Module.Dual ℝ (PT4Fin.Eh (m + 1)) :=
@@ -1690,7 +1690,7 @@ fun {m : ℕ} {V : Type} [Fintype V] (x : V → Fin (m + 1) → ℝ) (Z : Set V)
 Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.dl`](#def-pl-n2-dl).
 
 <a id="def-pl-n2-ac"></a>
-**`PL.N2.ac`** (line 241). The action `g(t, x) = (t, gx)` on `E`.
+**`PL.N2.ac`** (line 247). The action `g(t, x) = (t, gx)` on `E`.
 
 ```lean
 def PL.N2.ac : {d : ℕ} → Matrix (Fin d) (Fin d) ℝ → PT4Fin.Eh d →ₗ[ℝ] PT4Fin.Eh d :=
@@ -1702,7 +1702,7 @@ Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
 ### File `Library/NamelessSpaces/CutStar.lean`
 
 <a id="def-pl-n2-st-gc"></a>
-**`PL.N2.St.GC`** (line 30). The group of a carrier acts on the table Z of facets and vertices.
+**`PL.N2.St.GC`** (line 36). The group of a carrier acts on the table Z of facets and vertices.
 
 ```lean
 structure PL.N2.St.GC {G Q A Φ : Type} [Group G] [MulAction G A] [MulAction G Φ] (Z : Φ → A ⊕ G × Q → Prop) : Prop
@@ -1732,7 +1732,7 @@ Uses: [`PT4.Gf.av`](#def-pt4-gf-av), [`PT4.Syd.sh`](#def-pt4-syd-sh), [`PT4.Jc.E
 ### File `Library/NamelessSpaces/CutStarA.lean`
 
 <a id="def-pl-n2-st-rrd"></a>
-**`PL.N2.St.rrD`** (line 52). The names of the forms at a corner.
+**`PL.N2.St.rrD`** (line 58). The names of the forms at a corner.
 
 ```lean
 def PL.N2.St.rrD : {D : ℕ} →
@@ -1751,7 +1751,7 @@ fun {D : ℕ} {G N L B : Type} {J : G → Type} {ν : L → Type} (C : PT4.Jc.Co
 Uses: [`PT4.Jc.CombJ`](#def-pt4-jc-combj).
 
 <a id="def-pl-n2-st-zfd"></a>
-**`PL.N2.St.zfD`** (line 57). The zeros at the vertices outside `V_0`.
+**`PL.N2.St.zfD`** (line 63). The zeros at the vertices outside `V_0`.
 
 ```lean
 def PL.N2.St.zfD : {D : ℕ} →
@@ -1767,7 +1767,7 @@ fun {D : ℕ} {G N L B : Type} {J : G → Type} {ν : L → Type} (C : PT4.Jc.Co
 Uses: [`PT4.Jc.CombJ`](#def-pt4-jc-combj).
 
 <a id="def-pl-n2-st-cutd"></a>
-**`PL.N2.St.cutD`** (line 62). All forms of the cut cone; `ka l r` is the lean of the cut r of the edge l.
+**`PL.N2.St.cutD`** (line 68). All forms of the cut cone; `ka l r` is the lean of the cut r of the edge l.
 
 ```lean
 def PL.N2.St.cutD : {D : ℕ} →
@@ -1792,7 +1792,7 @@ Uses: [`PT4.Jc.CombJ`](#def-pt4-jc-combj), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/NamelessSpaces/CutStarB.lean`
 
 <a id="def-pl-n2-st-xk"></a>
-**`PL.N2.St.xK`** (line 107). The vertices of `K_y`: the vertices of `X_y` outside `V_0`, and the vertices `w v a` of the facets `P_v`.
+**`PL.N2.St.xK`** (line 113). The vertices of `K_y`: the vertices of `X_y` outside `V_0`, and the vertices `w v a` of the facets `P_v`.
 
 ```lean
 def PL.N2.St.xK : {D : ℕ} →
@@ -1806,7 +1806,7 @@ fun {D : ℕ} {G B : Type} {V : G → Type} (f : B → PT4.Dm.EV (D + 2)) (w : (
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-n2-st-zk"></a>
-**`PL.N2.St.ZK`** (line 110). The table of `K_y`; it contains no number of the point `y`.
+**`PL.N2.St.ZK`** (line 116). The table of `K_y`; it contains no number of the point `y`.
 
 ```lean
 def PL.N2.St.ZK : {D : ℕ} →
@@ -1833,7 +1833,7 @@ Uses: [`PT4.Jc.CombJ`](#def-pt4-jc-combj), [`PL.N2.St.zfD`](#def-pl-n2-st-zfd), 
 ### File `Library/NamelessSpaces/CutStarC.lean`
 
 <a id="def-pl-n2-st-orbo"></a>
-**`PL.N2.St.orbO`** (line 141). The orbit of an edge.
+**`PL.N2.St.orbO`** (line 147). The orbit of an edge.
 
 ```lean
 def PL.N2.St.orbO : (G : Type) →
@@ -1842,7 +1842,7 @@ fun (G : Type) {L : Type} [Group G] [MulAction G L] (l : L) ↦ ⟦l⟧
 ```
 
 <a id="def-pl-n2-st-cuts"></a>
-**`PL.N2.St.cutS`** (line 150). The cuts `E^r_l[y] = sum a^r_{l,H} H[y] - eps(y) (1 + kappa eta_r(y) tau_l[y])` together with the facet forms.
+**`PL.N2.St.cutS`** (line 156). The cuts `E^r_l[y] = sum a^r_{l,H} H[y] - eps(y) (1 + kappa eta_r(y) tau_l[y])` together with the facet forms.
 
 ```lean
 def PL.N2.St.cutS : {D : ℕ} →
@@ -1876,7 +1876,7 @@ fun {D : ℕ} {G Q N L B st : Type} [Group G] [MulAction G L] {μ : MulAction.or
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.St.cutD`](#def-pl-n2-st-cutd), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jc.CombJ`](#def-pt4-jc-combj), [`PL.N2.St.orbO`](#def-pl-n2-st-orbo).
 
 <a id="def-pl-n2-st-concl"></a>
-**`PL.N2.St.Concl`** (line 155). THE CONCLUSION OF THE LEMMA for one choice of the vectors, of kappa and of the function eps.
+**`PL.N2.St.Concl`** (line 161). THE CONCLUSION OF THE LEMMA for one choice of the vectors, of kappa and of the function eps.
 
 ```lean
 def PL.N2.St.Concl : {D : ℕ} →
@@ -1947,7 +1947,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), 
 ### File `Library/NamelessSpaces/CutStarG.lean`
 
 <a id="def-pl-n2-st-lsd"></a>
-**`PL.N2.St.LSD`** (line 50). The forms of the limit star of a corner: `t_m`, and `sum_i a^r_i t_(q i) - 1` for each edge number a and each row r of that edge.
+**`PL.N2.St.LSD`** (line 56). The forms of the limit star of a corner: `t_m`, and `sum_i a^r_i t_(q i) - 1` for each edge number a and each row r of that edge.
 
 ```lean
 def PL.N2.St.LSD : {D : ℕ} →
@@ -1967,7 +1967,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/NamelessSpaces/EveryReal.lean`
 
 <a id="def-pl-n2-coneover"></a>
-**`PL.N2.ConeOver`** (line 22). The cone over a polytope in `E`, with the vertex vectors `x a` and with exactly the facets given by the forms `f φ`.
+**`PL.N2.ConeOver`** (line 28). The cone over a polytope in `E`, with the vertex vectors `x a` and with exactly the facets given by the forms `f φ`.
 
 ```lean
 structure PL.N2.ConeOver {E U Φ : Type} [AddCommGroup E] [_root_.Module ℝ E] [Fintype U] (x : U → E)
@@ -1995,7 +1995,7 @@ constructor:
 ```
 
 <a id="def-pl-n2-hosts"></a>
-**`PL.N2.Hosts`** (line 32). HOSTS for the family of stars `(h_y; (p_{i,y}))`, `y ∈ S`, and the number `N`: (H1)-(H3) of Section "What we use from the companion paper".
+**`PL.N2.Hosts`** (line 38). HOSTS for the family of stars `(h_y; (p_{i,y}))`, `y ∈ S`, and the number `N`: (H1)-(H3) of Section "What we use from the companion paper".
 
 ```lean
 structure PL.N2.Hosts {m n : ℕ} (S : Set (Fin n → ℝ)) {I : Type} (h : ↑S → Module.Dual ℝ (PT4Fin.Eh (m + 1)))
@@ -2055,7 +2055,7 @@ constructor:
 Uses: [`PL.N2.ConeOver`](#def-pl-n2-coneover), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.G.Reg`](#def-pt4-g-reg).
 
 <a id="def-pl-n2-fn"></a>
-**`PL.N2.FN`** (line 58). The names of the facet forms and of the cuts: a set `Z` of names (a facet of `X_y`), or an edge `l` and the name `r` of a slope (the cut `E^r_l`).
+**`PL.N2.FN`** (line 64). The names of the facet forms and of the cuts: a set `Z` of names (a facet of `X_y`), or an edge `l` and the name `r` of a slope (the cut `E^r_l`).
 
 ```lean
 @[reducible] def PL.N2.FN : {m n : ℕ} →
@@ -2071,7 +2071,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] {S : Set (Fin n → ℝ)}
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn).
 
 <a id="def-pl-n2-in"></a>
-**`PL.N2.IN`** (line 61). `I_u`: the `d` facet forms at `u` and all `E^r_l` with `u ∈ l`.
+**`PL.N2.IN`** (line 67). `I_u`: the `d` facet forms at `u` and all `E^r_l` with `u ∈ l`.
 
 ```lean
 def PL.N2.IN : {m n : ℕ} →
@@ -2091,7 +2091,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] {S : Set (Fin n → ℝ)}
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.Eg`](#def-pl-n2-eg), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-fm"></a>
-**`PL.N2.fm`** (line 66). The form with the name `p` at the point `y`.
+**`PL.N2.fm`** (line 72). The form with the name `p` at the point `y`.
 
 ```lean
 def PL.N2.fm : {m n : ℕ} →
@@ -2116,7 +2116,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.HF`](#def-pl-n2-hf), [`PL.N2.CutData.Ec`](#def-pl-n2-cutdata-ec), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-hv"></a>
-**`PL.N2.hv`** (line 71). `h_u[y] = Σ_{H ∋ u} H[y] - ε(y) ω`.
+**`PL.N2.hv`** (line 77). `h_u[y] = Σ_{H ∋ u} H[y] - ε(y) ω`.
 
 ```lean
 def PL.N2.hv : {m n : ℕ} →
@@ -2136,7 +2136,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.CutData.ep`](#def-pl-n2-cutdata-ep), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.HF`](#def-pl-n2-hf), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pl-n2-hostsys"></a>
-**`PL.N2.HostSys`** (line 75). One vertex `base o` in each orbit `o` of `V₀`, and hosts for the family `σ_v`, `v = base o`.
+**`PL.N2.HostSys`** (line 81). One vertex `base o` in each orbit `o` of `V₀`, and hosts for the family `σ_v`, `v = base o`.
 
 ```lean
 structure PL.N2.HostSys {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin n → ℝ)}
@@ -2167,7 +2167,7 @@ constructor:
 Uses: [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.IN`](#def-pl-n2-in), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-nm"></a>
-**`PL.N2.Nm`** (line 89). The names of the vertices of `P_y`: the vertices of `X_y` outside `V₀`, and the names `(gv, a)` with a vertex `a` of the host at `v = base o`.
+**`PL.N2.Nm`** (line 95). The names of the vertices of `P_y`: the vertices of `X_y` outside `V₀`, and the names `(gv, a)` with a vertex `a` of the host at `v = base o`.
 
 ```lean
 @[reducible] def PL.N2.Nm : {m n : ℕ} →
@@ -2190,7 +2190,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.IN`](#def-pl-n2-in), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-vec"></a>
-**`PL.N2.vec`** (line 92). The vertex vectors: `(X_y)_a`, and those of `R_{gv}[y] = g R_v[g⁻¹y]`.
+**`PL.N2.vec`** (line 98). The vertex vectors: `(X_y)_a`, and those of `R_{gv}[y] = g R_v[g⁻¹y]`.
 
 ```lean
 def PL.N2.vec : {m n : ℕ} →
@@ -2216,7 +2216,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.ac`](#def-pl-n2-ac), [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PT4Fin.hom`](#def-pt4fin-hom), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.Nm`](#def-pl-n2-nm), [`PL.N2.IN`](#def-pl-n2-in), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-fq"></a>
-**`PL.N2.FQ`** (line 97). The facet `q_k = 0` of the host at `g v`, `v = base o`.
+**`PL.N2.FQ`** (line 103). The facet `q_k = 0` of the host at `g v`, `v = base o`.
 
 ```lean
 def PL.N2.FQ : {m n : ℕ} →
@@ -2240,7 +2240,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.Nm`](#def-pl-n2-nm), [`PL.N2.IN`](#def-pl-n2-in), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-fm-2"></a>
-**`PL.N2.FM`** (line 100). The facet `M_p`: the vertices of `R_u[y]` on `p = 0` for each `u` with `p ∈ I_u`, and, if `p` is the form of the facet `Z` of `X_y`, the vertices in `Z` outside `V₀`.
+**`PL.N2.FM`** (line 106). The facet `M_p`: the vertices of `R_u[y]` on `p = 0` for each `u` with `p ∈ I_u`, and, if `p` is the form of the facet `Z` of `X_y`, the vertices in `Z` outside `V₀`.
 
 ```lean
 def PL.N2.FM : {m n : ℕ} →
@@ -2267,7 +2267,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.turn`](#def-pl-n2-turn), [`PL.N2.Nm`](#def-pl-n2-nm), [`PL.N2.vec`](#def-pl-n2-vec), [`PL.N2.IN`](#def-pl-n2-in), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-pl-n2-glued"></a>
-**`PL.N2.Glued`** (line 105). THE GLUED POLYTOPES `P_y` of (eq:P): their vertices (up to positive factors the vectors `vec`) and the table of their facets, as it stands in Section "The polytopes"; the paper takes this table from [MF, Step 4.h].
+**`PL.N2.Glued`** (line 111). THE GLUED POLYTOPES `P_y` of (eq:P): their vertices (up to positive factors the vectors `vec`) and the table of their facets, as it stands in Section "The polytopes"; the paper takes this table from [MF, Step 4.h].
 
 ```lean
 structure PL.N2.Glued {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin n → ℝ)}
@@ -2309,7 +2309,7 @@ Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL
 ### File `Library/NamelessSpaces/FactA.lean`
 
 <a id="def-pl-n2-ex-cols"></a>
-**`PL.N2.Ex.Cols`** (line 33). The `f ≥ 1` columns that are not integers.
+**`PL.N2.Ex.Cols`** (line 39). The `f ≥ 1` columns that are not integers.
 
 ```lean
 structure PL.N2.Ex.Cols : Type
@@ -2328,7 +2328,7 @@ constructor:
 ```
 
 <a id="def-pl-n2-ex-cols-iscol"></a>
-**`PL.N2.Ex.Cols.IsCol`** (line 46). `u` is a column for some `N_*`.
+**`PL.N2.Ex.Cols.IsCol`** (line 52). `u` is a column for some `N_*`.
 
 ```lean
 def PL.N2.Ex.Cols.IsCol : PL.N2.Ex.Cols → ℝ → Prop :=
@@ -2338,7 +2338,7 @@ fun (S : PL.N2.Ex.Cols) (u : ℝ) ↦ (∃ (k : ℕ), u = ↑k) ∨ ∃ (i : Fin
 Uses: [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols).
 
 <a id="def-pl-n2-ex-cols-ints"></a>
-**`PL.N2.Ex.Cols.ints`** (line 49). The set of the integer columns `0, ..., N + 100`.
+**`PL.N2.Ex.Cols.ints`** (line 55). The set of the integer columns `0, ..., N + 100`.
 
 ```lean
 def PL.N2.Ex.Cols.ints : ℕ → Finset ℝ :=
@@ -2346,7 +2346,7 @@ fun (N : ℕ) ↦ Finset.image (fun (k : ℕ) ↦ ↑k) (Finset.range (N + 101))
 ```
 
 <a id="def-pl-n2-ex-cols-nons"></a>
-**`PL.N2.Ex.Cols.nons`** (line 51). The set of the columns that are not integers.
+**`PL.N2.Ex.Cols.nons`** (line 57). The set of the columns that are not integers.
 
 ```lean
 def PL.N2.Ex.Cols.nons : PL.N2.Ex.Cols → Finset ℝ :=
@@ -2356,7 +2356,7 @@ fun (S : PL.N2.Ex.Cols) ↦ Finset.image S.w Finset.univ
 Uses: [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols).
 
 <a id="def-pl-n2-ex-cols-xs"></a>
-**`PL.N2.Ex.Cols.xs`** (line 67). The columns for `N_* = N` in their order: the integers `0, ..., N + 100` and the numbers `w i`.
+**`PL.N2.Ex.Cols.xs`** (line 73). The columns for `N_* = N` in their order: the integers `0, ..., N + 100` and the numbers `w i`.
 
 ```lean
 def PL.N2.Ex.Cols.xs : (S : PL.N2.Ex.Cols) → (N : ℕ) → Fin (N + 101 + S.f) → ℝ :=
@@ -2366,7 +2366,7 @@ fun (S : PL.N2.Ex.Cols) (N : ℕ) ↦ ⇑((PL.N2.Ex.Cols.ints N ∪ S.nons).orde
 Uses: [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols), [`PL.N2.Ex.Cols.nons`](#def-pl-n2-ex-cols-nons), [`PL.N2.Ex.Cols.ints`](#def-pl-n2-ex-cols-ints).
 
 <a id="def-pl-n2-ex-cols-xe"></a>
-**`PL.N2.Ex.Cols.xe`** (line 88). The columns as a function on `ℕ`, and their codes.
+**`PL.N2.Ex.Cols.xe`** (line 94). The columns as a function on `ℕ`, and their codes.
 
 ```lean
 def PL.N2.Ex.Cols.xe : PL.N2.Ex.Cols → ℕ → ℕ → ℝ :=
@@ -2376,7 +2376,7 @@ fun (S : PL.N2.Ex.Cols) (N t : ℕ) ↦ if h : t < N + 101 + S.f then S.xs N ⟨
 Uses: [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols), [`PL.N2.Ex.Cols.xs`](#def-pl-n2-ex-cols-xs).
 
 <a id="def-pl-n2-ex-cols-c"></a>
-**`PL.N2.Ex.Cols.C`** (line 91). The code `⌊x⌋ + ⌈x⌉` of the column with the number `t`.
+**`PL.N2.Ex.Cols.C`** (line 97). The code `⌊x⌋ + ⌈x⌉` of the column with the number `t`.
 
 ```lean
 def PL.N2.Ex.Cols.C : PL.N2.Ex.Cols → ℕ → ℕ → ℤ :=
@@ -2386,7 +2386,7 @@ fun (S : PL.N2.Ex.Cols) (N t : ℕ) ↦ ⌊S.xe N t⌋ + ⌈S.xe N t⌉
 Uses: [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols), [`PL.N2.Ex.Cols.xe`](#def-pl-n2-ex-cols-xe).
 
 <a id="def-pl-n2-ex-cl"></a>
-**`PL.N2.Ex.cl`** (line 172). The cell `(u, z)` as a point.
+**`PL.N2.Ex.cl`** (line 178). The cell `(u, z)` as a point.
 
 ```lean
 def PL.N2.Ex.cl : ℝ → ℕ → PL.N2.Ex.Pl :=
@@ -2396,7 +2396,7 @@ fun (u : ℝ) (z : ℕ) ↦ ((u, u ^ 2), ↑z, ↑z ^ 2)
 Uses: [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-lk"></a>
-**`PL.N2.Ex.lk`** (line 175). The linking cap `(x - m)² + (z - b₀)² - 4 + 3 s_i`.
+**`PL.N2.Ex.lk`** (line 181). The linking cap `(x - m)² + (z - b₀)² - 4 + 3 s_i`.
 
 ```lean
 def PL.N2.Ex.lk : {r : ℕ} → ℕ → ℕ → Fin r → PL.N2.Ex.Pt r →ᵃ[ℝ] ℝ :=
@@ -2414,7 +2414,7 @@ fun {r : ℕ} (m b0 : ℕ) (i : Fin r) ↦
 Uses: [`PL.N2.Ex.af`](#def-pl-n2-ex-af), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt).
 
 <a id="def-pl-n2-ex-src"></a>
-**`PL.N2.Ex.Src`** (line 188). THE DATA OF THE LARGE HOSTS THAT DO NOT DEPEND ON `N_*`, with the properties that the text before Lemma `lem:facts` recalls from [MF, Appendix A].
+**`PL.N2.Ex.Src`** (line 194). THE DATA OF THE LARGE HOSTS THAT DO NOT DEPEND ON `N_*`, with the properties that the text before Lemma `lem:facts` recalls from [MF, Appendix A].
 
 ```lean
 structure PL.N2.Ex.Src (r : ℕ) : Type 1
@@ -2513,7 +2513,7 @@ field notation resolution order:
 Uses: [`PL.N2.Ex.Cols.IsCol`](#def-pl-n2-ex-cols-iscol), [`PL.N2.Ex.Cols`](#def-pl-n2-ex-cols), [`PL.N2.Ex.cl`](#def-pl-n2-ex-cl), [`PL.N2.Ex.Pg`](#def-pl-n2-ex-pg), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Cols.xs`](#def-pl-n2-ex-cols-xs), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt).
 
 <a id="def-pl-n2-ex-src-instfintypeka"></a>
-**`PL.N2.Ex.Src.instFintypeKA`** (line 221). The set of the names of the arithmetic caps is finite.
+**`PL.N2.Ex.Src.instFintypeKA`** (line 227). The set of the names of the arithmetic caps is finite.
 
 ```lean
 @[instance_reducible] def PL.N2.Ex.Src.instFintypeKA : {r : ℕ} → (S : PL.N2.Ex.Src r) → Fintype S.KA :=
@@ -2523,7 +2523,7 @@ fun {r : ℕ} (S : PL.N2.Ex.Src r) ↦ S.fKA
 Uses: [`PL.N2.Ex.Src`](#def-pl-n2-ex-src).
 
 <a id="def-pl-n2-ex-src-instfintypeku"></a>
-**`PL.N2.Ex.Src.instFintypeKU`** (line 223). The set of the names of the linking and level caps is finite.
+**`PL.N2.Ex.Src.instFintypeKU`** (line 229). The set of the names of the linking and level caps is finite.
 
 ```lean
 @[instance_reducible] def PL.N2.Ex.Src.instFintypeKU : {r : ℕ} → (S : PL.N2.Ex.Src r) → Fintype S.KU :=
@@ -2533,7 +2533,7 @@ fun {r : ℕ} (S : PL.N2.Ex.Src r) ↦ S.fKU
 Uses: [`PL.N2.Ex.Src`](#def-pl-n2-ex-src).
 
 <a id="def-pl-n2-ex-src-ctr"></a>
-**`PL.N2.Ex.Src.ctr`** (line 227). The centre `k₀ + H' + 10 j` of a linking cap.
+**`PL.N2.Ex.Src.ctr`** (line 233). The centre `k₀ + H' + 10 j` of a linking cap.
 
 ```lean
 def PL.N2.Ex.Src.ctr : {r : ℕ} → PL.N2.Ex.Src r → Fin r × Bool → ℕ :=
@@ -2543,7 +2543,7 @@ fun {r : ℕ} (S : PL.N2.Ex.Src r) (c : Fin r × Bool) ↦ S.k0 + S.H' + 10 * S.
 Uses: [`PL.N2.Ex.Src`](#def-pl-n2-ex-src).
 
 <a id="def-pl-n2-ex-src-host"></a>
-**`PL.N2.Ex.Src.host`** (line 229). THE LARGE HOST for `N_* = N`.
+**`PL.N2.Ex.Src.host`** (line 235). THE LARGE HOST for `N_* = N`.
 
 ```lean
 def PL.N2.Ex.Src.host : {r : ℕ} → (S : PL.N2.Ex.Src r) → (N : ℕ) → S.L + 10 ≤ N → PL.N2.Ex.Host r :=
@@ -3219,7 +3219,7 @@ fun (N f : ℕ) ↦
 Uses: [`PL.N2.Ex.Fr`](#def-pl-n2-ex-fr).
 
 <a id="def-pl-n2-ex-qd"></a>
-**`PL.N2.Ex.qd`** (line 29). `α (x - p)(x - q) + β (z - p')(z - q') + c` at the cell `(x, z)`.
+**`PL.N2.Ex.qd`** (line 35). `α (x - p)(x - q) + β (z - p')(z - q') + c` at the cell `(x, z)`.
 
 ```lean
 def PL.N2.Ex.qd : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3229,7 +3229,7 @@ fun (α p q β p' q' c : ℝ) ↦ PL.N2.Ex.af α (-(α * (p + q))) β (-(β * (p
 Uses: [`PL.N2.Ex.af`](#def-pl-n2-ex-af), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cd"></a>
-**`PL.N2.Ex.cD`** (line 35). The caps with the names `D`, `D'`, `X`, `X'`, `E`, `L₁`, `L₂`, `L₃` in [MF, Table "caps with integer zeros"].
+**`PL.N2.Ex.cD`** (line 41). The caps with the names `D`, `D'`, `X`, `X'`, `E`, `L₁`, `L₂`, `L₃` in [MF, Table "caps with integer zeros"].
 
 ```lean
 def PL.N2.Ex.cD : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3239,7 +3239,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd (1 / 2) (↑i) (↑i + 1) 1 (↑j) (↑j) (-1)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cd-prime"></a>
-**`PL.N2.Ex.cD'`** (line 38). The frame cap `D'` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cD'`** (line 44). The frame cap `D'` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cD' : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3249,7 +3249,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd 1 (↑i) (↑i) (1 / 2) (↑j) (↑j + 1) (-1)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cx"></a>
-**`PL.N2.Ex.cX`** (line 40). The frame cap `X` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cX`** (line 46). The frame cap `X` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cX : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3259,7 +3259,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd (1 / 3) (↑i) (↑i) 1 (↑j) (↑j) (-4 / 3)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cx-prime"></a>
-**`PL.N2.Ex.cX'`** (line 42). The frame cap `X'` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cX'`** (line 48). The frame cap `X'` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cX' : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3269,7 +3269,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd 1 (↑i) (↑i) (1 / 3) (↑j) (↑j) (-4 / 3)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-ce"></a>
-**`PL.N2.Ex.cE`** (line 44). The frame cap `E` of a column `x` between its neighbours `l` and `r` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cE`** (line 50). The frame cap `E` of a column `x` between its neighbours `l` and `r` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cE : ℝ → ℝ → ℝ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3279,7 +3279,7 @@ fun (l x r : ℝ) (j : ℤ) ↦ PL.N2.Ex.qd (1 / ((x - l) * (r - x))) l r (1 / 2
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cl1"></a>
-**`PL.N2.Ex.cL1`** (line 46). The frame cap `L₁` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cL1`** (line 52). The frame cap `L₁` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cL1 : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3289,7 +3289,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd 15 (↑i) (↑i) 1 (↑j) (↑j) (-64)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cl2"></a>
-**`PL.N2.Ex.cL2`** (line 48). The frame cap `L₂` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cL2`** (line 54). The frame cap `L₂` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cL2 : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3299,7 +3299,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd 15 (↑i) (↑i) 4 (↑j) (↑j) (-256)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-cl3"></a>
-**`PL.N2.Ex.cL3`** (line 50). The frame cap `L₃` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
+**`PL.N2.Ex.cL3`** (line 56). The frame cap `L₃` as an affine function on the pair of planes; at the cell `(x, z)` its value is given by `qd`.
 
 ```lean
 def PL.N2.Ex.cL3 : ℤ → ℤ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3309,7 +3309,7 @@ fun (i j : ℤ) ↦ PL.N2.Ex.qd 1 (↑i) (↑i) 15 (↑j) (↑j) (-64)
 Uses: [`PL.N2.Ex.qd`](#def-pl-n2-ex-qd), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-fr"></a>
-**`PL.N2.Ex.Fr`** (line 52). The names of the frame caps: the seven types of Table `tab:frame`.
+**`PL.N2.Ex.Fr`** (line 58). The names of the frame caps: the seven types of Table `tab:frame`.
 
 ```lean
 inductive PL.N2.Ex.Fr : ℕ → ℕ → Type
@@ -3325,7 +3325,7 @@ PL.N2.Ex.Fr.l : {N f : ℕ} → Fin 3 → PL.N2.Ex.Fr N f
 ```
 
 <a id="def-pl-n2-ex-instfintypefr"></a>
-**`PL.N2.Ex.instFintypeFr`** (line 62). The set of the names of the frame caps is finite.
+**`PL.N2.Ex.instFintypeFr`** (line 68). The set of the names of the frame caps is finite.
 
 ```lean
 @[instance_reducible] def PL.N2.Ex.instFintypeFr : {N f : ℕ} → Fintype (PL.N2.Ex.Fr N f) :=
@@ -3339,7 +3339,7 @@ fun {N f : ℕ} ↦
 Uses: [`PL.N2.Ex.Fr.proxyTypeEquiv`](#def-pl-n2-ex-fr-proxytypeequiv), [`PL.N2.Ex.Fr`](#def-pl-n2-ex-fr).
 
 <a id="def-pl-n2-ex-nn"></a>
-**`PL.N2.Ex.nn`** (line 64). The numbers `n(z)` and `m(x)`, the second one as a function of the code `⌊x⌋ + ⌈x⌉` of `x`.
+**`PL.N2.Ex.nn`** (line 70). The numbers `n(z)` and `m(x)`, the second one as a function of the code `⌊x⌋ + ⌈x⌉` of `x`.
 
 ```lean
 def PL.N2.Ex.nn : ℕ → ℤ → ℤ :=
@@ -3347,7 +3347,7 @@ fun (N : ℕ) (z : ℤ) ↦ if ↑N + 57 ≤ z ∧ z ≤ ↑N + 97 then ↑N + 6
 ```
 
 <a id="def-pl-n2-ex-mm"></a>
-**`PL.N2.Ex.mm`** (line 67). The number `m(x)`, as a function of the code of `x`: `N + 60` if the code is from `2(N - 3)` to `2(N + 37)`, and `N` in the other cases.
+**`PL.N2.Ex.mm`** (line 73). The number `m(x)`, as a function of the code of `x`: `N + 60` if the code is from `2(N - 3)` to `2(N + 37)`, and `N` in the other cases.
 
 ```lean
 def PL.N2.Ex.mm : ℕ → ℤ → ℤ :=
@@ -3355,7 +3355,7 @@ fun (N : ℕ) (e : ℤ) ↦ if 2 * (↑N - 3) ≤ e ∧ e ≤ 2 * (↑N + 37) th
 ```
 
 <a id="def-pl-n2-ex-fcap"></a>
-**`PL.N2.Ex.fcap`** (line 81). The frame cap `k`, for the columns `x 0 < x 1 < ...` with the codes `C 0, C 1, ...`; `N = N₁ = M₁`.
+**`PL.N2.Ex.fcap`** (line 87). The frame cap `k`, for the columns `x 0 < x 1 < ...` with the codes `C 0, C 1, ...`; `N = N₁ = M₁`.
 
 ```lean
 def PL.N2.Ex.fcap : {N f : ℕ} → (ℕ → ℝ) → (ℕ → ℤ) → PL.N2.Ex.Fr N f → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3378,7 +3378,7 @@ Uses: [`PL.N2.Ex.cL1`](#def-pl-n2-ex-cl1), [`PL.N2.Ex.cL3`](#def-pl-n2-ex-cl3), 
 ### File `Library/NamelessSpaces/FactLattice.lean`
 
 <a id="def-pl-n2-ex-af"></a>
-**`PL.N2.Ex.af`** (line 37). The affine function `a X + b x + c Z + d z + e` on the plane pair with the coordinates `(x, X), (z, Z)`.
+**`PL.N2.Ex.af`** (line 43). The affine function `a X + b x + c Z + d z + e` on the plane pair with the coordinates `(x, X), (z, Z)`.
 
 ```lean
 def PL.N2.Ex.af : ℝ → ℝ → ℝ → ℝ → ℝ → PL.N2.Ex.Pl →ᵃ[ℝ] ℝ :=
@@ -3395,7 +3395,7 @@ Uses: [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 ### File `Library/NamelessSpaces/FiveSteps.lean`
 
 <a id="def-pl-n2-ex-large"></a>
-**`PL.N2.Ex.Large`** (line 21). THE POLYTOPE `P` with its `|G|` large hosts `g`, `g ∈ G` (the host at `g v₀`), `d = r + 4`: the vertex `u` of the host `g` has the name `lg (g, u)`, `act` is the map `s` of the paper, and (eq:own): each facet of `P` that contains a side or a cube form of a large host is a facet `q_k = 0` of this host, that is the facet of a vertex `q` of `Q`; the facet of a vertex `q` of `Q` at which a side or a cube form is 0 is a facet of `P`; the number of the other facets of `P` is bounded by `b`.
+**`PL.N2.Ex.Large`** (line 27). THE POLYTOPE `P` with its `|G|` large hosts `g`, `g ∈ G` (the host at `g v₀`), `d = r + 4`: the vertex `u` of the host `g` has the name `lg (g, u)`, `act` is the map `s` of the paper, and (eq:own): each facet of `P` that contains a side or a cube form of a large host is a facet `q_k = 0` of this host, that is the facet of a vertex `q` of `Q`; the facet of a vertex `q` of `Q` at which a side or a cube form is 0 is a facet of `P`; the number of the other facets of `P` is bounded by `b`.
 
 ```lean
 structure PL.N2.Ex.Large {r : ℕ} (H : PL.N2.Ex.Host r) (G W : Type) [Group G] (P : W → Fin (r + 4) → ℝ) (b : ℕ) : Type
@@ -3441,7 +3441,7 @@ constructor:
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.N2.Ex.Host.cubeU`](#def-pl-n2-ex-host-cubeu), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.N2.Ex.Host.Ex`](#def-pl-n2-ex-host-ex), [`PL.N2.Ex.Host.sideU`](#def-pl-n2-ex-host-sideu), [`PL.N2.Ex.Host.fn`](#def-pl-n2-ex-host-fn), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u), [`PL.N2.Ex.Host.zer`](#def-pl-n2-ex-host-zer).
 
 <a id="def-pl-n2-ex-large-fq"></a>
-**`PL.N2.Ex.Large.Fq`** (line 41). The facet of the host `g` at the vertex `q` of `Q`.
+**`PL.N2.Ex.Large.Fq`** (line 47). The facet of the host `g` at the vertex `q` of `Q`.
 
 ```lean
 def PL.N2.Ex.Large.Fq : {r : ℕ} →
@@ -3457,7 +3457,7 @@ fun {r : ℕ} {G W : Type} [Group G] {H : PL.N2.Ex.Host r} {P : W → Fin (r + 4
 Uses: [`PL.N2.Ex.Large`](#def-pl-n2-ex-large), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u), [`PL.N2.Ex.Host.zer`](#def-pl-n2-ex-host-zer).
 
 <a id="def-pl-n2-ex-large-side"></a>
-**`PL.N2.Ex.Large.Side`** (line 44). The sides and the cube forms of all large hosts.
+**`PL.N2.Ex.Large.Side`** (line 50). The sides and the cube forms of all large hosts.
 
 ```lean
 def PL.N2.Ex.Large.Side : {r : ℕ} →
@@ -3472,7 +3472,7 @@ fun {r : ℕ} {G W : Type} [Group G] {H : PL.N2.Ex.Host r} {P : W → Fin (r + 4
 Uses: [`PL.N2.Ex.Large`](#def-pl-n2-ex-large), [`PL.N2.Ex.Host.sideU`](#def-pl-n2-ex-host-sideu), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-large-cube"></a>
-**`PL.N2.Ex.Large.Cube`** (line 47). The vertex `w` of the polytope is a cube form of one of the large hosts.
+**`PL.N2.Ex.Large.Cube`** (line 53). The vertex `w` of the polytope is a cube form of one of the large hosts.
 
 ```lean
 def PL.N2.Ex.Large.Cube : {r : ℕ} →
@@ -3487,7 +3487,7 @@ fun {r : ℕ} {G W : Type} [Group G] {H : PL.N2.Ex.Host r} {P : W → Fin (r + 4
 Uses: [`PL.N2.Ex.Host.cubeU`](#def-pl-n2-ex-host-cubeu), [`PL.N2.Ex.Large`](#def-pl-n2-ex-large), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-large-keeps"></a>
-**`PL.N2.Ex.Large.Keeps`** (line 537). `α'` maps the sides of `A` of the host at `v₀` to themselves, in their cyclic order up to a rotation or a reflection, and the sides of `B` in the same way, and the set of the cube forms of this host to itself.
+**`PL.N2.Ex.Large.Keeps`** (line 543). `α'` maps the sides of `A` of the host at `v₀` to themselves, in their cyclic order up to a rotation or a reflection, and the sides of `B` in the same way, and the set of the cube forms of this host to itself.
 
 ```lean
 structure PL.N2.Ex.Large.Keeps {r : ℕ} {G W : Type} [Group G] {H : PL.N2.Ex.Host r} {P : W → Fin (r + 4) → ℝ} {b : ℕ}
@@ -3524,7 +3524,7 @@ Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host.U`](#def-pl-n
 ### File `Library/NamelessSpaces/FixedFlag.lean`
 
 <a id="def-pl-n2-flag-completeflag"></a>
-**`PL.N2.Flag.CompleteFlag`** (line 21). A complete flag of the `d`-polytope `v`: faces `F 0 ⊂ F 1 ⊂ ... ⊂ F (d-1)`, none of them empty and none of them the whole polytope.
+**`PL.N2.Flag.CompleteFlag`** (line 27). A complete flag of the `d`-polytope `v`: faces `F 0 ⊂ F 1 ⊂ ... ⊂ F (d-1)`, none of them empty and none of them the whole polytope.
 
 ```lean
 structure PL.N2.Flag.CompleteFlag {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (F : Fin d → Set V) : Prop
@@ -3545,7 +3545,7 @@ Uses: [`PU6.IsFace`](#def-pu6-isface).
 ### File `Library/NamelessSpaces/GlueDatB.lean`
 
 <a id="def-pl-n2-gl-au"></a>
-**`PL.N2.Gl.Au`** (line 61). The vertices outside `V₀`.
+**`PL.N2.Gl.Au`** (line 67). The vertices outside `V₀`.
 
 ```lean
 @[reducible] def PL.N2.Gl.Au : {V : Type} → Set V → Type :=
@@ -3553,7 +3553,7 @@ fun {V : Type} (V0 : Set V) ↦ { a : V // a ∉ V0 }
 ```
 
 <a id="def-pl-n2-gl-fa"></a>
-**`PL.N2.Gl.Fa`** (line 70). The names of the facets.
+**`PL.N2.Gl.Fa`** (line 76). The names of the facets.
 
 ```lean
 @[reducible] def PL.N2.Gl.Fa : {m n : ℕ} → {V : Type} → {S : Set (Fin n → ℝ)} → (↑S → V → Fin (m + 1) → ℝ) → Type :=
@@ -3565,7 +3565,7 @@ Uses: [`PL.N2.Fc`](#def-pl-n2-fc).
 ### File `Library/NamelessSpaces/Glueown.lean`
 
 <a id="def-pl-n2-gl-datx"></a>
-**`PL.N2.Gl.DatX`** (line 64). ALL CHOICES: the names `V₀ = G × Q`; the names `P` of the facet forms and of the cuts, and those (`I v`) of the forms at a corner; the cuts `D` of the paper; their vectors `A y p`, `B y v` in `R^(d+1)`; the polytope `K_y` with the vertices outside `V₀` and the vertices of the `P_v`; the region `U_v`; the hosts, in the strong sense: from the construction of the companion paper, one shape for all numbers `N₁, M₁`.
+**`PL.N2.Gl.DatX`** (line 70). ALL CHOICES: the names `V₀ = G × Q`; the names `P` of the facet forms and of the cuts, and those (`I v`) of the forms at a corner; the cuts `D` of the paper; their vectors `A y p`, `B y v` in `R^(d+1)`; the polytope `K_y` with the vertices outside `V₀` and the vertices of the `P_v`; the region `U_v`; the hosts, in the strong sense: from the construction of the companion paper, one shape for all numbers `N₁, M₁`.
 
 ```lean
 structure PL.N2.Gl.DatX {m n : ℕ} {G V : Type} [Group G] [Fintype G] [MulAction G V] [Fintype V]
@@ -3669,7 +3669,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.St.xK`](#def-pl-n2-st-xk), 
 ### File `Library/NamelessSpaces/GroupCarrier.lean`
 
 <a id="def-pl-n1-edge0"></a>
-**`PL.N1.Edge0`** (line 29). An edge of the graph Γ_0 of the polytope with the vertices X: a face with two vertices, both in V0.
+**`PL.N1.Edge0`** (line 35). An edge of the graph Γ_0 of the polytope with the vertices X: a face with two vertices, both in V0.
 
 ```lean
 def PL.N1.Edge0 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → V → V → Prop :=
@@ -3679,7 +3679,7 @@ fun {V : Type} {d : ℕ} (X : V → Fin d → ℝ) (V0 : Set V) (a b : V) ↦ a 
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pl-n1-forms0"></a>
-**`PL.N1.Forms0`** (line 32). The forms of the facets that contain a and a vertex in V0.
+**`PL.N1.Forms0`** (line 38). The forms of the facets that contain a and a vertex in V0.
 
 ```lean
 def PL.N1.Forms0 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → V → Set (Module.Dual ℝ (PT4Fin.Eh d)) :=
@@ -3692,7 +3692,7 @@ fun {V : Type} {d : ℕ} (X : V → Fin d → ℝ) (V0 : Set V) (a : V) ↦
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pl-n1-gcarrier"></a>
-**`PL.N1.GCarrier`** (line 36). A G-CARRIER over the set S.
+**`PL.N1.GCarrier`** (line 42). A G-CARRIER over the set S.
 
 ```lean
 structure PL.N1.GCarrier {G : Type} [Group G] {d : ℕ} (ρ : G →* PT4.Abs.Ed d ≃ₗᵢ[ℝ] PT4.Abs.Ed d) {ν : Type}
@@ -3750,7 +3750,7 @@ Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Abs.Ed`](#def-pt4-abs-ed), 
 ### File `Library/NamelessSpaces/HostOwn.lean`
 
 <a id="def-pt4-fdm-w-big-fservedo"></a>
-**`PT4.Fdm.W.Big.FServedO`** (line 39). `FServedS` WITH ONE MORE CLAUSE: SOURCE. the facets of the host given by -h_v and by p in I_v belong to points at which all sides and all cube forms are positive.
+**`PT4.Fdm.W.Big.FServedO`** (line 45). `FServedS` WITH ONE MORE CLAUSE: SOURCE. the facets of the host given by -h_v and by p in I_v belong to points at which all sides and all cube forms are positive.
 
 ```lean
 def PT4.Fdm.W.Big.FServedO : {r : ℕ} →
@@ -3783,7 +3783,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`
 ### File `Library/NamelessSpaces/HostStrong.lean`
 
 <a id="def-pt4-fdm-w-big-hosts"></a>
-**`PT4.Fdm.W.Big.Hosts`** (line 41). THE VECTORS x y u ARE VERTEX VECTORS OF HOSTS for the family of stars (h y; p y): (H1) the x y u are the vertex vectors of the cone over a polytope whose facets are given by -h y, the p y e and further forms f y σ, with one table Z for all y, and they are regular in y; (H2) the f y σ are non-negative on {h y = 0, p y e ≥ 0}, and a vertex on h y = 0 is known from its facets p y e; (H3) the lock: the facets f σ alone force the vectors to be those of one y, up to a linear bijection and positive factors, and the coordinates of y are in the field of the vectors.
+**`PT4.Fdm.W.Big.Hosts`** (line 47). THE VECTORS x y u ARE VERTEX VECTORS OF HOSTS for the family of stars (h y; p y): (H1) the x y u are the vertex vectors of the cone over a polytope whose facets are given by -h y, the p y e and further forms f y σ, with one table Z for all y, and they are regular in y; (H2) the f y σ are non-negative on {h y = 0, p y e ≥ 0}, and a vertex on h y = 0 is known from its facets p y e; (H3) the lock: the facets f σ alone force the vectors to be those of one y, up to a linear bijection and positive factors, and the coordinates of y are in the field of the vectors.
 
 ```lean
 def PT4.Fdm.W.Big.Hosts : {m : ℕ} →
@@ -3815,7 +3815,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I U : Type} [Finty
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-pt4-fdm-w-big-regmap"></a>
-**`PT4.Fdm.W.Big.RegMap`** (line 51). A family of linear maps with regular coefficients.
+**`PT4.Fdm.W.Big.RegMap`** (line 57). A family of linear maps with regular coefficients.
 
 ```lean
 def PT4.Fdm.W.Big.RegMap : {r : ℕ} →
@@ -3832,7 +3832,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`
 ### File `Library/NamelessSpaces/NamelessIntro.lean`
 
 <a id="def-pl-n1-clsact"></a>
-**`PL.N1.clsAct`** (line 30). The action of Aut(P) on the classes: (σ w)_(σ a) = w_a.
+**`PL.N1.clsAct`** (line 36). The action of Aut(P) on the classes: (σ w)_(σ a) = w_a.
 
 ```lean
 @[instance_reducible] def PL.N1.clsAct : {V : Type} →
@@ -3845,7 +3845,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.Cor.rn`](#def-pt4-cor-rn), [`PT4.Grp.combAut`](#def-pt4-grp-combaut), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid), [`PT4.G.Cls`](#def-pt4-g-cls).
 
 <a id="def-pl-n1-tmrel"></a>
-**`PL.N1.TmRel`** (line 104). T_m: m copies of [0,1) with the points 0 identified, with the quotient topology.
+**`PL.N1.TmRel`** (line 110). T_m: m copies of [0,1) with the points 0 identified, with the quotient topology.
 
 ```lean
 def PL.N1.TmRel : (m : ℕ) → Fin m × ↑(Set.Ico 0 1) → Fin m × ↑(Set.Ico 0 1) → Prop :=
@@ -3853,7 +3853,7 @@ fun (m : ℕ) (p q : Fin m × ↑(Set.Ico 0 1)) ↦ p = q ∨ ↑p.2 = 0 ∧ ↑
 ```
 
 <a id="def-pl-n1-tm"></a>
-**`PL.N1.Tm`** (line 107). `T_m`, the star with `m` legs: `m` copies of a half-open interval with their end points identified, with the quotient topology.
+**`PL.N1.Tm`** (line 113). `T_m`, the star with `m` legs: `m` copies of a half-open interval with their end points identified, with the quotient topology.
 
 ```lean
 @[reducible] def PL.N1.Tm : ℕ → Type :=
@@ -3863,7 +3863,7 @@ fun (m : ℕ) ↦ Quot (PL.N1.TmRel m)
 Uses: [`PL.N1.TmRel`](#def-pl-n1-tmrel).
 
 <a id="def-pl-n1-realizes"></a>
-**`PL.N1.Realizes`** (line 288). A finite group of isometries, its action on S and the clauses (i), (ii) of Theorem D for the polytope v, the isomorphism s, the homeomorphism Θ and the realizations W.
+**`PL.N1.Realizes`** (line 294). A finite group of isometries, its action on S and the clauses (i), (ii) of Theorem D for the polytope v, the isomorphism s, the homeomorphism Θ and the realizations W.
 
 ```lean
 structure PL.N1.Realizes {G : Type} [Group G] {d : ℕ} (ρ : G →* PT4.Abs.Ed d ≃ₗᵢ[ℝ] PT4.Abs.Ed d) {S : Type}
@@ -3887,7 +3887,7 @@ constructor:
 Uses: [`PT4.Grp.combAut`](#def-pt4-grp-combaut), [`PT4.Abs.Ed`](#def-pt4-abs-ed), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PL.N1.clsAct`](#def-pl-n1-clsact), [`PT4.G.instTopologicalSpaceReal`](#def-pt4-g-insttopologicalspacereal), [`PT4.Syd.pE`](#def-pt4-syd-pe), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pl-n1-isaffinereflection"></a>
-**`PL.N1.IsAffineReflection`** (line 399). An affine map T ≠ 1 with T T = 1 that fixes each point of a hyperplane.
+**`PL.N1.IsAffineReflection`** (line 405). An affine map T ≠ 1 with T T = 1 that fixes each point of a hyperplane.
 
 ```lean
 def PL.N1.IsAffineReflection : {d : ℕ} → ((Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) → Prop :=
@@ -3900,7 +3900,7 @@ fun {d : ℕ} (T : (Fin d → ℝ) →ᵃ[ℝ] Fin d → ℝ) ↦
 ### File `Library/NamelessSpaces/NeedNoref.lean`
 
 <a id="def-pl-n2-noref-flipi"></a>
-**`PL.N2.NoRef.flipI`** (line 242). The change of the sign of the coordinate `i` as an isometry.
+**`PL.N2.NoRef.flipI`** (line 248). The change of the sign of the coordinate `i` as an isometry.
 
 ```lean
 def PL.N2.NoRef.flipI : {d : ℕ} → Fin d → PT4.Abs.Ed d ≃ₗᵢ[ℝ] PT4.Abs.Ed d :=
@@ -3912,7 +3912,7 @@ fun {d : ℕ} (i : Fin d) ↦
 Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed).
 
 <a id="def-pl-n2-noref-groupfacesnoref"></a>
-**`PL.N2.NoRef.GroupFacesNoRef`** (line 285). Theorem D in the dimension `d` WITHOUT the condition (1.1): the `PT4.Gf.GroupFaces d`, word for word, with the hypothesis `NoFix ρ S` deleted.
+**`PL.N2.NoRef.GroupFacesNoRef`** (line 291). Theorem D in the dimension `d` WITHOUT the condition (1.1): the `PT4.Gf.GroupFaces d`, word for word, with the hypothesis `NoFix ρ S` deleted.
 
 ```lean
 def PL.N2.NoRef.GroupFacesNoRef : ℕ → Prop :=
@@ -3957,7 +3957,7 @@ Uses: [`PT4.Grp.combAut`](#def-pt4-grp-combaut), [`PT4.Equi.BasicMap`](#def-pt4-
 ### File `Library/NamelessSpaces/SetupExists.lean`
 
 <a id="def-pl-n2-isom"></a>
-**`PL.N2.isoM`** (line 53). The matrices as isometries of the Euclidean space.
+**`PL.N2.isoM`** (line 59). The matrices as isometries of the Euclidean space.
 
 ```lean
 def PL.N2.isoM : {m : ℕ} →
@@ -3980,7 +3980,7 @@ Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed), [`PT4.Syd.pE`](#def-pt4-syd-pe).
 ### File `Library/NamelessSpaces/StarOwn.lean`
 
 <a id="def-pl-n2-st-fservedx"></a>
-**`PL.N2.St.FServedX`** (line 40). Hosts in the strong sense, for families of stars in `ℝ^m`, `m = r + 5`.
+**`PL.N2.St.FServedX`** (line 46). Hosts in the strong sense, for families of stars in `ℝ^m`, `m = r + 5`.
 
 ```lean
 def PL.N2.St.FServedX : {m : ℕ} →
@@ -4012,7 +4012,7 @@ fun {r : ℕ} {H : PL.N2.Ex.Host r} (x : H.U) ↦
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-pl"></a>
-**`PL.N2.Ex.Pl`** (line 42). The plane pair `ℝ² × ℝ²` and `ℝ² × ℝ² × ℝ^r`.
+**`PL.N2.Ex.Pl`** (line 48). The plane pair `ℝ² × ℝ²` and `ℝ² × ℝ² × ℝ^r`.
 
 ```lean
 @[reducible] def PL.N2.Ex.Pl : Type :=
@@ -4020,7 +4020,7 @@ Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-
 ```
 
 <a id="def-pl-n2-ex-pt"></a>
-**`PL.N2.Ex.Pt`** (line 45). The space `ℝ² × ℝ² × ℝ^r`.
+**`PL.N2.Ex.Pt`** (line 51). The space `ℝ² × ℝ² × ℝ^r`.
 
 ```lean
 @[reducible] def PL.N2.Ex.Pt : ℕ → Type :=
@@ -4030,7 +4030,7 @@ fun (r : ℕ) ↦ PL.N2.Ex.Pl × (Fin r → ℝ)
 Uses: [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl).
 
 <a id="def-pl-n2-ex-host"></a>
-**`PL.N2.Ex.Host`** (line 47). The data of a large host (Section "The large hosts"): `N = N_* = N₁ = M₁`; the columns `xs`, in their order: the integers `0..N+100` and `f ≥ 1` non-integers less than `N - 5`; the rows `0..N+100`;.
+**`PL.N2.Ex.Host`** (line 53). The data of a large host (Section "The large hosts"): `N = N_* = N₁ = M₁`; the columns `xs`, in their order: the integers `0..N+100` and `f ≥ 1` non-integers less than `N - 5`; the rows `0..N+100`;.
 
 ```lean
 structure PL.N2.Ex.Host (r : ℕ) : Type 1
@@ -4061,7 +4061,7 @@ constructor:
 Uses: [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt).
 
 <a id="def-pl-n2-ex-host-na"></a>
-**`PL.N2.Ex.Host.nA`** (line 73). The numbers of the columns and of the rows.
+**`PL.N2.Ex.Host.nA`** (line 79). The numbers of the columns and of the rows.
 
 ```lean
 @[reducible] def PL.N2.Ex.Host.nA : {r : ℕ} → PL.N2.Ex.Host r → ℕ :=
@@ -4071,7 +4071,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦ H.N + 101 + H.f
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host).
 
 <a id="def-pl-n2-ex-host-nb"></a>
-**`PL.N2.Ex.Host.nB`** (line 76). The number `N + 101` of the rows of the host.
+**`PL.N2.Ex.Host.nB`** (line 82). The number `N + 101` of the rows of the host.
 
 ```lean
 @[reducible] def PL.N2.Ex.Host.nB : {r : ℕ} → PL.N2.Ex.Host r → ℕ :=
@@ -4081,7 +4081,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦ H.N + 101
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host).
 
 <a id="def-pl-n2-ex-host-zs"></a>
-**`PL.N2.Ex.Host.zs`** (line 78). The rows.
+**`PL.N2.Ex.Host.zs`** (line 84). The rows.
 
 ```lean
 def PL.N2.Ex.Host.zs : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nB → ℝ :=
@@ -4091,7 +4091,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (j : Fin H.nB) ↦ ↑↑j
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb).
 
 <a id="def-pl-n2-ex-host-u"></a>
-**`PL.N2.Ex.Host.U`** (line 81). The names of the vertices of the host: the sides of `A`, the sides of `B`, the cube forms `s_i` (`true`) and `1 - s_i` (`false`), the caps.
+**`PL.N2.Ex.Host.U`** (line 87). The names of the vertices of the host: the sides of `A`, the sides of `B`, the cube forms `s_i` (`true`) and `1 - s_i` (`false`), the caps.
 
 ```lean
 inductive PL.N2.Ex.Host.U : {r : ℕ} → PL.N2.Ex.Host r → Type
@@ -4107,7 +4107,7 @@ PL.N2.Ex.Host.U.u : {r : ℕ} → {H : PL.N2.Ex.Host r} → H.Ku → H.U
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb).
 
 <a id="def-pl-n2-ex-host-fn"></a>
-**`PL.N2.Ex.Host.fn`** (line 89). The vertices of the host as functions on `ℝ² × ℝ² × ℝ^r`.
+**`PL.N2.Ex.Host.fn`** (line 95). The vertices of the host as functions on `ℝ² × ℝ² × ℝ^r`.
 
 ```lean
 def PL.N2.Ex.Host.fn : {r : ℕ} → (H : PL.N2.Ex.Host r) → H.U → PL.N2.Ex.Pt r → ℝ :=
@@ -4124,7 +4124,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : H.U) (x_1 : PL.N2.Ex.Pt r) ↦
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.sd`](#def-pl-n2-ex-sd), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.zs`](#def-pl-n2-ex-host-zs), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-host-q"></a>
-**`PL.N2.Ex.Host.Q`** (line 98). The polytope `Q = {q ∈ A × B × [0,1]^r : all caps are ≥ 0 at q}`.
+**`PL.N2.Ex.Host.Q`** (line 104). The polytope `Q = {q ∈ A × B × [0,1]^r : all caps are ≥ 0 at q}`.
 
 ```lean
 def PL.N2.Ex.Host.Q : {r : ℕ} → PL.N2.Ex.Host r → Set (PL.N2.Ex.Pt r) :=
@@ -4134,7 +4134,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦ {q : PL.N2.Ex.Pt r | ∀ (u : H.U), 0 �
 Uses: [`PL.N2.Ex.Host.fn`](#def-pl-n2-ex-host-fn), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-host-ex"></a>
-**`PL.N2.Ex.Host.Ex`** (line 101). The vertices of `Q`.
+**`PL.N2.Ex.Host.Ex`** (line 107). The vertices of `Q`.
 
 ```lean
 def PL.N2.Ex.Host.Ex : {r : ℕ} → PL.N2.Ex.Host r → Set (PL.N2.Ex.Pt r) :=
@@ -4144,7 +4144,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦ Set.extremePoints ℝ H.Q
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.Q`](#def-pl-n2-ex-host-q), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt).
 
 <a id="def-pl-n2-ex-host-q-prime"></a>
-**`PL.N2.Ex.Host.Q'`** (line 104). The polytope `{p ∈ A × B : all frame caps and arithmetic caps are ≥ 0}` and its vertices.
+**`PL.N2.Ex.Host.Q'`** (line 110). The polytope `{p ∈ A × B : all frame caps and arithmetic caps are ≥ 0}` and its vertices.
 
 ```lean
 def PL.N2.Ex.Host.Q' : {r : ℕ} → PL.N2.Ex.Host r → Set PL.N2.Ex.Pl :=
@@ -4157,7 +4157,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.sd`](#def-pl-n2-ex-sd), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.zs`](#def-pl-n2-ex-host-zs).
 
 <a id="def-pl-n2-ex-host-ex-prime"></a>
-**`PL.N2.Ex.Host.Ex'`** (line 107). The vertices of the polytope `Q'`.
+**`PL.N2.Ex.Host.Ex'`** (line 113). The vertices of the polytope `Q'`.
 
 ```lean
 def PL.N2.Ex.Host.Ex' : {r : ℕ} → PL.N2.Ex.Host r → Set PL.N2.Ex.Pl :=
@@ -4167,7 +4167,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) ↦ Set.extremePoints ℝ H.Q'
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Host.Q'`](#def-pl-n2-ex-host-q-prime).
 
 <a id="def-pl-n2-ex-host-zer"></a>
-**`PL.N2.Ex.Host.zer`** (line 109). The facet of the host that belongs to the vertex `q` of `Q`: the vertices of the host that are 0 at `q`.
+**`PL.N2.Ex.Host.zer`** (line 115). The facet of the host that belongs to the vertex `q` of `Q`: the vertices of the host that are 0 at `q`.
 
 ```lean
 def PL.N2.Ex.Host.zer : {r : ℕ} → (H : PL.N2.Ex.Host r) → PL.N2.Ex.Pt r → Set H.U :=
@@ -4177,7 +4177,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (q : PL.N2.Ex.Pt r) ↦ {u : H.U | H.fn u q 
 Uses: [`PL.N2.Ex.Host.fn`](#def-pl-n2-ex-host-fn), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-host-cell"></a>
-**`PL.N2.Ex.Host.cell`** (line 112). The cell `(x, z)` as a point, and the point of the cell at the level `J`.
+**`PL.N2.Ex.Host.cell`** (line 118). The cell `(x, z)` as a point, and the point of the cell at the level `J`.
 
 ```lean
 def PL.N2.Ex.Host.cell : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → PL.N2.Ex.Pl :=
@@ -4187,7 +4187,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : Fin H.nA) (z : Fin H.nB) ↦ (PL.N2.Ex.
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.vt`](#def-pl-n2-ex-vt), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.zs`](#def-pl-n2-ex-host-zs).
 
 <a id="def-pl-n2-ex-host-pt"></a>
-**`PL.N2.Ex.Host.pt`** (line 115). The point of the cell `(x, z)` at the level `J`: the cube coordinate `i` is `1` for `i` in `J` and `0` for the others.
+**`PL.N2.Ex.Host.pt`** (line 121). The point of the cell `(x, z)` at the level `J`: the cube coordinate `i` is `1` for `i` in `J` and `0` for the others.
 
 ```lean
 def PL.N2.Ex.Host.pt : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → Finset (Fin r) → PL.N2.Ex.Pt r :=
@@ -4198,7 +4198,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : Fin H.nA) (z : Fin H.nB) (J : Finset (F
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host.cell`](#def-pl-n2-ex-host-cell), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb).
 
 <a id="def-pl-n2-ex-host-valid"></a>
-**`PL.N2.Ex.Host.valid`** (line 117). `((x, z), J)` is valid.
+**`PL.N2.Ex.Host.valid`** (line 123). `((x, z), J)` is valid.
 
 ```lean
 def PL.N2.Ex.Host.valid : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → Finset (Fin r) → Prop :=
@@ -4208,7 +4208,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : Fin H.nA) (z : Fin H.nB) (J : Finset (F
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host.pt`](#def-pl-n2-ex-host-pt), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.Q`](#def-pl-n2-ex-host-q), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb).
 
 <a id="def-pl-n2-ex-host-emp"></a>
-**`PL.N2.Ex.Host.emp`** (line 120). The cell is empty.
+**`PL.N2.Ex.Host.emp`** (line 126). The cell is empty.
 
 ```lean
 def PL.N2.Ex.Host.emp : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → Prop :=
@@ -4218,7 +4218,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : Fin H.nA) (z : Fin H.nB) ↦ ∀ (J : F
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.valid`](#def-pl-n2-ex-host-valid), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb).
 
 <a id="def-pl-n2-ex-host-ea"></a>
-**`PL.N2.Ex.Host.EA`** (line 123). `p` is inside the edge (side `i` of `A`) × (row `z`), or (column `x`) × (side `j` of `B`).
+**`PL.N2.Ex.Host.EA`** (line 129). `p` is inside the edge (side `i` of `A`) × (row `z`), or (column `x`) × (side `j` of `B`).
 
 ```lean
 def PL.N2.Ex.Host.EA : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → PL.N2.Ex.Pl → Prop :=
@@ -4229,7 +4229,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (i : Fin H.nA) (z : Fin H.nB) (p : PL.N2.Ex.
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.vt`](#def-pl-n2-ex-vt), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.zs`](#def-pl-n2-ex-host-zs).
 
 <a id="def-pl-n2-ex-host-eb"></a>
-**`PL.N2.Ex.Host.EB`** (line 126). The point `p` is inside the edge (column `x`) × (side `j` of `B`).
+**`PL.N2.Ex.Host.EB`** (line 132). The point `p` is inside the edge (column `x`) × (side `j` of `B`).
 
 ```lean
 def PL.N2.Ex.Host.EB : {r : ℕ} → (H : PL.N2.Ex.Host r) → Fin H.nA → Fin H.nB → PL.N2.Ex.Pl → Prop :=
@@ -4240,7 +4240,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : Fin H.nA) (j : Fin H.nB) (p : PL.N2.Ex.
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.vt`](#def-pl-n2-ex-vt), [`PL.N2.Ex.Pl`](#def-pl-n2-ex-pl), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.zs`](#def-pl-n2-ex-host-zs).
 
 <a id="def-pl-n2-ex-host-sideu"></a>
-**`PL.N2.Ex.Host.sideU`** (line 128). The vertex is a side, a cube form.
+**`PL.N2.Ex.Host.sideU`** (line 134). The vertex is a side, a cube form.
 
 ```lean
 def PL.N2.Ex.Host.sideU : {r : ℕ} → (H : PL.N2.Ex.Host r) → H.U → Prop :=
@@ -4254,7 +4254,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : H.U) ↦
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-host-cubeu"></a>
-**`PL.N2.Ex.Host.cubeU`** (line 134). The vertex name of the host is a cube form.
+**`PL.N2.Ex.Host.cubeU`** (line 140). The vertex name of the host is a cube form.
 
 ```lean
 def PL.N2.Ex.Host.cubeU : {r : ℕ} → (H : PL.N2.Ex.Host r) → H.U → Prop :=
@@ -4267,7 +4267,7 @@ fun {r : ℕ} (H : PL.N2.Ex.Host r) (x : H.U) ↦
 Uses: [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u).
 
 <a id="def-pl-n2-ex-host-facts"></a>
-**`PL.N2.Ex.Host.Facts`** (line 138). THE FACTS of Lemma `lem:facts` that the five steps use, with `b` as the bound of all "bounded numbers", and `N_*` large compared with `b` and `2^r`.
+**`PL.N2.Ex.Host.Facts`** (line 144). THE FACTS of Lemma `lem:facts` that the five steps use, with `b` as the bound of all "bounded numbers", and `N_*` large compared with `b` and `2^r`.
 
 ```lean
 structure PL.N2.Ex.Host.Facts {r : ℕ} (H : PL.N2.Ex.Host r) (b : ℕ) : Prop
@@ -4344,7 +4344,7 @@ Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host.U`](#def-pl-n
 ### File `Library/NamelessSpaces/StepPoly.lean`
 
 <a id="def-pl-n2-ex-sd"></a>
-**`PL.N2.Ex.sd`** (line 34). A list `x` of `n` numbers; the sides of the polygon with the vertices `(x_i, x_i²)` are named by `i`: side `i` joins the vertices `i` and `i + 1`, and the last one joins the last and the first vertex.
+**`PL.N2.Ex.sd`** (line 40). A list `x` of `n` numbers; the sides of the polygon with the vertices `(x_i, x_i²)` are named by `i`: side `i` joins the vertices `i` and `i + 1`, and the last one joins the last and the first vertex.
 
 ```lean
 def PL.N2.Ex.sd : {n : ℕ} → [NeZero n] → (Fin n → ℝ) → Fin n → ℝ × ℝ → ℝ :=
@@ -4353,7 +4353,7 @@ fun {n : ℕ} [NeZero n] (x : Fin n → ℝ) (i : Fin n) (p : ℝ × ℝ) ↦
 ```
 
 <a id="def-pl-n2-ex-vt"></a>
-**`PL.N2.Ex.vt`** (line 39). The vertex number `k`.
+**`PL.N2.Ex.vt`** (line 45). The vertex number `k`.
 
 ```lean
 def PL.N2.Ex.vt : {n : ℕ} → (Fin n → ℝ) → Fin n → ℝ × ℝ :=
@@ -4361,7 +4361,7 @@ fun {n : ℕ} (x : Fin n → ℝ) (k : Fin n) ↦ (x k, x k ^ 2)
 ```
 
 <a id="def-pl-n2-ex-pg"></a>
-**`PL.N2.Ex.Pg`** (line 42). The polygon.
+**`PL.N2.Ex.Pg`** (line 48). The polygon.
 
 ```lean
 def PL.N2.Ex.Pg : {n : ℕ} → [NeZero n] → (Fin n → ℝ) → Set (ℝ × ℝ) :=
@@ -4373,7 +4373,7 @@ Uses: [`PL.N2.Ex.sd`](#def-pl-n2-ex-sd).
 ### File `Library/NamelessSpaces/StrongShape.lean`
 
 <a id="def-pt4-fdm-w-big-lkp"></a>
-**`PT4.Fdm.W.Big.lkP`** (line 50). The linking cap (x - m)² + (z - b₀)² - 4 + 3 s_j as a vector: the coefficients of 1, x, x², z, z² and of s.
+**`PT4.Fdm.W.Big.lkP`** (line 56). The linking cap (x - m)² + (z - b₀)² - 4 + 3 s_j as a vector: the coefficients of 1, x, x², z, z² and of s.
 
 ```lean
 def PT4.Fdm.W.Big.lkP : {r : ℕ} → ℝ → ℝ → Fin r → PT4.Dim.FF r :=
@@ -4383,7 +4383,7 @@ fun {r : ℕ} (m b0 : ℝ) (j : Fin r) ↦ (![m ^ 2 + b0 ^ 2 - 4, -2 * m, 1, -2 
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-pt4-fdm-w-big-shape"></a>
-**`PT4.Fdm.W.Big.Shape`** (line 53). THE DATA OF THE SHAPE of the hosts of a family over S: the numbers k₀, b₀, H', L; the names `Λ` of the columns that are not integers, with the places `pl` and the columns `ξ`; the caps `C` of the arithmetic, functions of (x, X, z, Z); s), among them the linking caps `lk` (two for each i).
+**`PT4.Fdm.W.Big.Shape`** (line 59). THE DATA OF THE SHAPE of the hosts of a family over S: the numbers k₀, b₀, H', L; the names `Λ` of the columns that are not integers, with the places `pl` and the columns `ξ`; the caps `C` of the arithmetic, functions of (x, X, z, Z); s), among them the linking caps `lk` (two for each i).
 
 ```lean
 structure PT4.Fdm.W.Big.Shape (r : ℕ) (S KU : Type) : Type 1
@@ -4411,7 +4411,7 @@ constructor:
 Uses: [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-fdm-w-big-shape-h"></a>
-**`PT4.Fdm.W.Big.Shape.H`** (line 75). The half width of the window: H = H' + 20 r + 20.
+**`PT4.Fdm.W.Big.Shape.H`** (line 81). The half width of the window: H = H' + 20 r + 20.
 
 ```lean
 def PT4.Fdm.W.Big.Shape.H : {r : ℕ} → {S KU : Type} → PT4.Fdm.W.Big.Shape r S KU → ℕ :=
@@ -4421,7 +4421,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) ↦ D.H' + 20 * r +
 Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape).
 
 <a id="def-pt4-fdm-w-big-shape-n"></a>
-**`PT4.Fdm.W.Big.Shape.n`** (line 78). The number of the columns: the integers 0, …, N₁ + 100 and the names Λ.
+**`PT4.Fdm.W.Big.Shape.n`** (line 84). The number of the columns: the integers 0, …, N₁ + 100 and the names Λ.
 
 ```lean
 def PT4.Fdm.W.Big.Shape.n : {r : ℕ} → {S KU : Type} → PT4.Fdm.W.Big.Shape r S KU → ℕ → ℕ :=
@@ -4431,7 +4431,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) (N1 : ℕ) ↦ N1 +
 Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape).
 
 <a id="def-pt4-fdm-w-big-shape-cl"></a>
-**`PT4.Fdm.W.Big.Shape.cl`** (line 81). The columns in increasing order.
+**`PT4.Fdm.W.Big.Shape.cl`** (line 87). The columns in increasing order.
 
 ```lean
 def PT4.Fdm.W.Big.Shape.cl : {r : ℕ} → {S KU : Type} → PT4.Fdm.W.Big.Shape r S KU → ℕ → S → ℕ → ℝ :=
@@ -4442,7 +4442,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) (N1 : ℕ) (y : S) 
 Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Per.XF`](#def-pt4-per-xf).
 
 <a id="def-pt4-fdm-w-big-shape-cp"></a>
-**`PT4.Fdm.W.Big.Shape.Cp`** (line 84). The names of the caps that are functions of (x, X, z, Z): the caps of the arithmetic and the frame caps (Table A.3) for N₁, M₁.
+**`PT4.Fdm.W.Big.Shape.Cp`** (line 90). The names of the caps that are functions of (x, X, z, Z): the caps of the arithmetic and the frame caps (Table A.3) for N₁, M₁.
 
 ```lean
 @[reducible] def PT4.Fdm.W.Big.Shape.Cp : {r : ℕ} → {S KU : Type} → PT4.Fdm.W.Big.Shape r S KU → ℕ → ℕ → Type :=
@@ -4453,7 +4453,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) (N1 M1 : ℕ) ↦
 Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-fdm-w-big-shape-cap"></a>
-**`PT4.Fdm.W.Big.Shape.cap`** (line 87). These caps.
+**`PT4.Fdm.W.Big.Shape.cap`** (line 93). These caps.
 
 ```lean
 def PT4.Fdm.W.Big.Shape.cap : {r : ℕ} →
@@ -4465,7 +4465,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) (N1 M1 : ℕ) (y : 
 Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape), [`PT4.Cls.EE`](#def-pt4-cls-ee), [`PT4.Per.XF`](#def-pt4-per-xf), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Fdm.W.Big.Shape.Cp`](#def-pt4-fdm-w-big-shape-cp).
 
 <a id="def-pt4-fdm-w-big-shape-lst"></a>
-**`PT4.Fdm.W.Big.Shape.lst`** (line 90). THE LIST of the vertex vectors of the host for N₁, M₁:
+**`PT4.Fdm.W.Big.Shape.lst`** (line 96). THE LIST of the vertex vectors of the host for N₁, M₁:
 
 ```lean
 def PT4.Fdm.W.Big.Shape.lst : {r : ℕ} →
@@ -4481,7 +4481,7 @@ fun {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) (N1 M1 : ℕ) (y : 
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Dm.gbase`](#def-pt4-dm-gbase), [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape), [`PT4.Fdm.W.Big.Shape.n`](#def-pt4-fdm-w-big-shape-n), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PT4.Fdm.W.Big.Shape.cl`](#def-pt4-fdm-w-big-shape-cl), [`PT4.Fdm.W.Big.Shape.cap`](#def-pt4-fdm-w-big-shape-cap), [`PT4.Dim.Base.vec`](#def-pt4-dim-base-vec), [`PT4.Fdm.W.Big.Shape.Cp`](#def-pt4-fdm-w-big-shape-cp).
 
 <a id="def-pt4-fdm-w-big-shape-ok"></a>
-**`PT4.Fdm.W.Big.Shape.Ok`** (line 94). THE PROPERTIES OF THE SHAPE that the paper recalls from [MF, Appendix A].
+**`PT4.Fdm.W.Big.Shape.Ok`** (line 100). THE PROPERTIES OF THE SHAPE that the paper recalls from [MF, Appendix A].
 
 ```lean
 structure PT4.Fdm.W.Big.Shape.Ok {r : ℕ} {S KU : Type} (D : PT4.Fdm.W.Big.Shape r S KU) : Prop
@@ -4533,7 +4533,7 @@ Uses: [`PT4.Fdm.W.Big.Shape`](#def-pt4-fdm-w-big-shape), [`PT4.Dim.F5`](#def-pt4
 ### File `Library/NamelessSpaces/StrongWindow.lean`
 
 <a id="def-pt4-fdm-w-big-jn"></a>
-**`PT4.Fdm.W.Big.jn`** (line 38). The number j, 1 ≤ j ≤ 2 r, of a linking cap.
+**`PT4.Fdm.W.Big.jn`** (line 44). The number j, 1 ≤ j ≤ 2 r, of a linking cap.
 
 ```lean
 def PT4.Fdm.W.Big.jn : {r : ℕ} → Fin r × Bool → ℕ :=
@@ -4543,7 +4543,7 @@ fun {r : ℕ} (p : Fin r × Bool) ↦ 2 * ↑p.1 + if p.2 = true then 2 else 1
 ### File `Library/NamelessSpacesExact/BoundedModel.lean`
 
 <a id="def-pt4-cor-rn"></a>
-**`PT4.Cor.rn`** (line 133). The realization `σ w`: the realization `w` with the names changed by `σ`, so `(σ w)_(σ a) = w_a`.
+**`PT4.Cor.rn`** (line 139). The realization `σ w`: the realization `w` with the names changed by `σ`, so `(σ w)_(σ a) = w_a`.
 
 ```lean
 def PT4.Cor.rn : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → ↥(PT4.Grp.combAut v) → PT4.G.Real v → PT4.G.Real v :=
@@ -4556,7 +4556,7 @@ Uses: [`PT4.Grp.combAut`](#def-pt4-grp-combaut), [`PU6.IsCombIso`](#def-pu6-isco
 ### File `Library/NamelessSpacesExact/Main.lean`
 
 <a id="def-pt4-cor-sareal"></a>
-**`PT4.Cor.SaReal`** (line 38). Semialgebraic in the usual sense: a finite union of sets given by finitely many real polynomial equations and strict inequalities.
+**`PT4.Cor.SaReal`** (line 44). Semialgebraic in the usual sense: a finite union of sets given by finitely many real polynomial equations and strict inequalities.
 
 ```lean
 def PT4.Cor.SaReal : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -4570,7 +4570,7 @@ fun {ν : Type} (B : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-pt4-cor-opens"></a>
-**`PT4.Cor.OpenS`** (line 42). The open simplex on the finite set s of points.
+**`PT4.Cor.OpenS`** (line 48). The open simplex on the finite set s of points.
 
 ```lean
 def PT4.Cor.OpenS : {ν : Type} → Finset (ν → ℝ) → Set (ν → ℝ) :=
@@ -4579,7 +4579,7 @@ fun {ν : Type} (s : Finset (ν → ℝ)) ↦
 ```
 
 <a id="def-pt4-cor-lojasiewicz"></a>
-**`PT4.Cor.Lojasiewicz`** (line 45). THE CITED THEOREM (S.
+**`PT4.Cor.Lojasiewicz`** (line 51). THE CITED THEOREM (S.
 
 ```lean
 def PT4.Cor.Lojasiewicz : Prop :=
@@ -4609,7 +4609,7 @@ fun (x : PT4.Arith.Ix0) ↦
 Uses: [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-arith-pt"></a>
-**`PT4.Arith.pt`** (line 41). The point of the parabola with the parameter t.
+**`PT4.Arith.pt`** (line 47). The point of the parabola with the parameter t.
 
 ```lean
 def PT4.Arith.pt : ℝ → ℝ × ℝ :=
@@ -4617,7 +4617,7 @@ fun (t : ℝ) ↦ (t, t ^ 2)
 ```
 
 <a id="def-pt4-arith-ell"></a>
-**`PT4.Arith.Ell`** (line 44). An ellipse F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho.
+**`PT4.Arith.Ell`** (line 50). An ellipse F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho.
 
 ```lean
 structure PT4.Arith.Ell : Type
@@ -4633,7 +4633,7 @@ constructor:
 ```
 
 <a id="def-pt4-arith-ell-f"></a>
-**`PT4.Arith.Ell.F`** (line 48). Its equation.
+**`PT4.Arith.Ell.F`** (line 54). Its equation.
 
 ```lean
 def PT4.Arith.Ell.F : PT4.Arith.Ell → ℝ → ℝ → ℝ :=
@@ -4643,7 +4643,7 @@ fun (w : PT4.Arith.Ell) (x z : ℝ) ↦ w.la * (x - w.c) ^ 2 + w.mu * (z - w.d) 
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ell-vec"></a>
-**`PT4.Arith.Ell.vec`** (line 51). Its vector of coefficients of (1, x, x^2, z, z^2).
+**`PT4.Arith.Ell.vec`** (line 57). Its vector of coefficients of (1, x, x^2, z, z^2).
 
 ```lean
 def PT4.Arith.Ell.vec : PT4.Arith.Ell → Fin 5 → ℝ :=
@@ -4653,7 +4653,7 @@ fun (w : PT4.Arith.Ell) ↦ ![w.la * w.c ^ 2 + w.mu * w.d ^ 2 - w.rho, -2 * w.la
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-aff"></a>
-**`PT4.Arith.aff`** (line 54). An affine function on the plane.
+**`PT4.Arith.aff`** (line 60). An affine function on the plane.
 
 ```lean
 def PT4.Arith.aff : (Fin 3 → ℝ) → ℝ × ℝ → ℝ :=
@@ -4661,7 +4661,7 @@ fun (f : Fin 3 → ℝ) (p : ℝ × ℝ) ↦ f 0 + f 1 * p.1 + f 2 * p.2
 ```
 
 <a id="def-pt4-arith-cols"></a>
-**`PT4.Arith.Cols`** (line 57). The integers 0, .., N and the extra numbers X.
+**`PT4.Arith.Cols`** (line 63). The integers 0, .., N and the extra numbers X.
 
 ```lean
 def PT4.Arith.Cols : ℕ → Finset ℝ → Set ℝ :=
@@ -4669,7 +4669,7 @@ fun (N : ℕ) (X : Finset ℝ) ↦ {x : ℝ | x ∈ X ∨ ∃ k ≤ N, x = ↑k}
 ```
 
 <a id="def-pt4-arith-mm"></a>
-**`PT4.Arith.mm`** (line 78). Number of rows.
+**`PT4.Arith.mm`** (line 84). Number of rows.
 
 ```lean
 @[reducible] def PT4.Arith.mm : ℕ → ℕ :=
@@ -4677,7 +4677,7 @@ fun (M1 : ℕ) ↦ M1 + 100 + 1
 ```
 
 <a id="def-pt4-arith-colset"></a>
-**`PT4.Arith.colSet`** (line 81). The columns 0, .., N1+100 and X.
+**`PT4.Arith.colSet`** (line 87). The columns 0, .., N1+100 and X.
 
 ```lean
 def PT4.Arith.colSet : ℕ → Finset ℝ → Finset ℝ :=
@@ -4685,7 +4685,7 @@ fun (N1 : ℕ) (X : Finset ℝ) ↦ X ∪ Finset.image (fun (k : ℕ) ↦ ↑k) 
 ```
 
 <a id="def-pt4-arith-col"></a>
-**`PT4.Arith.col`** (line 84). Column number t, in the order of the real numbers.
+**`PT4.Arith.col`** (line 90). Column number t, in the order of the real numbers.
 
 ```lean
 def PT4.Arith.col : ℕ → Finset ℝ → ℕ → ℝ :=
@@ -4695,7 +4695,7 @@ fun (N1 : ℕ) (X : Finset ℝ) (t : ℕ) ↦ ((PT4.Arith.colSet N1 X).sort fun 
 Uses: [`PT4.Arith.colSet`](#def-pt4-arith-colset).
 
 <a id="def-pt4-arith-ix0"></a>
-**`PT4.Arith.Ix0`** (line 88). Names of the caps C0: rdom z s = domino cap number s in row z; rD j, rX j = the caps D'(.,j), X'(.,j); cdom t s = domino cap number s in column t; cD i, cX i = the caps D(i,.), X(i,.); three level caps.
+**`PT4.Arith.Ix0`** (line 94). Names of the caps C0: rdom z s = domino cap number s in row z; rD j, rX j = the caps D'(.,j), X'(.,j); cdom t s = domino cap number s in column t; cD i, cX i = the caps D(i,.), X(i,.); three level caps.
 
 ```lean
 inductive PT4.Arith.Ix0 : Type
@@ -4713,7 +4713,7 @@ PT4.Arith.Ix0.L3 : PT4.Arith.Ix0
 ```
 
 <a id="def-pt4-arith-ix0-ok"></a>
-**`PT4.Arith.Ix0.Ok`** (line 100). The ranges of the numbers (k = number of further columns).
+**`PT4.Arith.Ix0.Ok`** (line 106). The ranges of the numbers (k = number of further columns).
 
 ```lean
 def PT4.Arith.Ix0.Ok : ℕ → ℕ → ℕ → PT4.Arith.Ix0 → Prop :=
@@ -4731,7 +4731,7 @@ fun (N1 M1 k : ℕ) (x : PT4.Arith.Ix0) ↦
 Uses: [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-arith-pr"></a>
-**`PT4.Arith.PR`** (line 110). First column of the block that serves row z.
+**`PT4.Arith.PR`** (line 116). First column of the block that serves row z.
 
 ```lean
 def PT4.Arith.PR : ℕ → ℕ → ℕ → ℕ :=
@@ -4739,7 +4739,7 @@ fun (N1 M1 z : ℕ) ↦ if M1 + 57 ≤ z ∧ z ≤ M1 + 97 then N1 + 60 else N1
 ```
 
 <a id="def-pt4-arith-pc"></a>
-**`PT4.Arith.PC`** (line 113). First row of the block that serves a column with the number (or value) t; e = N1 + k for numbers, e = N1 for values.
+**`PT4.Arith.PC`** (line 119). First row of the block that serves a column with the number (or value) t; e = N1 + k for numbers, e = N1 for values.
 
 ```lean
 def PT4.Arith.PC : ℕ → ℕ → ℕ → ℕ :=
@@ -4747,7 +4747,7 @@ fun (e M1 t : ℕ) ↦ if e ≤ t + 3 ∧ t ≤ e + 37 then M1 + 60 else M1
 ```
 
 <a id="def-pt4-arith-ed"></a>
-**`PT4.Arith.eD`** (line 116). D(i,j): (x-i)(x-i-1)/2 + (z-j)^2 - 1.
+**`PT4.Arith.eD`** (line 122). D(i,j): (x-i)(x-i-1)/2 + (z-j)^2 - 1.
 
 ```lean
 def PT4.Arith.eD : ℝ → ℝ → PT4.Arith.Ell :=
@@ -4757,7 +4757,7 @@ fun (i j : ℝ) ↦ { la := 1 / 2, mu := 1, rho := 9 / 8, c := i + 1 / 2, d := j
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ed-prime"></a>
-**`PT4.Arith.eD'`** (line 119). D'(i,j): (x-i)^2 - 1 + (z-j)(z-j-1)/2.
+**`PT4.Arith.eD'`** (line 125). D'(i,j): (x-i)^2 - 1 + (z-j)(z-j-1)/2.
 
 ```lean
 def PT4.Arith.eD' : ℝ → ℝ → PT4.Arith.Ell :=
@@ -4767,7 +4767,7 @@ fun (i j : ℝ) ↦ { la := 1, mu := 1 / 2, rho := 9 / 8, c := i, d := j + 1 / 2
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ex"></a>
-**`PT4.Arith.eX`** (line 122). X(i,j): ((x-i)^2 - 1)/3 + (z-j)^2 - 1.
+**`PT4.Arith.eX`** (line 128). X(i,j): ((x-i)^2 - 1)/3 + (z-j)^2 - 1.
 
 ```lean
 def PT4.Arith.eX : ℝ → ℝ → PT4.Arith.Ell :=
@@ -4777,7 +4777,7 @@ fun (i j : ℝ) ↦ { la := 1 / 3, mu := 1, rho := 4 / 3, c := i, d := j }
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ex-prime"></a>
-**`PT4.Arith.eX'`** (line 125). X'(i,j): (x-i)^2 - 1 + ((z-j)^2 - 1)/3.
+**`PT4.Arith.eX'`** (line 131). X'(i,j): (x-i)^2 - 1 + ((z-j)^2 - 1)/3.
 
 ```lean
 def PT4.Arith.eX' : ℝ → ℝ → PT4.Arith.Ell :=
@@ -4787,7 +4787,7 @@ fun (i j : ℝ) ↦ { la := 1, mu := 1 / 3, rho := 4 / 3, c := i, d := j }
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ec"></a>
-**`PT4.Arith.eC`** (line 128). Domino cap in the column y with the neighbours x < y < x': (t-x)(t-x')/((y-x)(x'-y)) + (z-j)(z-j-1)/2.
+**`PT4.Arith.eC`** (line 134). Domino cap in the column y with the neighbours x < y < x': (t-x)(t-x')/((y-x)(x'-y)) + (z-j)(z-j-1)/2.
 
 ```lean
 def PT4.Arith.eC : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
@@ -4799,7 +4799,7 @@ fun (x y x' j : ℝ) ↦
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-cap0"></a>
-**`PT4.Arith.cap0`** (line 132). The caps C0.
+**`PT4.Arith.cap0`** (line 138). The caps C0.
 
 ```lean
 def PT4.Arith.cap0 : ℕ → ℕ → Finset ℝ → PT4.Arith.Ix0 → PT4.Arith.Ell :=
@@ -4821,7 +4821,7 @@ fun (N1 M1 : ℕ) (X : Finset ℝ) (x : PT4.Arith.Ix0) ↦
 Uses: [`PT4.Arith.PR`](#def-pt4-arith-pr), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.PC`](#def-pt4-arith-pc), [`PT4.Arith.eC`](#def-pt4-arith-ec), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime).
 
 <a id="def-pt4-arith-side"></a>
-**`PT4.Arith.side`** (line 171). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
+**`PT4.Arith.side`** (line 177). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
 
 ```lean
 def PT4.Arith.side : ℕ → (ℕ → ℝ) → ℕ → Fin 3 → ℝ :=
@@ -4832,7 +4832,7 @@ fun (n : ℕ) (f : ℕ → ℝ) (t : ℕ) ↦
 ### File `Library/NumberFields/Exist.lean`
 
 <a id="def-pt4-arith-tl"></a>
-**`PT4.Arith.TL`** (line 110). The form of a cell as a linear map.
+**`PT4.Arith.TL`** (line 116). The form of a cell as a linear map.
 
 ```lean
 def PT4.Arith.TL : ℝ × ℝ → ℝ × ℝ → Module.Dual ℝ (Fin 5 → ℝ) :=
@@ -4846,7 +4846,7 @@ Uses: [`PT4.Red.T`](#def-pt4-red-t).
 ### File `Library/NumberFields/Reduct.lean`
 
 <a id="def-pt4-red-t"></a>
-**`PT4.Red.T`** (line 561). The form of a cell in coordinates: x = [f,g], f = x0 + x1 p1 + x2 p2, g = x3 q1 + x4 q2.
+**`PT4.Red.T`** (line 567). The form of a cell in coordinates: x = [f,g], f = x0 + x1 p1 + x2 p2, g = x3 q1 + x4 q2.
 
 ```lean
 def PT4.Red.T : ℝ × ℝ → ℝ × ℝ → (Fin 5 → ℝ) → ℝ :=
@@ -4856,7 +4856,7 @@ fun (p q : ℝ × ℝ) (x : Fin 5 → ℝ) ↦ x 0 + p.1 * x 1 + p.2 * x 2 + q.1
 ### File `Library/PerClass/Core.lean`
 
 <a id="def-pt4-per-cv"></a>
-**`PT4.Per.cv`** (line 43). The column with the name τ: an integer or a further column.
+**`PT4.Per.cv`** (line 49). The column with the name τ: an integer or a further column.
 
 ```lean
 def PT4.Per.cv : {Λ : Type} → (Λ → ℝ) → ℕ ⊕ Λ → ℝ :=
@@ -4864,7 +4864,7 @@ fun {Λ : Type} (ξ : Λ → ℝ) ↦ Sum.elim (fun (m : ℕ) ↦ ↑m) ξ
 ```
 
 <a id="def-pt4-per-in"></a>
-**`PT4.Per.In`** (line 46). The names of the columns of the host.
+**`PT4.Per.In`** (line 52). The names of the columns of the host.
 
 ```lean
 def PT4.Per.In : {Λ : Type} → ℕ → ℕ ⊕ Λ → Prop :=
@@ -4872,7 +4872,7 @@ fun {Λ : Type} (N1 : ℕ) ↦ Sum.elim (fun (m : ℕ) ↦ m ≤ N1 + 100) fun (
 ```
 
 <a id="def-pt4-per-xf"></a>
-**`PT4.Per.XF`** (line 49). The set of the values of the further columns.
+**`PT4.Per.XF`** (line 55). The set of the values of the further columns.
 
 ```lean
 def PT4.Per.XF : {Λ : Type} → [Fintype Λ] → (Λ → ℝ) → Finset ℝ :=
@@ -4880,7 +4880,7 @@ fun {Λ : Type} [Fintype Λ] (ξ : Λ → ℝ) ↦ Finset.image ξ Finset.univ
 ```
 
 <a id="def-pt4-per-nxt"></a>
-**`PT4.Per.Nxt`** (line 65). Neighbouring columns.
+**`PT4.Per.Nxt`** (line 71). Neighbouring columns.
 
 ```lean
 def PT4.Per.Nxt : {Λ : Type} → ℕ → (Λ → ℝ) → ℕ ⊕ Λ → ℕ ⊕ Λ → Prop :=
@@ -4894,7 +4894,7 @@ fun {Λ : Type} (N1 : ℕ) (ξ : Λ → ℝ) (s t : ℕ ⊕ Λ) ↦
 Uses: [`PT4.Per.In`](#def-pt4-per-in), [`PT4.Per.cv`](#def-pt4-per-cv).
 
 <a id="def-pt4-per-cvx"></a>
-**`PT4.Per.Cvx`** (line 68). The points B are in convex position in the order of the columns: the line of two neighbours has all other points on one side.
+**`PT4.Per.Cvx`** (line 74). The points B are in convex position in the order of the columns: the line of two neighbours has all other points on one side.
 
 ```lean
 def PT4.Per.Cvx : {Λ : Type} → ℕ → (Λ → ℝ) → (ℕ ⊕ Λ → ℝ × ℝ) → Prop :=
@@ -4910,7 +4910,7 @@ fun {Λ : Type} (N1 : ℕ) (ξ : Λ → ℝ) (B : ℕ ⊕ Λ → ℝ × ℝ) ↦
 Uses: [`PT4.Per.Nxt`](#def-pt4-per-nxt), [`PT4.Per.In`](#def-pt4-per-in).
 
 <a id="def-pt4-per-capok"></a>
-**`PT4.Per.CapOK`** (line 72). The points B satisfy the conditions of the cap w: a form f + g is zero at the rim cells and is not constant 0 in a row.
+**`PT4.Per.CapOK`** (line 78). The points B satisfy the conditions of the cap w: a form f + g is zero at the rim cells and is not constant 0 in a row.
 
 ```lean
 def PT4.Per.CapOK : {Λ : Type} → ℕ → PT4.Arith.Ell → (Λ → ℝ) → (ℕ ⊕ Λ → ℝ × ℝ) → Prop :=
@@ -4924,7 +4924,7 @@ fun {Λ : Type} (M1 : ℕ) (w : PT4.Arith.Ell) (ξ : Λ → ℝ) (B : ℕ ⊕ Λ
 Uses: [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Arith.aff`](#def-pt4-arith-aff), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Per.cv`](#def-pt4-per-cv).
 
 <a id="def-pt4-per-names"></a>
-**`PT4.Per.Names`** (line 76). Names of further columns with places; the order does not depend on y.
+**`PT4.Per.Names`** (line 82). Names of further columns with places; the order does not depend on y.
 
 ```lean
 structure PT4.Per.Names {Λ Y : Type} (N1 : ℕ) (pl : Λ → ℕ) (ξ : Y → Λ → ℝ) : Prop
@@ -4943,7 +4943,7 @@ constructor:
 ```
 
 <a id="def-pt4-per-core"></a>
-**`PT4.Per.Core`** (line 84). The data of a family of hosts: the caps have the same cells below and at zero for all `y`; caps with neighbouring cells below zero are equal; and points in convex position that satisfy the conditions of the caps belong to one of the `y`.
+**`PT4.Per.Core`** (line 90). The data of a family of hosts: the caps have the same cells below and at zero for all `y`; caps with neighbouring cells below zero are equal; and points in convex position that satisfy the conditions of the caps belong to one of the `y`.
 
 ```lean
 structure PT4.Per.Core {Λ Y ι : Type} [Fintype Λ] (N1 M1 : ℕ) (pl : Λ → ℕ) (ξ : Y → Λ → ℝ) (C : Y → ι → PT4.Arith.Ell) :
@@ -4994,7 +4994,7 @@ Uses: [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Per.Names`](#def-pt4-per-names)
 ### File `Library/Polytopes/TwoMirrors.lean`
 
 <a id="def-pt4-w10-ren"></a>
-**`PT4.W10.ren`** (line 51). The realization w o s.
+**`PT4.W10.ren`** (line 57). The realization w o s.
 
 ```lean
 def PT4.W10.ren : {V : Type} →
@@ -5006,7 +5006,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {s : V ≃ V} (hs : PU6.IsCom
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-w10-act"></a>
-**`PT4.W10.act`** (line 60). The action on the classes.
+**`PT4.W10.act`** (line 66). The action on the classes.
 
 ```lean
 def PT4.W10.act : {V : Type} →
@@ -5020,7 +5020,7 @@ Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`
 ### File `Library/RestrictNoNames/Free.lean`
 
 <a id="def-pt4-g-insttopologicalspacecls0"></a>
-**`PT4.G.instTopologicalSpaceCls0`** (line 30). The topology of the space of the classes without names: the quotient topology.
+**`PT4.G.instTopologicalSpaceCls0`** (line 36). The topology of the space of the classes without names: the quotient topology.
 
 ```lean
 @[instance_reducible] def PT4.G.instTopologicalSpaceCls0 : {V : Type} →
@@ -5034,7 +5034,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.G.Cls0`](#def-pt4-g-cls0).
 
 <a id="def-pt4-g-cl0"></a>
-**`PT4.G.cl0`** (line 32). The class without names.
+**`PT4.G.cl0`** (line 38). The class without names.
 
 ```lean
 def PT4.G.cl0 : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → PT4.G.Cls0 v :=
@@ -5046,7 +5046,7 @@ Uses: [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.
 ### File `Library/Restriction/Defs.lean`
 
 <a id="def-pt4-g-real"></a>
-**`PT4.G.Real`** (line 79). The realizations, with the names V, of the type of v.
+**`PT4.G.Real`** (line 85). The realizations, with the names V, of the type of v.
 
 ```lean
 def PT4.G.Real : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -5057,7 +5057,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-insttopologicalspacereal"></a>
-**`PT4.G.instTopologicalSpaceReal`** (line 82). The topology of the space of the realizations: the subspace topology of the lists of points.
+**`PT4.G.instTopologicalSpaceReal`** (line 88). The topology of the space of the realizations: the subspace topology of the lists of points.
 
 ```lean
 @[instance_reducible] def PT4.G.instTopologicalSpaceReal : {V : Type} →
@@ -5071,7 +5071,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.G.Real`](#def-pt4-g-real).
 
 <a id="def-pt4-g-setoid"></a>
-**`PT4.G.setoid`** (line 121). Projectively equivalent with names.
+**`PT4.G.setoid`** (line 127). Projectively equivalent with names.
 
 ```lean
 def PT4.G.setoid : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
@@ -5082,7 +5082,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls"></a>
-**`PT4.G.Cls`** (line 126). M(v): the space of the projective classes with names, with the quotient topology.
+**`PT4.G.Cls`** (line 132). M(v): the space of the projective classes with names, with the quotient topology.
 
 ```lean
 def PT4.G.Cls : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -5092,7 +5092,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid v)
 Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid).
 
 <a id="def-pt4-g-insttopologicalspacecls"></a>
-**`PT4.G.instTopologicalSpaceCls`** (line 129). The topology of the space of the classes with names: the quotient topology.
+**`PT4.G.instTopologicalSpaceCls`** (line 135). The topology of the space of the classes with names: the quotient topology.
 
 ```lean
 @[instance_reducible] def PT4.G.instTopologicalSpaceCls : {V : Type} →
@@ -5106,7 +5106,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.G.Cls`](#def-pt4-g-cls).
 
 <a id="def-pt4-g-cl"></a>
-**`PT4.G.cl`** (line 131). The class of a realization.
+**`PT4.G.cl`** (line 137). The class of a realization.
 
 ```lean
 def PT4.G.cl : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → PT4.G.Cls v :=
@@ -5116,7 +5116,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) ↦ ⟦w�
 Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid), [`PT4.G.Cls`](#def-pt4-g-cls).
 
 <a id="def-pt4-g-setoid0"></a>
-**`PT4.G.setoid0`** (line 134). Projectively equivalent by any bijection of the vertices.
+**`PT4.G.setoid0`** (line 140). Projectively equivalent by any bijection of the vertices.
 
 ```lean
 def PT4.G.setoid0 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
@@ -5127,7 +5127,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls0"></a>
-**`PT4.G.Cls0`** (line 139). M'(v): the classes with the names forgotten.
+**`PT4.G.Cls0`** (line 145). M'(v): the classes with the names forgotten.
 
 ```lean
 def PT4.G.Cls0 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -5137,7 +5137,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid0 v
 Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid0`](#def-pt4-g-setoid0).
 
 <a id="def-pt4-g-faceas"></a>
-**`PT4.G.FaceAs`** (line 180). The points w (e i) are the vertices of one face of w, and a projective map carries G to this face, vertex by vertex.
+**`PT4.G.FaceAs`** (line 186). The points w (e i) are the vertices of one face of w, and a projective map carries G to this face, vertex by vertex.
 
 ```lean
 def PT4.G.FaceAs : {I V : Type} → {r d : ℕ} → (I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → Prop :=
@@ -5151,7 +5151,7 @@ fun {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pt4-g-basic"></a>
-**`PT4.G.Basic`** (line 241). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
+**`PT4.G.Basic`** (line 247). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
 
 ```lean
 def PT4.G.Basic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -5161,7 +5161,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-pt4-g-reg"></a>
-**`PT4.G.Reg`** (line 245). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
+**`PT4.G.Reg`** (line 251). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
 
 ```lean
 def PT4.G.Reg : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
@@ -5171,7 +5171,7 @@ fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
 ```
 
 <a id="def-pt4-g-apart"></a>
-**`PT4.G.Apart`** (line 284). The marked faces have no common vertex.
+**`PT4.G.Apart`** (line 290). The marked faces have no common vertex.
 
 ```lean
 def PT4.G.Apart : {V J : Type} → {I : J → Type} → ((j : J) → I j → V) → Prop :=
@@ -5182,7 +5182,7 @@ fun {V J : Type} {I : J → Type} (e : (j : J) → I j → V) ↦
 ### File `Library/SemialgProj/Def.lean`
 
 <a id="def-pt4-sa-semialg"></a>
-**`PT4.Sa.SemiAlg`** (line 38). S is semialgebraic over ℚ: a finite union of basic sets.
+**`PT4.Sa.SemiAlg`** (line 44). S is semialgebraic over ℚ: a finite union of basic sets.
 
 ```lean
 def PT4.Sa.SemiAlg : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -5194,7 +5194,7 @@ Uses: [`PT4.G.Basic`](#def-pt4-g-basic).
 ### File `Library/SpacesWithoutNames/Main.lean`
 
 <a id="def-pt4-cor-cx"></a>
-**`PT4.Cor.Cx`** (line 33). A finite simplicial complex on the names ι.
+**`PT4.Cor.Cx`** (line 39). A finite simplicial complex on the names ι.
 
 ```lean
 def PT4.Cor.Cx : {ι : Type} → Set (Finset ι) → Prop :=
@@ -5202,7 +5202,7 @@ fun {ι : Type} (K : Set (Finset ι)) ↦ ∀ F ∈ K, F.Nonempty ∧ ∀ F' ⊆
 ```
 
 <a id="def-pt4-cor-sp"></a>
-**`PT4.Cor.Sp`** (line 37). The space of K.
+**`PT4.Cor.Sp`** (line 43). The space of K.
 
 ```lean
 def PT4.Cor.Sp : {ι : Type} → [Fintype ι] → Set (Finset ι) → Set (ι → ℝ) :=
@@ -5211,7 +5211,7 @@ fun {ι : Type} [Fintype ι] (K : Set (Finset ι)) ↦
 ```
 
 <a id="def-pt4-cor-ce"></a>
-**`PT4.Cor.cE`** (line 71). The equations: the sum is 1, and the product over each set outside K is 0.
+**`PT4.Cor.cE`** (line 77). The equations: the sum is 1, and the product over each set outside K is 0.
 
 ```lean
 def PT4.Cor.cE : {ι : Type} → [Fintype ι] → Set (Finset ι) → Finset (MvPolynomial ι ℚ) :=
@@ -5221,7 +5221,7 @@ fun {ι : Type} [Fintype ι] (K : Set (Finset ι)) ↦
 ```
 
 <a id="def-pt4-cor-cg"></a>
-**`PT4.Cor.cg`** (line 74). The n weak inequalities.
+**`PT4.Cor.cg`** (line 80). The n weak inequalities.
 
 ```lean
 def PT4.Cor.cg : {ι : Type} → [Fintype ι] → (n : ℕ) → Fin n → MvPolynomial ι ℚ :=
@@ -5230,7 +5230,7 @@ fun {ι : Type} [Fintype ι] (n : ℕ) (j : Fin n) ↦
 ```
 
 <a id="def-pt4-cor-cp"></a>
-**`PT4.Cor.cP`** (line 78). The strict inequality.
+**`PT4.Cor.cP`** (line 84). The strict inequality.
 
 ```lean
 def PT4.Cor.cP : {ι : Type} → [Fintype ι] → Set (Finset ι) → Set (Finset ι) → Finset (MvPolynomial ι ℚ) :=
@@ -5240,7 +5240,7 @@ fun {ι : Type} [Fintype ι] (K L : Set (Finset ι)) ↦ {∑ F : Finset ι with
 ### File `Library/SpacesWithoutNames/WeakInequalities.lean`
 
 <a id="def-pt4-cor-sg"></a>
-**`PT4.Cor.sg`** (line 33). The signs as diagonal matrices.
+**`PT4.Cor.sg`** (line 39). The signs as diagonal matrices.
 
 ```lean
 def PT4.Cor.sg : (n : ℕ) → (Fin n → ℤˣ) →* PT4.Abs.Ed n ≃ₗᵢ[ℝ] PT4.Abs.Ed n :=
@@ -5258,7 +5258,7 @@ fun (n : ℕ) ↦
 Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed).
 
 <a id="def-pt4-cor-sol"></a>
-**`PT4.Cor.Sol`** (line 90). The solutions of equations, k weak inequalities and strict inequalities over Q.
+**`PT4.Cor.Sol`** (line 96). The solutions of equations, k weak inequalities and strict inequalities over Q.
 
 ```lean
 def PT4.Cor.Sol : {ν : Type} →
@@ -5272,7 +5272,7 @@ fun {ν : Type} {k : ℕ} (E : Finset (MvPolynomial ν ℚ)) (g : Fin k → MvPo
 ### File `Library/SymmetryExactAnyDim/Frame.lean`
 
 <a id="def-pt4-syd-sh"></a>
-**`PT4.Syd.sh`** (line 42). The group on the corners.
+**`PT4.Syd.sh`** (line 48). The group on the corners.
 
 ```lean
 def PT4.Syd.sh : {G Q : Type} → [Group G] → G → G × Q → G × Q :=
@@ -5282,7 +5282,7 @@ fun {G Q : Type} [Group G] (g : G) (v : G × Q) ↦ (g * v.1, v.2)
 ### File `Library/SymmetryExactAnyDim/RigidClause.lean`
 
 <a id="def-pt4-syd-cv"></a>
-**`PT4.Syd.cv`** (line 51). The vectors of a configuration.
+**`PT4.Syd.cv`** (line 57). The vectors of a configuration.
 
 ```lean
 def PT4.Syd.cv : {m : ℕ} →
@@ -5297,7 +5297,7 @@ fun {m : ℕ} {K U A W : Type} (x : K → U → PT4.Dm.EV m) (y : A → K) (M : 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-syd-cf"></a>
-**`PT4.Syd.Cf`** (line 54). A configuration of copies of hosts and further vectors.
+**`PT4.Syd.Cf`** (line 60). A configuration of copies of hosts and further vectors.
 
 ```lean
 structure PT4.Syd.Cf {m : ℕ} {K U S A W : Type} (x : K → U → PT4.Dm.EV m) (f : K → S → PT4.Dm.EV m) (y : A → K)
@@ -5324,7 +5324,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Syd.cv`](#def-pt4-syd-cv).
 
 <a id="def-pt4-syd-rigc"></a>
-**`PT4.Syd.RigC`** (line 59). A host is rigid beside at most k copies of its family and B further vectors.
+**`PT4.Syd.RigC`** (line 65). A host is rigid beside at most k copies of its family and B further vectors.
 
 ```lean
 def PT4.Syd.RigC : {m : ℕ} → {K U S : Type} → (K → U → PT4.Dm.EV m) → (K → S → PT4.Dm.EV m) → ℕ → ℕ → Prop :=
@@ -5344,7 +5344,7 @@ fun {m : ℕ} {K U S : Type} (x : K → U → PT4.Dm.EV m) (f : K → S → PT4.
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Syd.cv`](#def-pt4-syd-cv), [`PT4.Syd.Cf`](#def-pt4-syd-cf).
 
 <a id="def-pt4-syd-fservede"></a>
-**`PT4.Syd.FServedE`** (line 101). `FServedR` with one more property of the host.
+**`PT4.Syd.FServedE`** (line 107). `FServedR` with one more property of the host.
 
 ```lean
 def PT4.Syd.FServedE : {m : ℕ} →
@@ -5389,7 +5389,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (N : ℕ) {I : Type
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-pt4-syd-fservedg"></a>
-**`PT4.Syd.FServedG`** (line 113). The served family with the switch b for the clause RigC.
+**`PT4.Syd.FServedG`** (line 119). The served family with the switch b for the clause RigC.
 
 ```lean
 def PT4.Syd.FServedG : Prop →
@@ -5414,7 +5414,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT
 ### File `Library/SymmetryExactAnyDim/Statement.lean`
 
 <a id="def-pt4-syd-geo"></a>
-**`PT4.Syd.Geo`** (line 44). (d): realizations in all classes that the given isometries permute.
+**`PT4.Syd.Geo`** (line 50). (d): realizations in all classes that the given isometries permute.
 
 ```lean
 def PT4.Syd.Geo : {G : Type} →
@@ -5437,7 +5437,7 @@ Uses: [`PT4.Abs.Ed`](#def-pt4-abs-ed), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`
 ### File `Library/SymmetryNoMirror/Defs.lean`
 
 <a id="def-pt4-equi-basicmap"></a>
-**`PT4.Equi.BasicMap`** (line 42). (1.5): a continuous map f on S is basic if, with further continuous coordinates e, its graph is a basic set over Q.
+**`PT4.Equi.BasicMap`** (line 48). (1.5): a continuous map f on S is basic if, with further continuous coordinates e, its graph is a basic set over Q.
 
 ```lean
 def PT4.Equi.BasicMap : {ν μ : Type} → {S : Set (ν → ℝ)} → (↑S → μ → ℝ) → Prop :=
@@ -5452,7 +5452,7 @@ Uses: [`PT4.G.Basic`](#def-pt4-g-basic).
 ### File `Library/TwoPolygonsJoint/Defs.lean`
 
 <a id="def-pt4-jc-qpj"></a>
-**`PT4.Jc.QPJ`** (line 58). The names of the forms at a corner of dimension D + 1: at the axis ax a (the edge number a) the D other forms.
+**`PT4.Jc.QPJ`** (line 64). The names of the forms at a corner of dimension D + 1: at the axis ax a (the edge number a) the D other forms.
 
 ```lean
 structure PT4.Jc.QPJ {D : ℕ} {J : Type} (ax : J → Fin (D + 1)) (q : J → Fin D → Fin (D + 1)) : Prop
@@ -5467,7 +5467,7 @@ constructor:
 ```
 
 <a id="def-pt4-jc-edg"></a>
-**`PT4.Jc.Edg`** (line 77). The edge graph of the vertices in G, read from the table.
+**`PT4.Jc.Edg`** (line 83). The edge graph of the vertices in G, read from the table.
 
 ```lean
 def PT4.Jc.Edg : {A G Φ : Type} → (Φ → A ⊕ G → Prop) → G → G → Prop :=
@@ -5476,7 +5476,7 @@ fun {A G Φ : Type} (Z : Φ → A ⊕ G → Prop) (g g' : G) ↦
 ```
 
 <a id="def-pt4-jc-topfam"></a>
-**`PT4.Jc.TopFam`** (line 80). A family over S of (D+1)-polytopes with one table: x the vertices, l the facet forms; G is the set V_0 with (P1), (P2), (P3), A the other vertices.
+**`PT4.Jc.TopFam`** (line 86). A family over S of (D+1)-polytopes with one table: x the vertices, l the facet forms; G is the set V_0 with (P1), (P2), (P3), A the other vertices.
 
 ```lean
 structure PT4.Jc.TopFam {s : Type} {D : ℕ} (E H : Finset (MvPolynomial s ℚ)) {A G Φ : Type} [Fintype A] [Fintype G]
@@ -5514,7 +5514,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `Library/TwoPolygonsJoint/GlueNames.lean`
 
 <a id="def-pt4-jc-combj"></a>
-**`PT4.Jc.CombJ`** (line 46). The names.
+**`PT4.Jc.CombJ`** (line 52). The names.
 
 ```lean
 structure PT4.Jc.CombJ (D : ℕ) (G N L B : Type) (J : G → Type) : Type
@@ -5564,7 +5564,7 @@ constructor:
 Uses: [`PT4.Jc.QPJ`](#def-pt4-jc-qpj).
 
 <a id="def-pt4-jc-capj"></a>
-**`PT4.Jc.capJ`** (line 87). The cap of a corner.
+**`PT4.Jc.capJ`** (line 93). The cap of a corner.
 
 ```lean
 def PT4.Jc.capJ : {D : ℕ} →
@@ -5581,7 +5581,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jc.CombJ`](#def-pt4-jc-combj).
 ### File `NamelessShapes/AffineClasses.lean`
 
 <a id="def-namelessshapes-reflections-affeq"></a>
-**`NamelessShapes.Reflections.AffEq`** (line 72). Two realizations are affinely equivalent, with the names of the vertices.
+**`NamelessShapes.Reflections.AffEq`** (line 78). Two realizations are affinely equivalent, with the names of the vertices.
 
 ```lean
 def NamelessShapes.Reflections.AffEq : {V : Type} →
@@ -5594,7 +5594,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w w' : NamelessShapes.Challe
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-reflections-affinespace"></a>
-**`NamelessShapes.Reflections.AffineSpace`** (line 75). The space of the affine classes of realizations, with names.
+**`NamelessShapes.Reflections.AffineSpace`** (line 81). The space of the affine classes of realizations, with names.
 
 ```lean
 @[reducible] def NamelessShapes.Reflections.AffineSpace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -5606,7 +5606,7 @@ Uses: [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-chal
 ### File `NamelessShapes/AffineClassesAll.lean`
 
 <a id="def-namelessshapes-reflections-affinespace-sub0"></a>
-**`NamelessShapes.Reflections.AffineSpace₀`** (line 30). The space of the realizations modulo all affine maps, without names.
+**`NamelessShapes.Reflections.AffineSpace₀`** (line 36). The space of the realizations modulo all affine maps, without names.
 
 ```lean
 @[reducible] def NamelessShapes.Reflections.AffineSpace₀ : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -5619,7 +5619,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-reflections-pairorbits"></a>
-**`NamelessShapes.Reflections.PairOrbits`** (line 34). `(S × ℝ^d)/G` with the action `h (y, u) = (h y, ρ(h) u)` and the quotient topology.
+**`NamelessShapes.Reflections.PairOrbits`** (line 40). `(S × ℝ^d)/G` with the action `h (y, u) = (h y, ρ(h) u)` and the quotient topology.
 
 ```lean
 @[reducible] def NamelessShapes.Reflections.PairOrbits : {G : Type} →
@@ -5633,7 +5633,7 @@ Uses: [`NamelessShapes.Challenge.O`](VERIFY.md#def-namelessshapes-challenge-o).
 ### File `NamelessShapes/AutomorphismsFromSymmetries.lean`
 
 <a id="def-namelessshapes-remarks-hasoneswap"></a>
-**`NamelessShapes.Remarks.HasOneSwap`** (line 48). `P` is a `4`-polytope with more than `N` vertices, exactly two automorphisms `1` and `σ`, and the circle as its shape space with names.
+**`NamelessShapes.Remarks.HasOneSwap`** (line 54). `P` is a `4`-polytope with more than `N` vertices, exactly two automorphisms `1` and `σ`, and the circle as its shape space with names.
 
 ```lean
 def NamelessShapes.Remarks.HasOneSwap : ℕ → {V : Type} → [Fintype V] → (V → Fin 4 → ℝ) → Equiv.Perm V → Prop :=
@@ -5650,7 +5650,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/BasicMaps.lean`
 
 <a id="def-namelessshapes-remarks-positive"></a>
-**`NamelessShapes.Remarks.positive`** (line 48). The set `{y > 0}` of the real line.
+**`NamelessShapes.Remarks.positive`** (line 54). The set `{y > 0}` of the real line.
 
 ```lean
 def NamelessShapes.Remarks.positive : Set (Fin 1 → ℝ) :=
@@ -5658,7 +5658,7 @@ def NamelessShapes.Remarks.positive : Set (Fin 1 → ℝ) :=
 ```
 
 <a id="def-namelessshapes-remarks-actsbypolynomials"></a>
-**`NamelessShapes.Remarks.ActsByPolynomials`** (line 75). `G` acts on `S` by polynomial maps with rational coefficients.
+**`NamelessShapes.Remarks.ActsByPolynomials`** (line 81). `G` acts on `S` by polynomial maps with rational coefficients.
 
 ```lean
 def NamelessShapes.Remarks.ActsByPolynomials : (G : Type) →
@@ -5670,7 +5670,7 @@ fun (G : Type) [Group G] {ν : Type} (S : Set (ν → ℝ)) [MulAction G ↑S] �
 ### File `NamelessShapes/CarrierStars.lean`
 
 <a id="def-namelessshapes-carrierstars-allforms"></a>
-**`NamelessShapes.CarrierStars.AllForms`** (line 405). The names of all facet forms of `X_y` and of all cuts.
+**`NamelessShapes.CarrierStars.AllForms`** (line 411). The names of all facet forms of `X_y` and of all cuts.
 
 ```lean
 def NamelessShapes.CarrierStars.AllForms : {m n : ℕ} →
@@ -5691,7 +5691,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] {E0 H0 : Finset (MvPolyno
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.Eg`](#def-pl-n2-eg), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-namelessshapes-carrierstars-claimsab"></a>
-**`NamelessShapes.CarrierStars.ClaimsAB`** (line 428). **The claims (a) and (b) of Lemma 3.4** for the cuts `D` and the integer `ω`.
+**`NamelessShapes.CarrierStars.ClaimsAB`** (line 434). **The claims (a) and (b) of Lemma 3.4** for the cuts `D` and the integer `ω`.
 
 ```lean
 def NamelessShapes.CarrierStars.ClaimsAB : {m n : ℕ} →
@@ -5751,7 +5751,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](#def-pt4fin-isfa
 ### File `NamelessShapes/CircleExample.lean`
 
 <a id="def-namelessshapes-examples-circle"></a>
-**`NamelessShapes.Examples.circle`** (line 75). The unit circle `x² + z² = 1`; the point `y` has the coordinates `x = y 0` and `z = y 1`.
+**`NamelessShapes.Examples.circle`** (line 81). The unit circle `x² + z² = 1`; the point `y` has the coordinates `x = y 0` and `z = y 1`.
 
 ```lean
 def NamelessShapes.Examples.circle : Set (Fin 2 → ℝ) :=
@@ -5759,7 +5759,7 @@ def NamelessShapes.Examples.circle : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-namelessshapes-examples-upsidedown"></a>
-**`NamelessShapes.Examples.upsideDown`** (line 86). `(x, z) ↦ (x, -z)`.
+**`NamelessShapes.Examples.upsideDown`** (line 92). `(x, z) ↦ (x, -z)`.
 
 ```lean
 def NamelessShapes.Examples.upsideDown : ↑NamelessShapes.Examples.circle → ↑NamelessShapes.Examples.circle :=
@@ -5769,7 +5769,7 @@ fun (y : ↑NamelessShapes.Examples.circle) ↦ ⟨![↑y 0, -↑y 1], NamelessS
 Uses: [`NamelessShapes.Examples.circle`](#def-namelessshapes-examples-circle).
 
 <a id="def-namelessshapes-examples-antipode"></a>
-**`NamelessShapes.Examples.antipode`** (line 89). `(x, z) ↦ (-x, -z)`.
+**`NamelessShapes.Examples.antipode`** (line 95). `(x, z) ↦ (-x, -z)`.
 
 ```lean
 def NamelessShapes.Examples.antipode : ↑NamelessShapes.Examples.circle → ↑NamelessShapes.Examples.circle :=
@@ -5779,7 +5779,7 @@ fun (y : ↑NamelessShapes.Examples.circle) ↦ ⟨![-↑y 0, -↑y 1], Nameless
 Uses: [`NamelessShapes.Examples.circle`](#def-namelessshapes-examples-circle).
 
 <a id="def-namelessshapes-examples-endpoint"></a>
-**`NamelessShapes.Examples.endPoint`** (line 92). The points `(1, 0)` and `(-1, 0)`.
+**`NamelessShapes.Examples.endPoint`** (line 98). The points `(1, 0)` and `(-1, 0)`.
 
 ```lean
 def NamelessShapes.Examples.endPoint : ℤˣ → ↑NamelessShapes.Examples.circle :=
@@ -5791,7 +5791,7 @@ Uses: [`NamelessShapes.Examples.circle`](#def-namelessshapes-examples-circle).
 ### File `NamelessShapes/ClosedSurfaces.lean`
 
 <a id="def-namelessshapes-remarks-isclosedsurface"></a>
-**`NamelessShapes.Remarks.IsClosedSurface`** (line 35). A closed surface: a compact Hausdorff space, not empty, in which each point has an open neighbourhood homeomorphic to the plane.
+**`NamelessShapes.Remarks.IsClosedSurface`** (line 41). A closed surface: a compact Hausdorff space, not empty, in which each point has an open neighbourhood homeomorphic to the plane.
 
 ```lean
 structure NamelessShapes.Remarks.IsClosedSurface (X : Type) [TopologicalSpace X] : Prop
@@ -5810,7 +5810,7 @@ constructor:
 ```
 
 <a id="def-namelessshapes-remarks-surfacesaretriangulable"></a>
-**`NamelessShapes.Remarks.SurfacesAreTriangulable`** (line 42). The triangulation theorem for closed surfaces (Radó 1925): a closed surface is homeomorphic to `|K|` for a finite complex `K` of dimension at most `2`.
+**`NamelessShapes.Remarks.SurfacesAreTriangulable`** (line 48). The triangulation theorem for closed surfaces (Radó 1925): a closed surface is homeomorphic to `|K|` for a finite complex `K` of dimension at most `2`.
 
 ```lean
 def NamelessShapes.Remarks.SurfacesAreTriangulable : Prop :=
@@ -5826,7 +5826,7 @@ Uses: [`NamelessShapes.Challenge.IsComplex`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/CrossPolytopeOrCube.lean`
 
 <a id="def-namelessshapes-remarks-signedpermutationskeep"></a>
-**`NamelessShapes.Remarks.SignedPermutationsKeep`** (line 34). The set of the vertices of `w` is kept by all signed permutations of the coordinates.
+**`NamelessShapes.Remarks.SignedPermutationsKeep`** (line 40). The set of the vertices of `w` is kept by all signed permutations of the coordinates.
 
 ```lean
 def NamelessShapes.Remarks.SignedPermutationsKeep : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -5837,7 +5837,7 @@ fun {V : Type} {d : ℕ} (w : V → Fin d → ℝ) ↦
 ### File `NamelessShapes/CubeAndCrossPolytope.lean`
 
 <a id="def-namelessshapes-remarks-mirrormap"></a>
-**`NamelessShapes.Remarks.mirrorMap`** (line 34). The reflection in the coordinate hyperplane `x_i = 0`.
+**`NamelessShapes.Remarks.mirrorMap`** (line 40). The reflection in the coordinate hyperplane `x_i = 0`.
 
 ```lean
 def NamelessShapes.Remarks.mirrorMap : {d : ℕ} → Fin d → (Fin d → ℝ) →ₗ[ℝ] Fin d → ℝ :=
@@ -5847,7 +5847,7 @@ fun {d : ℕ} (i : Fin d) ↦ LinearMap.id - 2 • (LinearMap.proj i).smulRight 
 ### File `NamelessShapes/CutVectors.lean`
 
 <a id="def-namelessshapes-cutvectors-cutpolyhedron"></a>
-**`NamelessShapes.CutVectors.cutPolyhedron`** (line 29). The polyhedron `{z ≥ 0, ⟨a^r, z⟩ ≥ 1 for all r}`.
+**`NamelessShapes.CutVectors.cutPolyhedron`** (line 35). The polyhedron `{z ≥ 0, ⟨a^r, z⟩ ≥ 1 for all r}`.
 
 ```lean
 def NamelessShapes.CutVectors.cutPolyhedron : {D : ℕ} → {ι : Type} → (ι → Fin D → ℝ) → Set (Fin D → ℝ) :=
@@ -5856,7 +5856,7 @@ fun {D : ℕ} {ι : Type} (a : ι → Fin D → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-cutvectors-tight"></a>
-**`NamelessShapes.CutVectors.Tight`** (line 32). The inequality with the name `c` is an equality at `z`: `z_s = 0`, or `⟨a^r, z⟩ = 1`.
+**`NamelessShapes.CutVectors.Tight`** (line 38). The inequality with the name `c` is an equality at `z`: `z_s = 0`, or `⟨a^r, z⟩ = 1`.
 
 ```lean
 def NamelessShapes.CutVectors.Tight : {D : ℕ} → {ι : Type} → (ι → Fin D → ℝ) → (Fin D → ℝ) → Fin D ⊕ ι → Prop :=
@@ -5865,7 +5865,7 @@ fun {D : ℕ} {ι : Type} (a : ι → Fin D → ℝ) (z : Fin D → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-cutvectors-linearpart"></a>
-**`NamelessShapes.CutVectors.linearPart`** (line 35). The linear part of the inequality with the name `c`.
+**`NamelessShapes.CutVectors.linearPart`** (line 41). The linear part of the inequality with the name `c`.
 
 ```lean
 def NamelessShapes.CutVectors.linearPart : {D : ℕ} → {ι : Type} → (ι → Fin D → ℝ) → Fin D ⊕ ι → Fin D → ℝ :=
@@ -5873,7 +5873,7 @@ fun {D : ℕ} {ι : Type} (a : ι → Fin D → ℝ) ↦ Sum.elim (fun (s : Fin 
 ```
 
 <a id="def-namelessshapes-cutvectors-issimplelist"></a>
-**`NamelessShapes.CutVectors.IsSimpleList`** (line 38). The polyhedron is simple.
+**`NamelessShapes.CutVectors.IsSimpleList`** (line 44). The polyhedron is simple.
 
 ```lean
 def NamelessShapes.CutVectors.IsSimpleList : {D : ℕ} → {ι : Type} → (ι → Fin D → ℝ) → Prop :=
@@ -5885,7 +5885,7 @@ fun {D : ℕ} {ι : Type} (a : ι → Fin D → ℝ) ↦
 Uses: [`NamelessShapes.CutVectors.linearPart`](#def-namelessshapes-cutvectors-linearpart), [`NamelessShapes.CutVectors.Tight`](#def-namelessshapes-cutvectors-tight), [`NamelessShapes.CutVectors.cutPolyhedron`](#def-namelessshapes-cutvectors-cutpolyhedron).
 
 <a id="def-namelessshapes-cutvectors-allfacets"></a>
-**`NamelessShapes.CutVectors.AllFacets`** (line 41). Each of the `D + R` inequalities gives a facet.
+**`NamelessShapes.CutVectors.AllFacets`** (line 47). Each of the `D + R` inequalities gives a facet.
 
 ```lean
 def NamelessShapes.CutVectors.AllFacets : {D : ℕ} → {ι : Type} → (ι → Fin D → ℝ) → Prop :=
@@ -5900,7 +5900,7 @@ Uses: [`NamelessShapes.CutVectors.Tight`](#def-namelessshapes-cutvectors-tight),
 ### File `NamelessShapes/DefinitionTies.lean`
 
 <a id="def-namelessshapes-definitionties-line"></a>
-**`NamelessShapes.DefinitionTies.line`** (line 75). The real line, as a set of points with one coordinate.
+**`NamelessShapes.DefinitionTies.line`** (line 81). The real line, as a set of points with one coordinate.
 
 ```lean
 @[reducible] def NamelessShapes.DefinitionTies.line : Set (Fin 1 → ℝ) :=
@@ -5908,7 +5908,7 @@ Set.univ
 ```
 
 <a id="def-namelessshapes-definitionties-absmap"></a>
-**`NamelessShapes.DefinitionTies.absMap`** (line 78). The absolute value on the line.
+**`NamelessShapes.DefinitionTies.absMap`** (line 84). The absolute value on the line.
 
 ```lean
 def NamelessShapes.DefinitionTies.absMap : ↑NamelessShapes.DefinitionTies.line → Fin 1 → ℝ :=
@@ -5920,7 +5920,7 @@ Uses: [`NamelessShapes.DefinitionTies.line`](#def-namelessshapes-definitionties-
 ### File `NamelessShapes/ExampleInterval.lean`
 
 <a id="def-namelessshapes-examples-arc"></a>
-**`NamelessShapes.Examples.arc`** (line 39). The parabola arc `z² = x`, `x < 1`; the point `y` has the coordinates `x = y 0` and `z = y 1`.
+**`NamelessShapes.Examples.arc`** (line 45). The parabola arc `z² = x`, `x < 1`; the point `y` has the coordinates `x = y 0` and `z = y 1`.
 
 ```lean
 def NamelessShapes.Examples.arc : Set (Fin 2 → ℝ) :=
@@ -5928,7 +5928,7 @@ def NamelessShapes.Examples.arc : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-namelessshapes-examples-flip"></a>
-**`NamelessShapes.Examples.flip`** (line 42). The map `(x, z) ↦ (x, -z)` of the arc.
+**`NamelessShapes.Examples.flip`** (line 48). The map `(x, z) ↦ (x, -z)` of the arc.
 
 ```lean
 def NamelessShapes.Examples.flip : ↑NamelessShapes.Examples.arc → ↑NamelessShapes.Examples.arc :=
@@ -5938,7 +5938,7 @@ fun (y : ↑NamelessShapes.Examples.arc) ↦ ⟨![↑y 0, -↑y 1], NamelessShap
 Uses: [`NamelessShapes.Examples.arc`](#def-namelessshapes-examples-arc).
 
 <a id="def-namelessshapes-examples-vertexpoint"></a>
-**`NamelessShapes.Examples.vertexPoint`** (line 55). The point `(0, 0)` of the arc.
+**`NamelessShapes.Examples.vertexPoint`** (line 61). The point `(0, 0)` of the arc.
 
 ```lean
 def NamelessShapes.Examples.vertexPoint : ↑NamelessShapes.Examples.arc :=
@@ -5948,7 +5948,7 @@ def NamelessShapes.Examples.vertexPoint : ↑NamelessShapes.Examples.arc :=
 Uses: [`NamelessShapes.Examples.arc`](#def-namelessshapes-examples-arc).
 
 <a id="def-namelessshapes-examples-isintervalpolytope"></a>
-**`NamelessShapes.Examples.IsIntervalPolytope`** (line 187). The clauses of Example 7.1 about one `4`-polytope `v`: `σ` is its second automorphism, `Θ` and `Θ₀` are the homeomorphisms from its two shape spaces to the arc and to `[0,1)`, and `W y` is the chosen realization in the class `Θ⁻¹(y)`.
+**`NamelessShapes.Examples.IsIntervalPolytope`** (line 193). The clauses of Example 7.1 about one `4`-polytope `v`: `σ` is its second automorphism, `Θ` and `Θ₀` are the homeomorphisms from its two shape spaces to the arc and to `[0,1)`, and `W y` is the chosen realization in the class `Θ⁻¹(y)`.
 
 ```lean
 structure NamelessShapes.Examples.IsIntervalPolytope {V : Type} (v : V → Fin 4 → ℝ) (σ : Equiv.Perm V)
@@ -6022,7 +6022,7 @@ constructor:
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Examples.arc`](#def-namelessshapes-examples-arc), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Examples.flip`](#def-namelessshapes-examples-flip), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Examples.vertexPoint`](#def-namelessshapes-examples-vertexpoint), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-examples-example-7-1"></a>
-**`NamelessShapes.Examples.Example_7_1`** (line 210). **Example 7.1**, as a proposition.
+**`NamelessShapes.Examples.Example_7_1`** (line 216). **Example 7.1**, as a proposition.
 
 ```lean
 def NamelessShapes.Examples.Example_7_1 : Prop :=
@@ -6051,7 +6051,7 @@ Uses: [`NamelessShapes.Examples.IsIntervalPolytope`](#def-namelessshapes-example
 ### File `NamelessShapes/ExampleNotLocallyCompact.lean`
 
 <a id="def-namelessshapes-examples-trianglewithcorner"></a>
-**`NamelessShapes.Examples.triangleWithCorner`** (line 37). The open triangle with the corners `a`, `b`, `c`, together with the corner `a`.
+**`NamelessShapes.Examples.triangleWithCorner`** (line 43). The open triangle with the corners `a`, `b`, `c`, together with the corner `a`.
 
 ```lean
 def NamelessShapes.Examples.triangleWithCorner : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ) → Set (Fin 2 → ℝ) :=
@@ -6060,7 +6060,7 @@ fun (a b c : Fin 2 → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-examples-corner"></a>
-**`NamelessShapes.Examples.corner`** (line 95). The corner.
+**`NamelessShapes.Examples.corner`** (line 101). The corner.
 
 ```lean
 def NamelessShapes.Examples.corner : (a b c : Fin 2 → ℝ) → ↑(NamelessShapes.Examples.triangleWithCorner a b c) :=
@@ -6070,7 +6070,7 @@ fun (a b c : Fin 2 → ℝ) ↦ ⟨a, NamelessShapes.Examples.corner._proof_1 a 
 Uses: [`NamelessShapes.Examples.triangleWithCorner`](#def-namelessshapes-examples-trianglewithcorner).
 
 <a id="def-namelessshapes-examples-example-6-2"></a>
-**`NamelessShapes.Examples.Example_6_2`** (line 209). **Example 6.2**, as a proposition.
+**`NamelessShapes.Examples.Example_6_2`** (line 215). **Example 6.2**, as a proposition.
 
 ```lean
 def NamelessShapes.Examples.Example_6_2 : Prop :=
@@ -6095,7 +6095,7 @@ Uses: [`NamelessShapes.Challenge.IsSemialgebraic`](VERIFY.md#def-namelessshapes-
 ### File `NamelessShapes/Fields/HyperplaneElements.lean`
 
 <a id="def-namelessshapes-fields-fixeshyperplane"></a>
-**`NamelessShapes.Fields.FixesHyperplane`** (line 27). A linear bijection A of R^d, not the identity, that fixes each point of a hyperplane through 0: the hyperplane is the set of the zeros of the linear form with the coefficients a, a ≠ 0.
+**`NamelessShapes.Fields.FixesHyperplane`** (line 33). A linear bijection A of R^d, not the identity, that fixes each point of a hyperplane through 0: the hyperplane is the set of the zeros of the linear form with the coefficients a, a ≠ 0.
 
 ```lean
 def NamelessShapes.Fields.FixesHyperplane : {d : ℕ} → ((Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) → Prop :=
@@ -6106,7 +6106,7 @@ fun {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) ↦
 ### File `NamelessShapes/Fields/TheoremF.lean`
 
 <a id="def-namelessshapes-fields-isregularofrealization"></a>
-**`NamelessShapes.Fields.IsRegularOfRealization`** (line 38). `f w` is a regular function of the realization `w` of `v`: one quotient of two polynomials with rational coefficients in the coordinates of `w` whose denominator has no zero on the realizations.
+**`NamelessShapes.Fields.IsRegularOfRealization`** (line 44). `f w` is a regular function of the realization `w` of `v`: one quotient of two polynomials with rational coefficients in the coordinates of `w` whose denominator has no zero on the realizations.
 
 ```lean
 def NamelessShapes.Fields.IsRegularOfRealization : {V : Type} →
@@ -6125,7 +6125,7 @@ Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/FigureOne.lean`
 
 <a id="def-namelessshapes-figure-pt"></a>
-**`NamelessShapes.Figure.pt`** (line 50). The point `t` of the leg `k` of the star with `m` legs.
+**`NamelessShapes.Figure.pt`** (line 56). The point `t` of the leg `k` of the star with `m` legs.
 
 ```lean
 def NamelessShapes.Figure.pt : {m : ℕ} → Fin m → ↑(Set.Ico 0 1) → NamelessShapes.Challenge.Star m :=
@@ -6136,7 +6136,7 @@ fun {m : ℕ} (k : Fin m) (t : ↑(Set.Ico 0 1)) ↦
 Uses: [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-o"></a>
-**`NamelessShapes.Figure.o`** (line 53). The number `0` of `[0,1)`.
+**`NamelessShapes.Figure.o`** (line 59). The number `0` of `[0,1)`.
 
 ```lean
 def NamelessShapes.Figure.o : ↑(Set.Ico 0 1) :=
@@ -6144,7 +6144,7 @@ def NamelessShapes.Figure.o : ↑(Set.Ico 0 1) :=
 ```
 
 <a id="def-namelessshapes-figure-centre"></a>
-**`NamelessShapes.Figure.centre`** (line 56). The centre of the star with six legs.
+**`NamelessShapes.Figure.centre`** (line 62). The centre of the star with six legs.
 
 ```lean
 def NamelessShapes.Figure.centre : NamelessShapes.Challenge.Star 6 :=
@@ -6154,7 +6154,7 @@ NamelessShapes.Figure.pt 0 NamelessShapes.Figure.o
 Uses: [`NamelessShapes.Figure.pt`](#def-namelessshapes-figure-pt), [`NamelessShapes.Figure.o`](#def-namelessshapes-figure-o), [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-legs"></a>
-**`NamelessShapes.Figure.legs`** (line 61). A map of the legs gives a map of the stars.
+**`NamelessShapes.Figure.legs`** (line 67). A map of the legs gives a map of the stars.
 
 ```lean
 def NamelessShapes.Figure.legs : {m n : ℕ} →
@@ -6166,7 +6166,7 @@ fun {m n : ℕ} (f : Fin m → Fin n) ↦
 Uses: [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-opposite"></a>
-**`NamelessShapes.Figure.opposite`** (line 67). The map of the star with six legs that exchanges opposite legs: the leg `k` goes to the leg `k + 3` (mod `6`).
+**`NamelessShapes.Figure.opposite`** (line 73). The map of the star with six legs that exchanges opposite legs: the leg `k` goes to the leg `k + 3` (mod `6`).
 
 ```lean
 def NamelessShapes.Figure.opposite : NamelessShapes.Challenge.Star 6 → NamelessShapes.Challenge.Star 6 :=
@@ -6176,7 +6176,7 @@ NamelessShapes.Figure.legs fun (k : Fin 6) ↦ k + 3
 Uses: [`NamelessShapes.Figure.legs`](#def-namelessshapes-figure-legs), [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-fold"></a>
-**`NamelessShapes.Figure.fold`** (line 70). The map from the star with six legs to the star with three legs that takes the leg `k` to the leg `k` (mod `3`).
+**`NamelessShapes.Figure.fold`** (line 76). The map from the star with six legs to the star with three legs that takes the leg `k` to the leg `k` (mod `3`).
 
 ```lean
 def NamelessShapes.Figure.fold : NamelessShapes.Challenge.Star 6 → NamelessShapes.Challenge.Star 3 :=
@@ -6186,7 +6186,7 @@ NamelessShapes.Figure.legs ![0, 1, 2, 0, 1, 2]
 Uses: [`NamelessShapes.Figure.legs`](#def-namelessshapes-figure-legs), [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-drawing"></a>
-**`NamelessShapes.Figure.drawing`** (line 124). The drawing on the left of the figure: the point `t` of the leg `k` is at the distance `t` from the centre, at the angle `30° + 60° k`.
+**`NamelessShapes.Figure.drawing`** (line 130). The drawing on the left of the figure: the point `t` of the leg `k` is at the distance `t` from the centre, at the angle `30° + 60° k`.
 
 ```lean
 def NamelessShapes.Figure.drawing : NamelessShapes.Challenge.Star 6 → ℂ :=
@@ -6197,7 +6197,7 @@ Quot.lift (fun (p : Fin 6 × ↑(Set.Ico 0 1)) ↦ ↑↑p.2 * Complex.exp (↑(
 Uses: [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-figure-graph"></a>
-**`NamelessShapes.Figure.graph`** (line 146). The graph with the centre `0`, the other vertices `1`, `2`, `3` and the edges `{0,1}`, `{0,2}`, `{0,3}`.
+**`NamelessShapes.Figure.graph`** (line 152). The graph with the centre `0`, the other vertices `1`, `2`, `3` and the edges `{0,1}`, `{0,2}`, `{0,3}`.
 
 ```lean
 def NamelessShapes.Figure.graph : Set (Finset (Fin 4)) :=
@@ -6205,7 +6205,7 @@ def NamelessShapes.Figure.graph : Set (Finset (Fin 4)) :=
 ```
 
 <a id="def-namelessshapes-figure-ends"></a>
-**`NamelessShapes.Figure.ends`** (line 149). The vertices `1`, `2`, `3`.
+**`NamelessShapes.Figure.ends`** (line 155). The vertices `1`, `2`, `3`.
 
 ```lean
 def NamelessShapes.Figure.ends : Set (Finset (Fin 4)) :=
@@ -6213,7 +6213,7 @@ def NamelessShapes.Figure.ends : Set (Finset (Fin 4)) :=
 ```
 
 <a id="def-namelessshapes-figure-instdecidablepredfinsetfinofnatnatmemsetgraph"></a>
-**`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetGraph`** (line 152). It is decidable whether a set of names is in `graph`.
+**`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetGraph`** (line 158). It is decidable whether a set of names is in `graph`.
 
 ```lean
 @[instance_reducible] def NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetGraph : DecidablePred
@@ -6226,7 +6226,7 @@ fun (F : Finset (Fin 4)) ↦
 Uses: [`NamelessShapes.Figure.graph`](#def-namelessshapes-figure-graph).
 
 <a id="def-namelessshapes-figure-instdecidablepredfinsetfinofnatnatmemsetends"></a>
-**`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetEnds`** (line 153). It is decidable whether a set of names is in `ends`.
+**`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetEnds`** (line 159). It is decidable whether a set of names is in `ends`.
 
 ```lean
 @[instance_reducible] def NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetEnds : DecidablePred
@@ -6239,7 +6239,7 @@ fun (F : Finset (Fin 4)) ↦
 Uses: [`NamelessShapes.Figure.ends`](#def-namelessshapes-figure-ends).
 
 <a id="def-namelessshapes-figure-sub2"></a>
-**`NamelessShapes.Figure.σ₂`** (line 169). The second elementary symmetric function.
+**`NamelessShapes.Figure.σ₂`** (line 175). The second elementary symmetric function.
 
 ```lean
 def NamelessShapes.Figure.σ₂ : (Fin 4 → ℝ) → ℝ :=
@@ -6247,7 +6247,7 @@ fun (x : Fin 4 → ℝ) ↦ ∑ F ∈ Finset.powersetCard 2 Finset.univ, ∏ i �
 ```
 
 <a id="def-namelessshapes-figure-cover"></a>
-**`NamelessShapes.Figure.cover`** (line 172). The basic set in the proof of Theorem A for `|graph| - |ends|`: the `(x, z)` with `σ₁(x) = 1`, `x_F = 0` for the non-empty `F` outside the graph, `∑ x_F² > 0` for the `F` in the graph and not in `ends`, and `z² = σ₂(x)`.
+**`NamelessShapes.Figure.cover`** (line 178). The basic set in the proof of Theorem A for `|graph| - |ends|`: the `(x, z)` with `σ₁(x) = 1`, `x_F = 0` for the non-empty `F` outside the graph, `∑ x_F² > 0` for the `F` in the graph and not in `ends`, and `z² = σ₂(x)`.
 
 ```lean
 def NamelessShapes.Figure.cover : Set (Fin 4 ⊕ Unit → ℝ) :=
@@ -6263,7 +6263,7 @@ def NamelessShapes.Figure.cover : Set (Fin 4 ⊕ Unit → ℝ) :=
 Uses: [`NamelessShapes.Figure.σ₂`](#def-namelessshapes-figure-sub2), [`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetEnds`](#def-namelessshapes-figure-instdecidablepredfinsetfinofnatnatmemsetends), [`NamelessShapes.Figure.graph`](#def-namelessshapes-figure-graph), [`NamelessShapes.Figure.instDecidablePredFinsetFinOfNatNatMemSetGraph`](#def-namelessshapes-figure-instdecidablepredfinsetfinofnatnatmemsetgraph), [`NamelessShapes.Figure.ends`](#def-namelessshapes-figure-ends).
 
 <a id="def-namelessshapes-figure-tripod"></a>
-**`NamelessShapes.Figure.Tripod`** (line 271). The star with three legs, as `|graph| - |ends|`.
+**`NamelessShapes.Figure.Tripod`** (line 277). The star with three legs, as `|graph| - |ends|`.
 
 ```lean
 @[reducible] def NamelessShapes.Figure.Tripod : Type :=
@@ -6274,7 +6274,7 @@ Uses: [`NamelessShapes.Figure.σ₂`](#def-namelessshapes-figure-sub2), [`Namele
 Uses: [`NamelessShapes.Challenge.space`](VERIFY.md#def-namelessshapes-challenge-space), [`NamelessShapes.Figure.graph`](#def-namelessshapes-figure-graph), [`NamelessShapes.Figure.ends`](#def-namelessshapes-figure-ends).
 
 <a id="def-namelessshapes-figure-proj"></a>
-**`NamelessShapes.Figure.proj`** (line 274). The projection `(x, z) ↦ x`.
+**`NamelessShapes.Figure.proj`** (line 280). The projection `(x, z) ↦ x`.
 
 ```lean
 def NamelessShapes.Figure.proj : ↑NamelessShapes.Figure.cover → NamelessShapes.Figure.Tripod :=
@@ -6284,7 +6284,7 @@ fun (y : ↑NamelessShapes.Figure.cover) ↦ ⟨fun (i : Fin 4) ↦ ↑y (Sum.in
 Uses: [`NamelessShapes.Challenge.space`](VERIFY.md#def-namelessshapes-challenge-space), [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover), [`NamelessShapes.Figure.graph`](#def-namelessshapes-figure-graph), [`NamelessShapes.Figure.ends`](#def-namelessshapes-figure-ends), [`NamelessShapes.Figure.Tripod`](#def-namelessshapes-figure-tripod).
 
 <a id="def-namelessshapes-figure-edge"></a>
-**`NamelessShapes.Figure.edge`** (line 283). The point of the graph with the parameter `t` on the edge `{0, c}`.
+**`NamelessShapes.Figure.edge`** (line 289). The point of the graph with the parameter `t` on the edge `{0, c}`.
 
 ```lean
 def NamelessShapes.Figure.edge : Fin 4 → ℝ → Fin 4 → ℝ :=
@@ -6292,7 +6292,7 @@ fun (c : Fin 4) (t : ℝ) (j : Fin 4) ↦ if j = 0 then 1 - t else if j = c then
 ```
 
 <a id="def-namelessshapes-figure-c6"></a>
-**`NamelessShapes.Figure.c6`** (line 293). The end of the image of the leg `k` of `T₆`.
+**`NamelessShapes.Figure.c6`** (line 299). The end of the image of the leg `k` of `T₆`.
 
 ```lean
 def NamelessShapes.Figure.c6 : Fin 6 → Fin 4 :=
@@ -6300,7 +6300,7 @@ def NamelessShapes.Figure.c6 : Fin 6 → Fin 4 :=
 ```
 
 <a id="def-namelessshapes-figure-e6"></a>
-**`NamelessShapes.Figure.e6`** (line 295). The sign of `z` on the leg `k` of `T₆`.
+**`NamelessShapes.Figure.e6`** (line 301). The sign of `z` on the leg `k` of `T₆`.
 
 ```lean
 def NamelessShapes.Figure.e6 : Fin 6 → ℤ :=
@@ -6308,7 +6308,7 @@ def NamelessShapes.Figure.e6 : Fin 6 → ℤ :=
 ```
 
 <a id="def-namelessshapes-figure-leg"></a>
-**`NamelessShapes.Figure.leg`** (line 370). The point `t` of the leg `k` of the basic set.
+**`NamelessShapes.Figure.leg`** (line 376). The point `t` of the leg `k` of the basic set.
 
 ```lean
 def NamelessShapes.Figure.leg : Fin 6 → ↑(Set.Ico 0 1) → ↑NamelessShapes.Figure.cover :=
@@ -6321,7 +6321,7 @@ fun (k : Fin 6) (t : ↑(Set.Ico 0 1)) ↦
 Uses: [`NamelessShapes.Figure.e6`](#def-namelessshapes-figure-e6), [`NamelessShapes.Figure.c6`](#def-namelessshapes-figure-c6), [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover), [`NamelessShapes.Figure.edge`](#def-namelessshapes-figure-edge).
 
 <a id="def-namelessshapes-figure-turn"></a>
-**`NamelessShapes.Figure.turn`** (line 433). The sign change `(x, z) ↦ (x, -z)`.
+**`NamelessShapes.Figure.turn`** (line 439). The sign change `(x, z) ↦ (x, -z)`.
 
 ```lean
 def NamelessShapes.Figure.turn : ↑NamelessShapes.Figure.cover → ↑NamelessShapes.Figure.cover :=
@@ -6332,7 +6332,7 @@ fun (y : ↑NamelessShapes.Figure.cover) ↦
 Uses: [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover).
 
 <a id="def-namelessshapes-figure-signs"></a>
-**`NamelessShapes.Figure.signs`** (line 442). The group `{1, -1}` acts on the basic set by the sign of `z`.
+**`NamelessShapes.Figure.signs`** (line 448). The group `{1, -1}` acts on the basic set by the sign of `z`.
 
 ```lean
 @[instance_reducible] def NamelessShapes.Figure.signs : MulAction ℤˣ ↑NamelessShapes.Figure.cover :=
@@ -6343,7 +6343,7 @@ Uses: [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover).
 Uses: [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover), [`NamelessShapes.Figure.turn`](#def-namelessshapes-figure-turn).
 
 <a id="def-namelessshapes-figure-isproofpolytope"></a>
-**`NamelessShapes.Figure.IsProofPolytope`** (line 497). What the proof of Theorem A gives for the star with three legs, `|graph| - |ends|`, in dimension `4`: a `4`-polytope `v`, an isomorphism `s` from `{1, -1}` to the group of its automorphisms, and a homeomorphism `Θ` from its shape space with names to the basic set `cover`, such that the automorphism `s(-1)` acts by `(x, z) ↦ (x, -z)`.
+**`NamelessShapes.Figure.IsProofPolytope`** (line 503). What the proof of Theorem A gives for the star with three legs, `|graph| - |ends|`, in dimension `4`: a `4`-polytope `v`, an isomorphism `s` from `{1, -1}` to the group of its automorphisms, and a homeomorphism `Θ` from its shape space with names to the basic set `cover`, such that the automorphism `s(-1)` acts by `(x, z) ↦ (x, -z)`.
 
 ```lean
 structure NamelessShapes.Figure.IsProofPolytope {V : Type} (v : V → Fin 4 → ℝ)
@@ -6369,7 +6369,7 @@ constructor:
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Figure.cover`](#def-namelessshapes-figure-cover), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Figure.turn`](#def-namelessshapes-figure-turn), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-figure-isfigureone"></a>
-**`NamelessShapes.Figure.IsFigureOne`** (line 503). The caption: `σ` is the automorphism other than the identity, `Θ₆` and `Θ₃` are the homeomorphisms from the two shape spaces to the stars.
+**`NamelessShapes.Figure.IsFigureOne`** (line 509). The caption: `σ` is the automorphism other than the identity, `Θ₆` and `Θ₃` are the homeomorphisms from the two shape spaces to the stars.
 
 ```lean
 structure NamelessShapes.Figure.IsFigureOne {V : Type} (v : V → Fin 4 → ℝ) (σ : Equiv.Perm V)
@@ -6414,7 +6414,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/FiniteGraphs.lean`
 
 <a id="def-namelessshapes-remarks-graphpieces"></a>
-**`NamelessShapes.Remarks.GraphPieces`** (line 39). The disjoint union of the vertices of a graph and of one interval `[0,1]` for each edge.
+**`NamelessShapes.Remarks.GraphPieces`** (line 45). The disjoint union of the vertices of a graph and of one interval `[0,1]` for each edge.
 
 ```lean
 @[reducible] def NamelessShapes.Remarks.GraphPieces : Type → Type → Type :=
@@ -6422,7 +6422,7 @@ fun (V E : Type) ↦ (_ : V) × Unit ⊕ (_ : E) × ↑unitInterval
 ```
 
 <a id="def-namelessshapes-remarks-glue"></a>
-**`NamelessShapes.Remarks.Glue`** (line 42). The gluing: the point `0` of the edge `e` is the vertex `s e`, and the point `1` is the vertex `t e`.
+**`NamelessShapes.Remarks.Glue`** (line 48). The gluing: the point `0` of the edge `e` is the vertex `s e`, and the point `1` is the vertex `t e`.
 
 ```lean
 inductive NamelessShapes.Remarks.Glue : {V E : Type} →
@@ -6438,7 +6438,7 @@ NamelessShapes.Remarks.Glue.finish : ∀ {V E : Type} {s t : E → V} (e : E),
 Uses: [`NamelessShapes.Remarks.GraphPieces`](#def-namelessshapes-remarks-graphpieces).
 
 <a id="def-namelessshapes-remarks-graphspace"></a>
-**`NamelessShapes.Remarks.GraphSpace`** (line 47). The space of the graph with the vertices `V`, the edges `E` and the end points `s e`, `t e` of the edge `e`, with the quotient topology.
+**`NamelessShapes.Remarks.GraphSpace`** (line 53). The space of the graph with the vertices `V`, the edges `E` and the end points `s e`, `t e` of the edge `e`, with the quotient topology.
 
 ```lean
 def NamelessShapes.Remarks.GraphSpace : {V E : Type} → (E → V) → (E → V) → Type :=
@@ -6448,7 +6448,7 @@ fun {V E : Type} (s t : E → V) ↦ Quot (NamelessShapes.Remarks.Glue s t)
 Uses: [`NamelessShapes.Remarks.Glue`](#def-namelessshapes-remarks-glue), [`NamelessShapes.Remarks.GraphPieces`](#def-namelessshapes-remarks-graphpieces).
 
 <a id="def-namelessshapes-remarks-insttopologicalspacegraphspace"></a>
-**`NamelessShapes.Remarks.instTopologicalSpaceGraphSpace`** (line 50). The topology of the space of a graph: the quotient topology.
+**`NamelessShapes.Remarks.instTopologicalSpaceGraphSpace`** (line 56). The topology of the space of a graph: the quotient topology.
 
 ```lean
 @[instance_reducible] def NamelessShapes.Remarks.instTopologicalSpaceGraphSpace : {V E : Type} →
@@ -6465,7 +6465,7 @@ Uses: [`NamelessShapes.Remarks.GraphSpace`](#def-namelessshapes-remarks-graphspa
 ### File `NamelessShapes/InfinitelyManyForEachGroup.lean`
 
 <a id="def-namelessshapes-remarks-isuniquewithgroup"></a>
-**`NamelessShapes.Remarks.IsUniqueWithGroup`** (line 31). The parts of the claim for one polytope `v` and the group `G ⊂ O(d)`: it is a projectively unique `d`-polytope, its realizations form one class with names, the isometries in `G` permute its vertices, and this gives an isomorphism `s` from `G` to the group of its automorphisms; and the elements of `G` are the only affine maps that take the set of the vertices onto itself.
+**`NamelessShapes.Remarks.IsUniqueWithGroup`** (line 37). The parts of the claim for one polytope `v` and the group `G ⊂ O(d)`: it is a projectively unique `d`-polytope, its realizations form one class with names, the isometries in `G` permute its vertices, and this gives an isomorphism `s` from `G` to the group of its automorphisms; and the elements of `G` are the only affine maps that take the set of the vertices onto itself.
 
 ```lean
 def NamelessShapes.Remarks.IsUniqueWithGroup : {d : ℕ} →
@@ -6488,7 +6488,7 @@ Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-chall
 ### File `NamelessShapes/KeptCarrier.lean`
 
 <a id="def-namelessshapes-keptexact-cu"></a>
-**`NamelessShapes.KeptExact.cu`** (line 41). The number `cos(2πk/n)`: the real part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
+**`NamelessShapes.KeptExact.cu`** (line 47). The number `cos(2πk/n)`: the real part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
 
 ```lean
 def NamelessShapes.KeptExact.cu : {n : ℕ} → [NeZero n] → ZMod n → ℝ :=
@@ -6496,7 +6496,7 @@ fun {n : ℕ} [NeZero n] (k : ZMod n) ↦ (↑(ZMod.toCircle k)).re
 ```
 
 <a id="def-namelessshapes-keptexact-su"></a>
-**`NamelessShapes.KeptExact.su`** (line 42). The number `sin(2πk/n)`: the imaginary part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
+**`NamelessShapes.KeptExact.su`** (line 48). The number `sin(2πk/n)`: the imaginary part of the point `exp(2πik/n)` of the circle, for `k` in `ℤ/n`.
 
 ```lean
 def NamelessShapes.KeptExact.su : {n : ℕ} → [NeZero n] → ZMod n → ℝ :=
@@ -6504,7 +6504,7 @@ fun {n : ℕ} [NeZero n] (k : ZMod n) ↦ (↑(ZMod.toCircle k)).im
 ```
 
 <a id="def-namelessshapes-keptexact-bm"></a>
-**`NamelessShapes.KeptExact.BM`** (line 63). The `4 × 4` matrix with the block `(a, b; c, d)` on the first two coordinates and the block `(p, q; q, p)` on the last two.
+**`NamelessShapes.KeptExact.BM`** (line 69). The `4 × 4` matrix with the block `(a, b; c, d)` on the first two coordinates and the block `(p, q; q, p)` on the last two.
 
 ```lean
 def NamelessShapes.KeptExact.BM : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ :=
@@ -6512,7 +6512,7 @@ fun (a b c d p q : ℝ) ↦ !![a, b, 0, 0; c, d, 0, 0; 0, 0, p, q; 0, 0, q, p]
 ```
 
 <a id="def-namelessshapes-keptexact-tt"></a>
-**`NamelessShapes.KeptExact.tt`** (line 86). The matrix of a pair `(σ, e)` of a symmetry of the regular `n`-gon and a sign: `t(σ)` on the first two coordinates; the last two coordinates are kept for `e = 1` and exchanged for `e = -1`.
+**`NamelessShapes.KeptExact.tt`** (line 92). The matrix of a pair `(σ, e)` of a symmetry of the regular `n`-gon and a sign: `t(σ)` on the first two coordinates; the last two coordinates are kept for `e = 1` and exchanged for `e = -1`.
 
 ```lean
 def NamelessShapes.KeptExact.tt : {n : ℕ} → [NeZero n] → DihedralGroup n × ℤˣ → Matrix (Fin (3 + 1)) (Fin (3 + 1)) ℝ :=
@@ -6531,7 +6531,7 @@ fun {n : ℕ} [NeZero n] (x : DihedralGroup n × ℤˣ) ↦
 Uses: [`NamelessShapes.KeptExact.su`](#def-namelessshapes-keptexact-su), [`NamelessShapes.KeptExact.cu`](#def-namelessshapes-keptexact-cu), [`NamelessShapes.KeptExact.sa`](#def-namelessshapes-keptexact-sa), [`NamelessShapes.KeptExact.sb`](#def-namelessshapes-keptexact-sb), [`NamelessShapes.KeptExact.BM`](#def-namelessshapes-keptexact-bm).
 
 <a id="def-namelessshapes-keptexact-rho"></a>
-**`NamelessShapes.KeptExact.rho`** (line 119). The group `Dih(n) × {1, -1}` as orthogonal matrices.
+**`NamelessShapes.KeptExact.rho`** (line 125). The group `Dih(n) × {1, -1}` as orthogonal matrices.
 
 ```lean
 def NamelessShapes.KeptExact.rho : {n : ℕ} →
@@ -6546,7 +6546,7 @@ Uses: [`NamelessShapes.KeptExact.tt`](#def-namelessshapes-keptexact-tt).
 ### File `NamelessShapes/KeptExact.lean`
 
 <a id="def-namelessshapes-keptexact-preservedpolygon"></a>
-**`NamelessShapes.KeptExact.PreservedPolygon`** (line 135). **Condition (a) for one number `N`.** There is a 4-polytope `P` with more than `N` vertices, an isomorphism `s` from `G` to `Aut(P)`, a homeomorphism `Θ` from the shape space with names of `P` to `S` with `Θ(s(g) c) = g Θ(c)`, and a list `e_k` (`k` in `ℤ/n`) of `n` different vertices of `P` with `s(g) e_k = e_(θ(g) k)`, such that in each realization `w` of `P` the points `w(e_k)` are the vertices of one face, and this face is projectively equivalent to `p(Θ[w])` with the names.
+**`NamelessShapes.KeptExact.PreservedPolygon`** (line 141). **Condition (a) for one number `N`.** There is a 4-polytope `P` with more than `N` vertices, an isomorphism `s` from `G` to `Aut(P)`, a homeomorphism `Θ` from the shape space with names of `P` to `S` with `Θ(s(g) c) = g Θ(c)`, and a list `e_k` (`k` in `ℤ/n`) of `n` different vertices of `P` with `s(g) e_k = e_(θ(g) k)`, such that in each realization `w` of `P` the points `w(e_k)` are the vertices of one face, and this face is projectively equivalent to `p(Θ[w])` with the names.
 
 ```lean
 def NamelessShapes.KeptExact.PreservedPolygon : {G : Type} →
@@ -6570,7 +6570,7 @@ fun {G : Type} [Group G] (S : Type) [TopologicalSpace S] [MulAction G S] {n : �
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.KeptPolygon.dact`](#def-namelessshapes-keptpolygon-dact).
 
 <a id="def-namelessshapes-keptexact-condition"></a>
-**`NamelessShapes.KeptExact.Condition`** (line 142). **Condition (b).** There is a homomorphism `χ : G → {1, -1}` such that `(θ, χ)` is injective and each `g ≠ 1` that fixes a point of `S` has `θ(g) ≠ 1`, and `χ(g) = -1` if `θ(g)` is a reflection of the `n`-gon.
+**`NamelessShapes.KeptExact.Condition`** (line 148). **Condition (b).** There is a homomorphism `χ : G → {1, -1}` such that `(θ, χ)` is injective and each `g ≠ 1` that fixes a point of `S` has `θ(g) ≠ 1`, and `χ(g) = -1` if `θ(g)` is a reflection of the `n`-gon.
 
 ```lean
 def NamelessShapes.KeptExact.Condition : {G : Type} →
@@ -6584,7 +6584,7 @@ fun {G : Type} [Group G] (S : Type) [MulAction G S] {n : ℕ} (th : G →* Dihed
 ### File `NamelessShapes/KeptFaceCentres.lean`
 
 <a id="def-namelessshapes-reflections-centre"></a>
-**`NamelessShapes.Reflections.centre`** (line 30). The centre of mass of the points with names in `Z`.
+**`NamelessShapes.Reflections.centre`** (line 36). The centre of mass of the points with names in `Z`.
 
 ```lean
 def NamelessShapes.Reflections.centre : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Finset V → EuclideanSpace ℝ (Fin d) :=
@@ -6596,7 +6596,7 @@ Uses: [`NamelessShapes.Challenge.point`](VERIFY.md#def-namelessshapes-challenge-
 ### File `NamelessShapes/KeptLemmas.lean`
 
 <a id="def-namelessshapes-keptexact-regpoint"></a>
-**`NamelessShapes.KeptExact.regPoint`** (line 121). The point `u_k = (cos 2πk/n, sin 2πk/n)`, a vertex of the regular `n`-gon.
+**`NamelessShapes.KeptExact.regPoint`** (line 127). The point `u_k = (cos 2πk/n, sin 2πk/n)`, a vertex of the regular `n`-gon.
 
 ```lean
 def NamelessShapes.KeptExact.regPoint : (n : ℕ) → ZMod n → Fin 2 → ℝ :=
@@ -6604,7 +6604,7 @@ fun (n : ℕ) (k : ZMod n) ↦ ![Real.cos (2 * Real.pi * ↑k.val / ↑n), Real.
 ```
 
 <a id="def-namelessshapes-keptexact-turnm"></a>
-**`NamelessShapes.KeptExact.turnM`** (line 132). The matrix of the isometry `t(σ)`.
+**`NamelessShapes.KeptExact.turnM`** (line 138). The matrix of the isometry `t(σ)`.
 
 ```lean
 def NamelessShapes.KeptExact.turnM : {n : ℕ} → [NeZero n] → DihedralGroup n → Matrix (Fin 2) (Fin 2) ℝ :=
@@ -6623,7 +6623,7 @@ Uses: [`NamelessShapes.KeptExact.su`](#def-namelessshapes-keptexact-su), [`Namel
 ### File `NamelessShapes/KeptPolygon.lean`
 
 <a id="def-namelessshapes-keptpolygon-dact"></a>
-**`NamelessShapes.KeptPolygon.dact`** (line 41). The element of the dihedral group as a permutation of `ZMod n`: the rotation `r i` is `k ↦ k + i`, the reflection `sr i` is `k ↦ - k - i`.
+**`NamelessShapes.KeptPolygon.dact`** (line 47). The element of the dihedral group as a permutation of `ZMod n`: the rotation `r i` is `k ↦ k + i`, the reflection `sr i` is `k ↦ - k - i`.
 
 ```lean
 def NamelessShapes.KeptPolygon.dact : (n : ℕ) → DihedralGroup n →* Equiv.Perm (ZMod n) :=
@@ -6637,7 +6637,7 @@ fun (n : ℕ) ↦
 ```
 
 <a id="def-namelessshapes-keptpolygon-ispolygon"></a>
-**`NamelessShapes.KeptPolygon.IsPolygon`** (line 333). A convex `n`-gon in the plane whose vertices have the names `ℤ/n` in cyclic order: the sets `{k, k+1}` are faces (edges).
+**`NamelessShapes.KeptPolygon.IsPolygon`** (line 339). A convex `n`-gon in the plane whose vertices have the names `ℤ/n` in cyclic order: the sets `{k, k+1}` are faces (edges).
 
 ```lean
 def NamelessShapes.KeptPolygon.IsPolygon : (n : ℕ) → (ZMod n → Fin 2 → ℝ) → Prop :=
@@ -6650,7 +6650,7 @@ Uses: [`NamelessShapes.Challenge.IsFace`](VERIFY.md#def-namelessshapes-challenge
 ### File `NamelessShapes/KeptTable.lean`
 
 <a id="def-namelessshapes-keptexact-sa"></a>
-**`NamelessShapes.KeptExact.sa`** (line 40). The number `1` for the sign `1` and `0` for the sign `-1`.
+**`NamelessShapes.KeptExact.sa`** (line 46). The number `1` for the sign `1` and `0` for the sign `-1`.
 
 ```lean
 def NamelessShapes.KeptExact.sa : ℤˣ → ℝ :=
@@ -6658,7 +6658,7 @@ fun (e : ℤˣ) ↦ if e = 1 then 1 else 0
 ```
 
 <a id="def-namelessshapes-keptexact-sb"></a>
-**`NamelessShapes.KeptExact.sb`** (line 41). The number `0` for the sign `1` and `1` for the sign `-1`.
+**`NamelessShapes.KeptExact.sb`** (line 47). The number `0` for the sign `1` and `1` for the sign `-1`.
 
 ```lean
 def NamelessShapes.KeptExact.sb : ℤˣ → ℝ :=
@@ -6668,7 +6668,7 @@ fun (e : ℤˣ) ↦ if e = 1 then 0 else 1
 ### File `NamelessShapes/LargeLayoutHosts.lean`
 
 <a id="def-namelessshapes-largelayouthosts-puthost"></a>
-**`NamelessShapes.LargeLayoutHosts.putHost`** (line 341). The system of hosts with the host at `o₀` replaced by `R`.
+**`NamelessShapes.LargeLayoutHosts.putHost`** (line 347). The system of hosts with the host at `o₀` replaced by `R`.
 
 ```lean
 def NamelessShapes.LargeLayoutHosts.putHost : {r n : ℕ} →
@@ -6701,7 +6701,7 @@ fun {r n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {S : Set (Fin
 Uses: [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.IN`](#def-pl-n2-in), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-namelessshapes-largelayouthosts-largehosts"></a>
-**`NamelessShapes.LargeLayoutHosts.LargeHosts`** (line 457). **Section 4.2, first paragraph**, for the cuts `D` and the integer `ω`: there are hosts, and for any hosts `H₁` and each orbit `o₀` there are numbers `f`, `k`, `N₀` such that for each `N ≥ N₀` the family at `v₀ = H₁.base o₀` has hosts `R` with more than `N` vertices and with a large layout with the numbers `(N, k, f)`; with these hosts at `v₀` the polytopes `P_y` exist, `s` is injective, all `F(t,c,J)` are facets of `P`, and the equation (4.1), its converse and the Steps 4.a to 4.e hold at each point `y₀`.
+**`NamelessShapes.LargeLayoutHosts.LargeHosts`** (line 463). **Section 4.2, first paragraph**, for the cuts `D` and the integer `ω`: there are hosts, and for any hosts `H₁` and each orbit `o₀` there are numbers `f`, `k`, `N₀` such that for each `N ≥ N₀` the family at `v₀ = H₁.base o₀` has hosts `R` with more than `N` vertices and with a large layout with the numbers `(N, k, f)`; with these hosts at `v₀` the polytopes `P_y` exist, `s` is injective, all `F(t,c,J)` are facets of `P`, and the equation (4.1), its converse and the Steps 4.a to 4.e hold at each point `y₀`.
 
 ```lean
 def NamelessShapes.LargeLayoutHosts.LargeHosts : {r n : ℕ} →
@@ -6783,7 +6783,7 @@ Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PT4.Ari.Basic`](#def-pt4-ar
 ### File `NamelessShapes/MirrorDimensionFour.lean`
 
 <a id="def-namelessshapes-reflections-tri"></a>
-**`NamelessShapes.Reflections.tri`** (line 94). The vertices (0,0), (1,0), (0,1) of a triangle.
+**`NamelessShapes.Reflections.tri`** (line 100). The vertices (0,0), (1,0), (0,1) of a triangle.
 
 ```lean
 def NamelessShapes.Reflections.tri : Fin 3 → Fin 2 → ℝ :=
@@ -6791,7 +6791,7 @@ def NamelessShapes.Reflections.tri : Fin 3 → Fin 2 → ℝ :=
 ```
 
 <a id="def-namelessshapes-reflections-tritri"></a>
-**`NamelessShapes.Reflections.triTri`** (line 97). The nine points (t_i, t_j) of ℝ^4, where t_0, t_1, t_2 are the vertices of the triangle.
+**`NamelessShapes.Reflections.triTri`** (line 103). The nine points (t_i, t_j) of ℝ^4, where t_0, t_1, t_2 are the vertices of the triangle.
 
 ```lean
 def NamelessShapes.Reflections.triTri : Fin 3 × Fin 3 → Fin 4 → ℝ :=
@@ -6805,7 +6805,7 @@ Uses: [`NamelessShapes.Reflections.tri`](#def-namelessshapes-reflections-tri).
 ### File `NamelessShapes/PentagonStretching.lean`
 
 <a id="def-namelessshapes-remarks-pent"></a>
-**`NamelessShapes.Remarks.pent`** (line 35). The pentagon of Figure 16, with the part below the line `x₂ = 0` stretched by the factor `l`.
+**`NamelessShapes.Remarks.pent`** (line 41). The pentagon of Figure 16, with the part below the line `x₂ = 0` stretched by the factor `l`.
 
 ```lean
 def NamelessShapes.Remarks.pent : ℝ → Fin 5 → Fin 2 → ℝ :=
@@ -6813,7 +6813,7 @@ fun (l : ℝ) ↦ ![![-1.4, 0], ![-0.5, 0.9], ![1, 0.6], ![1, -0.6 * l], ![-0.5,
 ```
 
 <a id="def-namelessshapes-remarks-flip2"></a>
-**`NamelessShapes.Remarks.flip2`** (line 38). The reflection in the dotted line.
+**`NamelessShapes.Remarks.flip2`** (line 44). The reflection in the dotted line.
 
 ```lean
 def NamelessShapes.Remarks.flip2 : (Fin 2 → ℝ) →ₗ[ℝ] Fin 2 → ℝ :=
@@ -6821,7 +6821,7 @@ LinearMap.pi ![LinearMap.proj 0, -LinearMap.proj 1]
 ```
 
 <a id="def-namelessshapes-remarks-swap5"></a>
-**`NamelessShapes.Remarks.swap5`** (line 41). The permutation of the names: `1 ↔ 4`, `2 ↔ 3`.
+**`NamelessShapes.Remarks.swap5`** (line 47). The permutation of the names: `1 ↔ 4`, `2 ↔ 3`.
 
 ```lean
 def NamelessShapes.Remarks.swap5 : Equiv.Perm (Fin 5) :=
@@ -6831,7 +6831,7 @@ Equiv.swap 1 4 * Equiv.swap 2 3
 ### File `NamelessShapes/PolarAlternatives.lean`
 
 <a id="def-namelessshapes-remarks-ispolar"></a>
-**`NamelessShapes.Remarks.IsPolar`** (line 43). The points `u A`, one for each facet `A` of `P`, are the solutions of `⟨u A, x - p⟩ ≤ 1` on `P` with equality exactly at the vertices of `A`: they are the vertices of the polar polytope of `P` with respect to the point `p`.
+**`NamelessShapes.Remarks.IsPolar`** (line 49). The points `u A`, one for each facet `A` of `P`, are the solutions of `⟨u A, x - p⟩ ≤ 1` on `P` with equality exactly at the vertices of `A`: they are the vertices of the polar polytope of `P` with respect to the point `p`.
 
 ```lean
 def NamelessShapes.Remarks.IsPolar : {V : Type} →
@@ -6846,7 +6846,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (p : Fin d → ℝ)
 Uses: [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challenge-isfacet).
 
 <a id="def-namelessshapes-remarks-facetcase"></a>
-**`NamelessShapes.Remarks.FacetCase`** (line 47). Alternative (i) of Theorem E for the polytope `v` and the permutation `s` of the names.
+**`NamelessShapes.Remarks.FacetCase`** (line 53). Alternative (i) of Theorem E for the polytope `v` and the permutation `s` of the names.
 
 ```lean
 def NamelessShapes.Remarks.FacetCase : {d : ℕ} → {U : Type} → (U → Fin d → ℝ) → Equiv.Perm U → Prop :=
@@ -6857,7 +6857,7 @@ fun {d : ℕ} {U : Type} (v : U → Fin d → ℝ) (s : Equiv.Perm U) ↦
 Uses: [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challenge-isfacet).
 
 <a id="def-namelessshapes-remarks-vertexcase"></a>
-**`NamelessShapes.Remarks.VertexCase`** (line 50). Alternative (ii) of Theorem E for the polytope `v` and the permutation `s` of the names.
+**`NamelessShapes.Remarks.VertexCase`** (line 56). Alternative (ii) of Theorem E for the polytope `v` and the permutation `s` of the names.
 
 ```lean
 def NamelessShapes.Remarks.VertexCase : {d : ℕ} → {U : Type} → (U → Fin d → ℝ) → Equiv.Perm U → Prop :=
@@ -6870,7 +6870,7 @@ Uses: [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challeng
 ### File `NamelessShapes/PolytopeIsUnion.lean`
 
 <a id="def-namelessshapes-polytopeisunion-hostform"></a>
-**`NamelessShapes.PolytopeIsUnion.hostForm`** (line 65). The facet forms of the host at the vertex `base o`, at the point `y`: `-h`, the forms `p` and the forms `q_k`.
+**`NamelessShapes.PolytopeIsUnion.hostForm`** (line 71). The facet forms of the host at the vertex `base o`, at the point `y`: `-h`, the forms `p` and the forms `q_k`.
 
 ```lean
 def NamelessShapes.PolytopeIsUnion.hostForm : {m n : ℕ} →
@@ -6902,7 +6902,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {E0 H0 : Fins
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.HostSys`](#def-pl-n2-hostsys), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Hosts`](#def-pl-n2-hosts), [`PL.N2.IN`](#def-pl-n2-in), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.hv`](#def-pl-n2-hv), [`PL.N2.FN`](#def-pl-n2-fn).
 
 <a id="def-namelessshapes-polytopeisunion-hostr"></a>
-**`NamelessShapes.PolytopeIsUnion.hostR`** (line 69). The host `R_{gv}[y] = g R_v[g⁻¹y]`, `v = base o`: the points `x` such that `g⁻¹x` satisfies the facet inequalities of `R_v[g⁻¹y]`.
+**`NamelessShapes.PolytopeIsUnion.hostR`** (line 75). The host `R_{gv}[y] = g R_v[g⁻¹y]`, `v = base o`: the points `x` such that `g⁻¹x` satisfies the facet inequalities of `R_v[g⁻¹y]`.
 
 ```lean
 def NamelessShapes.PolytopeIsUnion.hostR : {m n : ℕ} →
@@ -6932,7 +6932,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.HostSys`](#def-pl-n2-hostsy
 ### File `NamelessShapes/PrintedStatements.lean`
 
 <a id="def-namelessshapes-challenge-islinearreflection"></a>
-**`NamelessShapes.Challenge.IsLinearReflection`** (line 101). The word "reflection" of Section 4.3, for a finite group of matrices that need not be orthogonal: a linear bijection `A` of `ℝ^d`, not the identity, that fixes each point of a hyperplane through `0`.
+**`NamelessShapes.Challenge.IsLinearReflection`** (line 107). The word "reflection" of Section 4.3, for a finite group of matrices that need not be orthogonal: a linear bijection `A` of `ℝ^d`, not the identity, that fixes each point of a hyperplane through `0`.
 
 ```lean
 def NamelessShapes.Challenge.IsLinearReflection : {d : ℕ} → ((Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) → Prop :=
@@ -6941,7 +6941,7 @@ fun {d : ℕ} (A : (Fin d → ℝ) ≃ₗ[ℝ] Fin d → ℝ) ↦
 ```
 
 <a id="def-namelessshapes-challenge-isregularinrealization"></a>
-**`NamelessShapes.Challenge.IsRegularInRealization`** (line 106). "Regular in the coordinates of the realization": the function `f` is on all realizations of `v` one quotient of two polynomials with rational coefficients in the coordinates of the realization, and the denominator has no zero there.
+**`NamelessShapes.Challenge.IsRegularInRealization`** (line 112). "Regular in the coordinates of the realization": the function `f` is on all realizations of `v` one quotient of two polynomials with rational coefficients in the coordinates of the realization, and the denominator has no zero there.
 
 ```lean
 def NamelessShapes.Challenge.IsRegularInRealization : {V : Type} →
@@ -6958,7 +6958,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (f : NamelessShapes.Challenge
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-isregularinbothdirections"></a>
-**`NamelessShapes.Challenge.IsRegularInBothDirections`** (line 112). "Regular in both directions": the coordinates of `Θ([w])` are regular in the coordinates of the realization `w`, and there are realizations `W(y)` in the classes `Θ⁻¹(y)` whose coordinates are regular functions of `y ∈ S`.
+**`NamelessShapes.Challenge.IsRegularInBothDirections`** (line 118). "Regular in both directions": the coordinates of `Θ([w])` are regular in the coordinates of the realization `w`, and there are realizations `W(y)` in the classes `Θ⁻¹(y)` whose coordinates are regular functions of `y ∈ S`.
 
 ```lean
 def NamelessShapes.Challenge.IsRegularInBothDirections : {V ν : Type} →
@@ -6975,7 +6975,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsRegularInRealization`](#def-namelessshapes-challenge-isregularinrealization), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-challenge-hasleastfield"></a>
-**`NamelessShapes.Challenge.HasLeastField`** (line 117). "The least field of realization `K`": for each subfield `L` of `ℝ` there is a realization with all coordinates in `L` if and only if `K ⊆ L`.
+**`NamelessShapes.Challenge.HasLeastField`** (line 123). "The least field of realization `K`": for each subfield `L` of `ℝ` there is a realization with all coordinates in `L` if and only if `K ⊆ L`.
 
 ```lean
 def NamelessShapes.Challenge.HasLeastField : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Subfield ℝ → Prop :=
@@ -6986,7 +6986,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (K : Subfield ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-challenge-theorem-4-3-printed"></a>
-**`NamelessShapes.Challenge.Theorem_4_3_printed`** (line 121). **Theorem 4.3, as printed.** "Let `d ≥ 4`, let `K = ℚ(κ₁)` be a real number field, and let `G` be a finite subgroup of `GL_d(K)`.
+**`NamelessShapes.Challenge.Theorem_4_3_printed`** (line 127). **Theorem 4.3, as printed.** "Let `d ≥ 4`, let `K = ℚ(κ₁)` be a real number field, and let `G` be a finite subgroup of `GL_d(K)`.
 
 ```lean
 def NamelessShapes.Challenge.Theorem_4_3_printed : Prop :=
@@ -7088,7 +7088,7 @@ def NamelessShapes.Challenge.Theorem_4_3_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.VertexFixingIsIdentity`](VERIFY.md#def-namelessshapes-challenge-vertexfixingisidentity), [`NamelessShapes.Challenge.IsRenamed`](VERIFY.md#def-namelessshapes-challenge-isrenamed), [`NamelessShapes.Challenge.IsRegularInBothDirections`](#def-namelessshapes-challenge-isregularinbothdirections), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.IsBasic`](VERIFY.md#def-namelessshapes-challenge-isbasic), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.IsLinearReflection`](#def-namelessshapes-challenge-islinearreflection), [`NamelessShapes.Challenge.IsRegularInRealization`](#def-namelessshapes-challenge-isregularinrealization), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-challenge-corollary-4-4-printed"></a>
-**`NamelessShapes.Challenge.Corollary_4_4_printed`** (line 162). **Corollary 4.4, as printed.** "Let `d ≥ 4`, let `K` be a real number field, and let `G` be a finite subgroup of `GL_d(K)` that contains no reflection.
+**`NamelessShapes.Challenge.Corollary_4_4_printed`** (line 168). **Corollary 4.4, as printed.** "Let `d ≥ 4`, let `K` be a real number field, and let `G` be a finite subgroup of `GL_d(K)` that contains no reflection.
 
 ```lean
 def NamelessShapes.Challenge.Corollary_4_4_printed : Prop :=
@@ -7112,7 +7112,7 @@ def NamelessShapes.Challenge.Corollary_4_4_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.HasLeastField`](#def-namelessshapes-challenge-hasleastfield), [`NamelessShapes.Challenge.IsLinearReflection`](#def-namelessshapes-challenge-islinearreflection).
 
 <a id="def-namelessshapes-challenge-corollary-4-5-printed"></a>
-**`NamelessShapes.Challenge.Corollary_4_5_printed`** (line 174). **Corollary 4.5, as printed.** "Let `G` be a finite group, let `K` be a real number field, and let `d ≥ max(4, |G| - 1)`.
+**`NamelessShapes.Challenge.Corollary_4_5_printed`** (line 180). **Corollary 4.5, as printed.** "Let `G` be a finite group, let `K` be a real number field, and let `d ≥ max(4, |G| - 1)`.
 
 ```lean
 def NamelessShapes.Challenge.Corollary_4_5_printed : Prop :=
@@ -7129,7 +7129,7 @@ def NamelessShapes.Challenge.Corollary_4_5_printed : Prop :=
 Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.HasLeastField`](#def-namelessshapes-challenge-hasleastfield).
 
 <a id="def-namelessshapes-challenge-corollary-4-6-printed"></a>
-**`NamelessShapes.Challenge.Corollary_4_6_printed`** (line 183). **Corollary 4.6, as printed.** "Let `r ≥ 3`, and let `K` be a real number field.
+**`NamelessShapes.Challenge.Corollary_4_6_printed`** (line 189). **Corollary 4.6, as printed.** "Let `r ≥ 3`, and let `K` be a real number field.
 
 ```lean
 def NamelessShapes.Challenge.Corollary_4_6_printed : Prop :=
@@ -7158,7 +7158,7 @@ Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-chall
 ### File `NamelessShapes/PyramidsOverMarkedFaces.lean`
 
 <a id="def-namelessshapes-remarks-pyrs"></a>
-**`NamelessShapes.Remarks.pyrs`** (line 34). The repeated pyramid in `ℝ^D` over the points `F i` of `ℝ^r`: the points `(F i, 0)`, and the unit vectors of the new coordinates `r + 1, …, D` as apexes.
+**`NamelessShapes.Remarks.pyrs`** (line 40). The repeated pyramid in `ℝ^D` over the points `F i` of `ℝ^r`: the points `(F i, 0)`, and the unit vectors of the new coordinates `r + 1, …, D` as apexes.
 
 ```lean
 def NamelessShapes.Remarks.pyrs : {I : Type} → {r : ℕ} → (D : ℕ) → (I → Fin r → ℝ) → I ⊕ Fin (D - r) → Fin D → ℝ :=
@@ -7169,7 +7169,7 @@ fun {I : Type} {r : ℕ} (D : ℕ) (F : I → Fin r → ℝ) (x : I ⊕ Fin (D -
 ```
 
 <a id="def-namelessshapes-remarks-facetstatementd"></a>
-**`NamelessShapes.Remarks.FacetStatementD`** (line 255). `StatementD d condition`, word for word, with `r j + 1 = d` in place of `r j < d`: all marked faces have the dimension `d - 1`.
+**`NamelessShapes.Remarks.FacetStatementD`** (line 261). `StatementD d condition`, word for word, with `r j + 1 = d` in place of `r j < d`: all marked faces have the dimension `d - 1`.
 
 ```lean
 def NamelessShapes.Remarks.FacetStatementD : ℕ → Prop → Prop :=
@@ -7215,7 +7215,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/RegularMapsWithoutNames.lean`
 
 <a id="def-namelessshapes-regularmaps-isregularmap"></a>
-**`NamelessShapes.RegularMaps.IsRegularMap`** (line 40). A map between two sets of points is regular: each coordinate is a regular function.
+**`NamelessShapes.RegularMaps.IsRegularMap`** (line 46). A map between two sets of points is regular: each coordinate is a regular function.
 
 ```lean
 def NamelessShapes.RegularMaps.IsRegularMap : {ν μ : Type} → {S : Set (ν → ℝ)} → {T : Set (μ → ℝ)} → (↑S → ↑T) → Prop :=
@@ -7226,7 +7226,7 @@ fun {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : ↑S → �
 Uses: [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular).
 
 <a id="def-namelessshapes-regularmaps-isregularbothways"></a>
-**`NamelessShapes.RegularMaps.IsRegularBothWays`** (line 43). The homeomorphism `Θ` from the shape space with names to `S` is regular in both directions: the point `Θ [w]` is a regular function of the coordinates of the realization `w`, and some choice `W` of one realization in each class has coordinates that are regular functions on `S`.
+**`NamelessShapes.RegularMaps.IsRegularBothWays`** (line 49). The homeomorphism `Θ` from the shape space with names to `S` is regular in both directions: the point `Θ [w]` is a regular function of the coordinates of the realization `w`, and some choice `W` of one realization in each class has coordinates that are regular functions on `S`.
 
 ```lean
 def NamelessShapes.RegularMaps.IsRegularBothWays : {V ν : Type} →
@@ -7247,7 +7247,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsRegular`](VERIFY.md#def-namelessshapes-challenge-isregular), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-regularmaps-hasfaceshape"></a>
-**`NamelessShapes.RegularMaps.HasFaceShape`** (line 49). The list `e` is a marked face of `w` with the shape of a realization of `Q`, and each realization of `Q` with this shape is in the class `c`.
+**`NamelessShapes.RegularMaps.HasFaceShape`** (line 55). The list `e` is a marked face of `w` with the shape of a realization of `Q`, and each realization of `Q` with this shape is in the class `c`.
 
 ```lean
 def NamelessShapes.RegularMaps.HasFaceShape : {I V : Type} →
@@ -7262,7 +7262,7 @@ fun {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-challenge-shapespace), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls`](VERIFY.md#def-namelessshapes-challenge-cls).
 
 <a id="def-namelessshapes-regularmaps-hasfaceshape-sub0"></a>
-**`NamelessShapes.RegularMaps.HasFaceShape₀`** (line 53). The same for the classes without names.
+**`NamelessShapes.RegularMaps.HasFaceShape₀`** (line 59). The same for the classes without names.
 
 ```lean
 def NamelessShapes.RegularMaps.HasFaceShape₀ : {I V : Type} →
@@ -7277,7 +7277,7 @@ fun {I V : Type} {r d : ℕ} (Q : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.IsMarkedFace`](VERIFY.md#def-namelessshapes-challenge-ismarkedface), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-regularmaps-everyregularmap"></a>
-**`NamelessShapes.RegularMaps.EveryRegularMap`** (line 57). The statement for one dimension `d`.
+**`NamelessShapes.RegularMaps.EveryRegularMap`** (line 63). The statement for one dimension `d`.
 
 ```lean
 def NamelessShapes.RegularMaps.EveryRegularMap : ℕ → Prop :=
@@ -7318,7 +7318,7 @@ Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/RemarkTetrahedral.lean`
 
 <a id="def-namelessshapes-remarks-projectivelyunique"></a>
-**`NamelessShapes.Remarks.ProjectivelyUnique`** (line 35). `v` is projectively unique: each isomorphism from its face lattice to that of a polytope is induced by a projective map.
+**`NamelessShapes.Remarks.ProjectivelyUnique`** (line 41). `v` is projectively unique: each isomorphism from its face lattice to that of a polytope is induced by a projective map.
 
 ```lean
 def NamelessShapes.Remarks.ProjectivelyUnique : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -7331,7 +7331,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope).
 
 <a id="def-namelessshapes-remarks-q"></a>
-**`NamelessShapes.Remarks.q`** (line 41). The vertices of a regular tetrahedron in `ℝ³`.
+**`NamelessShapes.Remarks.q`** (line 47). The vertices of a regular tetrahedron in `ℝ³`.
 
 ```lean
 def NamelessShapes.Remarks.q : Fin 4 → Fin 3 → ℝ :=
@@ -7339,7 +7339,7 @@ def NamelessShapes.Remarks.q : Fin 4 → Fin 3 → ℝ :=
 ```
 
 <a id="def-namelessshapes-remarks-vtx"></a>
-**`NamelessShapes.Remarks.vtx`** (line 43). The points `(q_i, 0)` of `ℝ³ × ℝ`.
+**`NamelessShapes.Remarks.vtx`** (line 49). The points `(q_i, 0)` of `ℝ³ × ℝ`.
 
 ```lean
 def NamelessShapes.Remarks.vtx : Fin 4 → EuclideanSpace ℝ (Fin 4) :=
@@ -7351,7 +7351,7 @@ fun (i : Fin 4) ↦
 Uses: [`NamelessShapes.Remarks.q`](#def-namelessshapes-remarks-q), [`NamelessShapes.Challenge.point`](VERIFY.md#def-namelessshapes-challenge-point).
 
 <a id="def-namelessshapes-remarks-axis"></a>
-**`NamelessShapes.Remarks.axis`** (line 45). The vector `(0, 1)` of `ℝ³ × ℝ`.
+**`NamelessShapes.Remarks.axis`** (line 51). The vector `(0, 1)` of `ℝ³ × ℝ`.
 
 ```lean
 def NamelessShapes.Remarks.axis : EuclideanSpace ℝ (Fin 4) :=
@@ -7361,7 +7361,7 @@ NamelessShapes.Challenge.point ![0, 0, 0, 1]
 Uses: [`NamelessShapes.Challenge.point`](VERIFY.md#def-namelessshapes-challenge-point).
 
 <a id="def-namelessshapes-remarks-tetrot"></a>
-**`NamelessShapes.Remarks.tetRot`** (line 48). The rotations of the regular tetrahedron, acting on `ℝ³ × ℝ`: the linear isometries with determinant `1` that fix `(0, 1)` and map the set of the vertices `(q_i, 0)` onto itself.
+**`NamelessShapes.Remarks.tetRot`** (line 54). The rotations of the regular tetrahedron, acting on `ℝ³ × ℝ`: the linear isometries with determinant `1` that fix `(0, 1)` and map the set of the vertices `(q_i, 0)` onto itself.
 
 ```lean
 def NamelessShapes.Remarks.tetRot : Subgroup (NamelessShapes.Challenge.O 4) :=
@@ -7377,7 +7377,7 @@ def NamelessShapes.Remarks.tetRot : Subgroup (NamelessShapes.Challenge.O 4) :=
 Uses: [`NamelessShapes.Challenge.O`](VERIFY.md#def-namelessshapes-challenge-o), [`NamelessShapes.Remarks.vtx`](#def-namelessshapes-remarks-vtx), [`NamelessShapes.Remarks.axis`](#def-namelessshapes-remarks-axis).
 
 <a id="def-namelessshapes-remarks-istetrahedral"></a>
-**`NamelessShapes.Remarks.IsTetrahedral`** (line 209). The parts of the claim for one polytope `v`: it is a projectively unique `4`-polytope with one class with names; the `12` isometries of `tetRot` permute its vertices, and `s` is the isomorphism from `tetRot` to the group of its automorphisms that this gives; and they are the only affine maps that take the set of the vertices onto itself.
+**`NamelessShapes.Remarks.IsTetrahedral`** (line 215). The parts of the claim for one polytope `v`: it is a projectively unique `4`-polytope with one class with names; the `12` isometries of `tetRot` permute its vertices, and `s` is the isomorphism from `tetRot` to the group of its automorphisms that this gives; and they are the only affine maps that take the set of the vertices onto itself.
 
 ```lean
 def NamelessShapes.Remarks.IsTetrahedral : {V : Type} → (V → Fin 4 → ℝ) → Prop :=
@@ -7399,7 +7399,7 @@ Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-chall
 ### File `NamelessShapes/ReversedLine.lean`
 
 <a id="def-namelessshapes-reflections-isexchange"></a>
-**`NamelessShapes.Reflections.IsExchange`** (line 1315). The two exceptional kinds of automorphisms, (i) and (ii) of Theorem 8.1.
+**`NamelessShapes.Reflections.IsExchange`** (line 1321). The two exceptional kinds of automorphisms, (i) and (ii) of Theorem 8.1.
 
 ```lean
 def NamelessShapes.Reflections.IsExchange : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Equiv.Perm V → Prop :=
@@ -7420,7 +7420,7 @@ Uses: [`NamelessShapes.Challenge.IsFacet`](VERIFY.md#def-namelessshapes-challeng
 ### File `NamelessShapes/ReversedLinesFixedShapes.lean`
 
 <a id="def-namelessshapes-reflections-fixedshapes"></a>
-**`NamelessShapes.Reflections.FixedShapes`** (line 44). `M(P)^s`: the classes with names that the permutation `s` fixes.
+**`NamelessShapes.Reflections.FixedShapes`** (line 50). `M(P)^s`: the classes with names that the permutation `s` fixes.
 
 ```lean
 def NamelessShapes.Reflections.FixedShapes : {V : Type} →
@@ -7437,7 +7437,7 @@ Uses: [`NamelessShapes.Challenge.ShapeSpace`](VERIFY.md#def-namelessshapes-chall
 ### File `NamelessShapes/SameCuts.lean`
 
 <a id="def-namelessshapes-samecuts-rationalcuts"></a>
-**`NamelessShapes.SameCuts.RationalCuts`** (line 56). The numbers of the cuts are rational: `κ` is rational, all entries of the vectors `a^r_l` are rational, and the entries `a^r_{l,H}`, `H ⊃ l`, are positive.
+**`NamelessShapes.SameCuts.RationalCuts`** (line 62). The numbers of the cuts are rational: `κ` is rational, all entries of the vectors `a^r_l` are rational, and the entries `a^r_{l,H}`, `H ⊃ l`, are positive.
 
 ```lean
 def NamelessShapes.SameCuts.RationalCuts : {m n : ℕ} →
@@ -7458,7 +7458,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] {S : Set (Fin n → ℝ)}
 Uses: [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.Fc`](#def-pl-n2-fc), [`PL.N2.Eg`](#def-pl-n2-eg), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn).
 
 <a id="def-namelessshapes-samecuts-regularcoefficients"></a>
-**`NamelessShapes.SameCuts.RegularCoefficients`** (line 402). The coefficients of the form `φ y` are regular functions of `y`: the coefficient of the first coordinate of `ℝ × ℝ^d` and those of the coordinates `x_k` of `ℝ^d`.
+**`NamelessShapes.SameCuts.RegularCoefficients`** (line 408). The coefficients of the form `φ y` are regular functions of `y`: the coefficient of the first coordinate of `ℝ × ℝ^d` and those of the coordinates `x_k` of `ℝ^d`.
 
 ```lean
 def NamelessShapes.SameCuts.RegularCoefficients : {m n : ℕ} →
@@ -7474,7 +7474,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `NamelessShapes/ShortProofs/WeakSystems.lean`
 
 <a id="def-short4-a-dg"></a>
-**`Short4.A.dg`** (line 36). The signs q_1, .., q_k, then their product, then 1.
+**`Short4.A.dg`** (line 42). The signs q_1, .., q_k, then their product, then 1.
 
 ```lean
 def Short4.A.dg : (k n : ℕ) → (Fin k → ℤˣ) →* Fin n → ℤˣ :=
@@ -7488,7 +7488,7 @@ fun (k n : ℕ) ↦
 ### File `NamelessShapes/SmallClaims.lean`
 
 <a id="def-namelessshapes-remarks-onleg"></a>
-**`NamelessShapes.Remarks.onLeg`** (line 110). The point with the parameter `t` on the leg `k`.
+**`NamelessShapes.Remarks.onLeg`** (line 116). The point with the parameter `t` on the leg `k`.
 
 ```lean
 def NamelessShapes.Remarks.onLeg : {m : ℕ} → Fin m → ↑(Set.Ico 0 1) → NamelessShapes.Challenge.Star m :=
@@ -7499,7 +7499,7 @@ fun {m : ℕ} (k : Fin m) (t : ↑(Set.Ico 0 1)) ↦
 Uses: [`NamelessShapes.Challenge.Star`](VERIFY.md#def-namelessshapes-challenge-star).
 
 <a id="def-namelessshapes-remarks-tip"></a>
-**`NamelessShapes.Remarks.tip`** (line 165). The ends of the letter `Y`: `(0, -1)`, `(1, 1)` and `(-1, 1)`.
+**`NamelessShapes.Remarks.tip`** (line 171). The ends of the letter `Y`: `(0, -1)`, `(1, 1)` and `(-1, 1)`.
 
 ```lean
 def NamelessShapes.Remarks.tip : Fin 3 → ℝ × ℝ :=
@@ -7507,7 +7507,7 @@ def NamelessShapes.Remarks.tip : Fin 3 → ℝ × ℝ :=
 ```
 
 <a id="def-namelessshapes-remarks-lettery"></a>
-**`NamelessShapes.Remarks.letterY`** (line 168). An open letter `Y` in the plane: the segments from `0` to the three tips, without the tips.
+**`NamelessShapes.Remarks.letterY`** (line 174). An open letter `Y` in the plane: the segments from `0` to the three tips, without the tips.
 
 ```lean
 def NamelessShapes.Remarks.letterY : Set (ℝ × ℝ) :=
@@ -7519,7 +7519,7 @@ Uses: [`NamelessShapes.Remarks.tip`](#def-namelessshapes-remarks-tip).
 ### File `NamelessShapes/StepsForTheHosts.lean`
 
 <a id="def-namelessshapes-remarks-sectionfourtwo"></a>
-**`NamelessShapes.Remarks.SectionFourTwo`** (line 45). What Section 4.2 proves about the polytope `P` with its large hosts `L`: the equation (4.1), its converse, the Steps 4.a to 4.e, and the conclusion.
+**`NamelessShapes.Remarks.SectionFourTwo`** (line 51). What Section 4.2 proves about the polytope `P` with its large hosts `L`: the equation (4.1), its converse, the Steps 4.a to 4.e, and the conclusion.
 
 ```lean
 structure NamelessShapes.Remarks.SectionFourTwo {r : ℕ} {G : Type} [Group G] {H : PL.N2.Ex.Host r} {W : Type}
@@ -7585,7 +7585,7 @@ constructor:
 Uses: [`PL.N2.Ex.Host.nA`](#def-pl-n2-ex-host-na), [`PL.N2.Ex.Host.U`](#def-pl-n2-ex-host-u), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.N2.Ex.Host.cubeU`](#def-pl-n2-ex-host-cubeu), [`PL.N2.Ex.Large`](#def-pl-n2-ex-large), [`PL.N2.Ex.Large.Side`](#def-pl-n2-ex-large-side), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.N2.Ex.Host.Ex`](#def-pl-n2-ex-host-ex), [`PL.N2.Ex.Large.Cube`](#def-pl-n2-ex-large-cube), [`PL.N2.Ex.Host.sideU`](#def-pl-n2-ex-host-sideu), [`PL.N2.Ex.Host.fn`](#def-pl-n2-ex-host-fn), [`PL.N2.Ex.Host.pt`](#def-pl-n2-ex-host-pt), [`PL.N2.Ex.Host`](#def-pl-n2-ex-host), [`PL.N2.Ex.Large.Keeps`](#def-pl-n2-ex-large-keeps), [`PL.N2.Ex.Host.valid`](#def-pl-n2-ex-host-valid), [`PL.N2.Ex.Pt`](#def-pl-n2-ex-pt), [`PL.N2.Ex.Host.nB`](#def-pl-n2-ex-host-nb), [`PL.N2.Ex.Large.Fq`](#def-pl-n2-ex-large-fq).
 
 <a id="def-namelessshapes-remarks-kk"></a>
-**`NamelessShapes.Remarks.KK`** (line 116). `K_y = X_y ∩ {all E^r_l[y] ≥ 0} ∩ {all h_v[y] ≥ 0}`.
+**`NamelessShapes.Remarks.KK`** (line 122). `K_y = X_y ∩ {all E^r_l[y] ≥ 0} ∩ {all h_v[y] ≥ 0}`.
 
 ```lean
 def NamelessShapes.Remarks.KK : {m n : ℕ} →
@@ -7613,7 +7613,7 @@ fun {m n : ℕ} {G V : Type} [Group G] [MulAction G V] [Fintype V] {E0 H0 : Fins
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.CutData`](#def-pl-n2-cutdata), [`PL.N2.CutData.Ec`](#def-pl-n2-cutdata-ec), [`PL.N2.Eg`](#def-pl-n2-eg), [`PL.N2.Idx`](#def-pl-n2-idx), [`PL.N2.turn`](#def-pl-n2-turn), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.N2.hv`](#def-pl-n2-hv).
 
 <a id="def-namelessshapes-remarks-uu"></a>
-**`NamelessShapes.Remarks.UU`** (line 120). `U_v[y] = {h_v[y] ≤ 0, p ≥ 0 for all p in I_v}`.
+**`NamelessShapes.Remarks.UU`** (line 126). `U_v[y] = {h_v[y] ≤ 0, p ≥ 0 for all p in I_v}`.
 
 ```lean
 def NamelessShapes.Remarks.UU : {m n : ℕ} →
@@ -7639,7 +7639,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.N2.fm`](#def-pl-n2-fm), [`PL.N
 ### File `NamelessShapes/StrongGoodStars.lean`
 
 <a id="def-namelessshapes-stronggoodstars-serves"></a>
-**`NamelessShapes.StrongGoodStars.Serves`** (line 35). The number `ε` serves for the star `(h0; p0)` in the sense of Appendix A of the companion paper: each regular family of stars with coefficients that differ from those of `(h0; p0)` by less than `ε` has, with numbers `f ≥ 1`, `k` and `N0`, for every `N ≥ N0` hosts with more than `N` vertices and with a large layout with the numbers `(N, k, f)`.
+**`NamelessShapes.StrongGoodStars.Serves`** (line 41). The number `ε` serves for the star `(h0; p0)` in the sense of Appendix A of the companion paper: each regular family of stars with coefficients that differ from those of `(h0; p0)` by less than `ε` has, with numbers `f ≥ 1`, `k` and `N0`, for every `N ≥ N0` hosts with more than `N` vertices and with a large layout with the numbers `(N, k, f)`.
 
 ```lean
 def NamelessShapes.StrongGoodStars.Serves : (r : ℕ) →
@@ -7668,7 +7668,7 @@ Uses: [`MarkedFacets.LargeLayouts.IsHostFamily`](#def-markedfacets-largelayouts-
 ### File `NamelessShapes/SymmetryLociAll.lean`
 
 <a id="def-namelessshapes-reflections-symmetricclasses"></a>
-**`NamelessShapes.Reflections.symmetricClasses`** (line 139). The classes without names that contain a realization with a projective symmetry other than the identity.
+**`NamelessShapes.Reflections.symmetricClasses`** (line 145). The classes without names that contain a realization with a projective symmetry other than the identity.
 
 ```lean
 def NamelessShapes.Reflections.symmetricClasses : {V : Type} →
@@ -7683,7 +7683,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`NamelessShapes.Challenge.IsProjIso`](VERIFY.md#def-namelessshapes-challenge-isprojiso), [`NamelessShapes.Challenge.IsCombIso`](VERIFY.md#def-namelessshapes-challenge-iscombiso), [`NamelessShapes.Challenge.Realization`](VERIFY.md#def-namelessshapes-challenge-realization), [`NamelessShapes.Challenge.Aut`](VERIFY.md#def-namelessshapes-challenge-aut), [`NamelessShapes.Challenge.IsPolytope`](VERIFY.md#def-namelessshapes-challenge-ispolytope), [`NamelessShapes.Challenge.cls₀`](VERIFY.md#def-namelessshapes-challenge-cls-sub0), [`NamelessShapes.Challenge.ShapeSpace₀`](VERIFY.md#def-namelessshapes-challenge-shapespace-sub0).
 
 <a id="def-namelessshapes-reflections-planecircle"></a>
-**`NamelessShapes.Reflections.planeCircle`** (line 159). The circle in the plane.
+**`NamelessShapes.Reflections.planeCircle`** (line 165). The circle in the plane.
 
 ```lean
 def NamelessShapes.Reflections.planeCircle : Set (Fin 2 → ℝ) :=
@@ -7693,7 +7693,7 @@ def NamelessShapes.Reflections.planeCircle : Set (Fin 2 → ℝ) :=
 ### File `NamelessShapes/TheoremAWithoutHypothesis.lean`
 
 <a id="def-namelessshapes-triangulation-theorem-a-full"></a>
-**`NamelessShapes.Triangulation.Theorem_A_full`** (line 120). **Theorem A** without a hypothesis.
+**`NamelessShapes.Triangulation.Theorem_A_full`** (line 126). **Theorem A** without a hypothesis.
 
 ```lean
 def NamelessShapes.Triangulation.Theorem_A_full : Prop :=
@@ -7746,7 +7746,7 @@ Uses: [`NamelessShapes.Challenge.IsComplex`](VERIFY.md#def-namelessshapes-challe
 ### File `NamelessShapes/Triangulation.lean`
 
 <a id="def-namelessshapes-triangulation-theorem-6-1"></a>
-**`NamelessShapes.Triangulation.Theorem_6_1`** (line 167). **Theorem 6.1**, as a proposition.
+**`NamelessShapes.Triangulation.Theorem_6_1`** (line 173). **Theorem 6.1**, as a proposition.
 
 ```lean
 def NamelessShapes.Triangulation.Theorem_6_1 : Prop :=
