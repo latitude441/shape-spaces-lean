@@ -27,7 +27,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "formalizes"
-    note: "An edition of the same paper, dated December 2026, that is not public; same author. Of the compared statements only Corollary 4.5 comes from it. NamelessShapes/CORRESPONDENCE.md quotes its text beside the Lean statement."
+    note: "An edition of the same paper, dated December 2026, that is not public; same author. Of the compared statements only Corollary 4.5 comes from it. NamelessShapes/CORRESPONDENCE.md quotes its text beside the Lean statement. This source cannot be confirmed from outside; the statement rests on its Lean proof alone, and no priority is claimed from the edition."
     author_endorsement: "participated"
   - title: "The universality theorems on the classification problem of configuration varieties and convex polytopes varieties"
     authors:

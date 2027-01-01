@@ -15,11 +15,15 @@ Lean 4 proofs of the theorems of the paper *Projective realization spaces of unl
 **Then see [VERIFY.md](VERIFY.md).** For each main theorem it has the informal statement, the Lean name, the exact Lean statement, the definitions in words, the axioms, the hypotheses, the version and the commands. The guide has three more parts: `VERIFY-STATEMENTS.md`, `VERIFY-ADDED.md` and `VERIFY-DEFINITIONS.md`. [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) lists the mathematical sentences of the longer edition that have no number, and says for each one if it is formalized. GitHub can show the long files `VERIFY-STATEMENTS.md`, `VERIFY-DEFINITIONS.md` and `NamelessShapes/CORRESPONDENCE.md` as plain text, without working links; open them in a Markdown viewer on your own computer.
 
 **Paper.** W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, January 2027, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The link opens the newest version that is public. As long as version 2 is not public there, it opens version 1. The two versions have the same numbered statements; version 2 corrects some sentences, figures and proofs. Corollary 4.5 and eight more statements that are proved here are in neither of them; they come from a longer edition that is not public.
-**Release:** `shape-spaces-v2.5`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Release:** `shape-spaces-v2.6`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-## New in release `shape-spaces-v2.5`
+## New in release `shape-spaces-v2.6`
 
-Only texts changed. `formalization.yaml` now has the longer edition and the article of Adiprasito and Ziegler (2015) as sources, and `README.md`, [VERIFY.md](VERIFY.md) and [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) name the longer edition more exactly. The date of version 2 of the paper is now January 2027, and some sentences on the versions of the paper, on earlier releases and on the builds are corrected. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.4`, byte for byte.
+Only texts changed. `formalization.yaml` now says that the longer edition cannot be confirmed from outside and that no priority is claimed from it. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.5`, byte for byte.
+
+## Release `shape-spaces-v2.5`
+
+In that release only texts changed. `formalization.yaml` now has the longer edition and the article of Adiprasito and Ziegler (2015) as sources, and `README.md`, [VERIFY.md](VERIFY.md) and [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) name the longer edition more exactly. The date of version 2 of the paper is now January 2027, and some sentences on the versions of the paper, on earlier releases and on the builds are corrected. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.4`, byte for byte.
 
 ## Release `shape-spaces-v2.4`
 
@@ -96,9 +100,9 @@ elan then installs the Lean version that `lean-toolchain` names. The check:
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v2.5    # the tag of the release
+git checkout shape-spaces-v2.6    # the tag of the release
 # the hash step: it must print the eleven lines of VERIFY.md, Section 4
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.5:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.6:$f")  $f"; done
 git status --porcelain            # must print nothing: your files are those of the tag
 lake exe cache get               # compiled Mathlib, for the commit in lake-manifest.json
 bash check.sh NamelessShapes      # about 25 minutes; step 1 prints nothing until it ends
@@ -124,7 +128,7 @@ bash check.sh NamelessShapes      # about 25 minutes; step 1 prints nothing unti
 | Memory | up to 5.8 GB for one Lean process, and up to 20 GB for all processes together at one moment. This is resident memory; it counts the compiled Mathlib, which the processes share, once for each of them |
 | Disk | 17 GB in all: the build 5.5 GB, Mathlib and its packages 7.3 GB, Lean 3.1 GB in `~/.elan`, the download cache 0.5 GB in `~/.cache/mathlib` |
 
-For release `shape-spaces-v2.2` we built all 893 Lean files, with `LEAN_NUM_THREADS=4`, on a machine that many other programs used at the same time: the 889 files of `Library/` and `NamelessShapes/` took about one hour, with one interruption after which the build went on, and the four files of `AuditExtra/` took less than one minute. So we have no build of all files of that release from an empty folder without a stop. We have one for `shape-spaces-v2.5`: all 895 Lean files in 31 minutes, with `LEAN_NUM_THREADS=10`, on a rented machine that ran other builds at the same time.
+For release `shape-spaces-v2.2` we built all 893 Lean files, with `LEAN_NUM_THREADS=4`, on a machine that many other programs used at the same time: the 889 files of `Library/` and `NamelessShapes/` took about one hour, with one interruption after which the build went on, and the four files of `AuditExtra/` took less than one minute. So we have no build of all files of that release from an empty folder without a stop. We have one for the Lean files of `shape-spaces-v2.5`, which are those of this release: all 895 Lean files in 31 minutes, with `LEAN_NUM_THREADS=10`, on a rented machine that ran other builds at the same time.
 
 **Fewer processors or less memory.** `LEAN_NUM_THREADS=4 bash check.sh NamelessShapes` runs at most four Lean processes at one time. It takes longer. Without this line Lean uses all processors of the machine, and each process needs its own memory. We did not test a machine with 16 GB.
 
@@ -189,7 +193,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `shape-spaces-v2.5`. `git rev-parse 'shape-spaces-v2.5^{commit}'` prints its commit. The tag `shape-spaces-v2.4` is the release before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.5`.
+- This repository: the tag `shape-spaces-v2.6`. `git rev-parse 'shape-spaces-v2.6^{commit}'` prints its commit. The tags `shape-spaces-v2.5` and `shape-spaces-v2.4` are the two releases before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.5`.
 
 ## Licence
 

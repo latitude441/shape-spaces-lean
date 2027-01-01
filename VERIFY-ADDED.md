@@ -1,6 +1,6 @@
 # Verification guide, fourth part: statements without a number that the releases `shape-spaces-v2.1` and `shape-spaces-v2.2` add
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.5`. It has the 6 entries for claims in the text without a number that release `shape-spaces-v2.1` added (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use. The last part has the 3 entries (5 theorems) that release `shape-spaces-v2.2` adds to the table. Their proofs are older; no reader has compared them with the print.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.6`. It has the 6 entries for claims in the text without a number that release `shape-spaces-v2.1` added (14 theorems), in the form of [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and then the definitions that only they use. The last part has the 3 entries (5 theorems) that release `shape-spaces-v2.2` adds to the table. Their proofs are older; no reader has compared them with the print.
 
 The printed text is quoted from `CORRESPONDENCE.md`. The statements, the axioms and the definitions are what Lean prints for the compiled files. The verdicts of the readers are in the notes of each entry; the folder `NamelessShapes/Readings/` has what the readers saw and wrote. Three of the six entries are FAITHFUL ON A SMALLER SCOPE: the note says what is missing.
 

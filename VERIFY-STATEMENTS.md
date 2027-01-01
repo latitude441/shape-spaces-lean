@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.5`. "Section 1", "Section 4" and "Section 5" are sections of that file.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.6`. "Section 1", "Section 4" and "Section 5" are sections of that file.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table; the six rows that release `shape-spaces-v2.1` added and the three that release `shape-spaces-v2.2` adds are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
