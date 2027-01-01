@@ -1,7 +1,7 @@
 # Verification guide: *Projective realization spaces of unlabeled polytopes and equivariant universality*
 
 This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `shape-spaces-v2.5` of https://github.com/latitude441/shape-spaces-lean.
-The paper: W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661).
+The paper: W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, January 2027, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661).
 The statements and the axiom lists below were printed by Lean from the compiled files; "Look at one theorem yourself" in Section 5 names the options of the printer and prints the same text. `CORRESPONDENCE.md` compares each statement with the printed text.
 Nine statements that are proved here are not in the paper, neither in version 1 nor in version 2: Theorem 4.3, Corollaries 4.4 to 4.6, Corollary 5.2, Theorem 8.16, Lemmas 8.17 and 8.18 and Theorem 8.19. They come from a longer edition of the paper, dated December 2026, which is not public. They are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), and `README.md` names their files. Where the other pages and the comments of the Lean files give the number or the printed text of one of these nine statements as that of the paper, they mean the longer edition. Release `shape-spaces-v2.1` added claims of the text that have no number; they are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Release `shape-spaces-v2.2` adds one statement for Theorem 8.9 (Section 1.11), new readings of the main statements, and [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md), the list of the mathematical sentences without a number.
 Release `shape-spaces-v2.3` has the same theorems as `shape-spaces-v2.2`. Its Lean files are converted to the module system of Lean, and four files for a registry are new in the root folder. Release `shape-spaces-v2.4` has the same theorems again; the root file `Challenge.lean` now states the printed form of each main theorem, Theorem 8.9 among them, and also Corollary 4.5 of the longer edition. Release `shape-spaces-v2.5` has the Lean files of `shape-spaces-v2.4`, byte for byte; only texts changed. Section 5 says what was run on these Lean files.
@@ -1740,7 +1740,7 @@ for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.jso
 1dd297e35299aee7c5777c13f2ec818d603205b2  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 a608116a6b95ce5e8a904c3fc4514e953635b5ab  comparator.json
-532bc26d62b1fb68f9eb3e1a78801933e092d34f  formalization.yaml
+9aff38b8152bf7b1c488cb52c7d3d5caa4a8415b  formalization.yaml
 5c2e2758bec824d70362570f942e8056fba2d94a  Challenge.lean
 3ea3cbc999bfbe3f7bd5f2607cd48715eb5aa77c  Solution.lean
 b5879bb418cd72c96069bff5843eac186f599523  Library
@@ -1769,7 +1769,7 @@ bash check.sh NamelessShapes
 
 The last line must be `CHECK PASS: NamelessShapes`. The script builds the paper, `AuditExtra/` and the library, lists the axioms of 348 names (the theorems of the table and of `Solution.lean`, every theorem of `AuditExtra/`, and the proposition `SurfacesAreTriangulable`; the script calls them all theorems), and compares the list with `NamelessShapes/AXIOMS.txt`. It does not compare the statements of theorems with this guide; the hashes of Section 4 do. If a file has a changed statement together with a proof of it, the script can still pass.
 
-**What was run for `shape-spaces-v2.5`, and what was not.** The runs in this table, without the last row, were on 1 January 2027, on a rented Linux machine, on the files of this release, with the toolchain and the packages of Section 4 and the compiled Mathlib of `lake exe cache get`. After them only this page changed.
+**What was run for `shape-spaces-v2.5`, and what was not.** The runs in this table, without the last row, were on 1 January 2027, on a rented Linux machine, on the Lean files, the settings and the `check.sh` of this release, with the toolchain and the packages of Section 4 and the compiled Mathlib of `lake exe cache get`. After them only texts changed: this page, `README.md`, `CITATION.cff` and `formalization.yaml`.
 
 | Run | Result |
 |---|---|
@@ -1803,7 +1803,7 @@ lake comparator --config comparator.json
 | Memory | up to 5.8 GB for one Lean process, and up to 20 GB for all processes together at one moment. This is resident memory; it counts the compiled Mathlib, which the processes share, once for each of them |
 | Disk | 17 GB in all: the build 5.5 GB, Mathlib and its packages 7.3 GB, Lean 3.1 GB in `~/.elan`, the download cache 0.5 GB in `~/.cache/mathlib` |
 
-For release `shape-spaces-v2.2` we built all 893 Lean files, with `LEAN_NUM_THREADS=4`, on a machine that many other programs used at the same time: the 889 files of `Library/` and `NamelessShapes/` took about one hour, with one interruption after which the build went on, and the four files of `AuditExtra/` took less than one minute. So we have no build of all files from an empty folder without a stop.
+For release `shape-spaces-v2.2` we built all 893 Lean files, with `LEAN_NUM_THREADS=4`, on a machine that many other programs used at the same time: the 889 files of `Library/` and `NamelessShapes/` took about one hour, with one interruption after which the build went on, and the four files of `AuditExtra/` took less than one minute. So we have no build of all files of that release from an empty folder without a stop. We have one for `shape-spaces-v2.5`: all 895 Lean files in 31 minutes, with `LEAN_NUM_THREADS=10`, on a rented machine that ran other builds at the same time.
 
 **Fewer processors or less memory.** `LEAN_NUM_THREADS=4 bash check.sh NamelessShapes` runs at most four Lean processes at one time. It takes longer. Without this line Lean uses all processors of the machine, and each process needs its own memory. We did not test a machine with 16 GB.
 
@@ -1898,7 +1898,7 @@ bwrap --ro-bind / / true && echo "the sandbox works"
 
 In most containers this fails with `Creating new namespace failed: Operation not permitted`. Then you have two choices. The better one is a virtual machine or a real machine. The other one is to add the option `--inadvisably-no-sandbox` after `lake comparator` in the last line of the block. Lean then prints that the run is not trustworthy: the sandbox protects the verdict against a hostile file that attacks the program itself. So this run shows that the statements agree, that only the three axioms are used and that the kernel accepts the proofs, if you trust that no file here attacks the checker.
 
-Our runs of this long comparison on earlier releases were in a container and without the sandbox. On the files of release `shape-spaces-v2.2` we ran the block above with the two options `--paranoid --inadvisably-no-sandbox` for all 32 statements. The program ended with "Your solution is okay!": the 32 statements agree, only the three axioms are used, and all six checkers accept the proofs (the Lean kernel in paranoid mode, lean4lean, nanoda, con-leche, con-ron and the default Lean kernel). This run took 33 minutes. We also ran the comparison with a changed challenge, in which Theorem 8.9 has the number 8 in the place of 9. The program rejected it with "Challenge and solution theorem statement do not match: 'AuditExtra.Solution.Theorem_8_9'". The run on the Lean files of this release is in the table at the start of this section: it had the sandbox, and it used the default kernel of Lean only. The files of this step need about 1 GB of disk.
+Our runs of this long comparison on releases before `shape-spaces-v2.4` were in a container and without the sandbox. On the files of release `shape-spaces-v2.2` we ran the block above with the two options `--paranoid --inadvisably-no-sandbox` for all 32 statements. The program ended with "Your solution is okay!": the 32 statements agree, only the three axioms are used, and all six checkers accept the proofs (the Lean kernel in paranoid mode, lean4lean, nanoda, con-leche, con-ron and the default Lean kernel). This run took 33 minutes. We also ran the comparison with a changed challenge, in which Theorem 8.9 has the number 8 in the place of 9. The program rejected it with "Challenge and solution theorem statement do not match: 'AuditExtra.Solution.Theorem_8_9'". The run on the Lean files of this release is in the table at the start of this section: it had the sandbox, and it used the default kernel of Lean only. The files of this step need about 1 GB of disk.
 
 **Run the kernel again on the compiled files:**
 

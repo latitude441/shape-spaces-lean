@@ -20,7 +20,7 @@ sources:
     id: "doi:10.5281/zenodo.25703661"
     type: "paper"
     relationship: "formalizes"
-    note: "The paper of which this is the formalization, version 2, December 2026; same author. The DOI is that of all versions. On 1 January 2027 it opens version 1, posted on 28 December 2026 under the same title; both versions have the same numbered statements. Corollary 4.5 is in neither of them; it comes from a longer edition that is not public."
+    note: "The paper of which this is the formalization, version 2, January 2027; same author. The DOI is that of all versions and opens the newest one that is public. Version 1 was posted on 28 December 2026 under the same title; both versions have the same numbered statements. Corollary 4.5 is in neither of them; it comes from a longer edition that is not public."
     author_endorsement: "participated"
   - title: "Projective realization spaces of unlabeled polytopes and equivariant universality (longer edition, unpublished)"
     authors:
