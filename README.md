@@ -193,7 +193,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `shape-spaces-v2.6`. `git rev-parse 'shape-spaces-v2.6^{commit}'` prints its commit. The tags `shape-spaces-v2.5` and `shape-spaces-v2.4` are the two releases before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.5`.
+- This repository: the tag `shape-spaces-v2.6`. `git rev-parse 'shape-spaces-v2.6^{commit}'` prints its commit. The tags `shape-spaces-v2.5` and `shape-spaces-v2.4` are the two releases before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.6`.
 
 ## Licence
 
