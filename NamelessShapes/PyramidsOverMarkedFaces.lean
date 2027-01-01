@@ -7,8 +7,6 @@ module
 public import NamelessShapes.SmallClaims
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Lean:
 * "we may assume that all Phi_j have dimension d-1": `facets_suffice`. If the statement of Theorem D holds in the dimension d for all data with dim Phi_j = d-1, then it holds for all data with dim Phi_j < d. `FacetStatementD` is `StatementD` of Challenge.lean, word for word, with r_j + 1 = d in place of r_j < d.
 * `pyr_up` of the library is the reduction for one family without a group: for each k there is a regular family F'(y) of realizations of one (r+k)-polytope and one list of names, the same for all y, that is a marked face of F'(y) with the shape F(y). It does not say where the apexes are; `pyramids_again` does.
 "Theorem D" is the theorem of Section 1 of the print with the conditions (1.1) and (1.2).
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `pyrs_step` SAME. `pyramids_again` SAME. `face_of_marked_face` STRONGER: for marked faces of each dimension, and in both directions. `marked_face_of_pyramid` SAME. `facets_suffice` SAME: an implication between two statements, as the printed
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `pyrs_step` SAME. `pyramids_again` SAME. `face_of_marked_face` STRONGER: for marked faces of each dimension, and in both directions. `marked_face_of_pyramid` SAME. `facets_suffice` SAME: an implication between two statements, as the printed
 reduction is; it does not prove Theorem D.
 -/
 

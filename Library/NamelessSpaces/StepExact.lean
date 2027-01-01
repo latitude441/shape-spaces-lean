@@ -8,8 +8,6 @@ public import Library.NamelessSpaces.StepPoly
 public import Library.KeptPolygonExact.FacetFix
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

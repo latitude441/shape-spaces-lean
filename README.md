@@ -2,29 +2,40 @@
 
 Lean 4 proofs of the theorems of the paper *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill. The statements are in `NamelessShapes/`. The proofs use `Library/`, which holds only the 796 files that this paper needs.
 
-**To judge the claims, read three files first:** `NamelessShapes/Challenge.lean` (313 lines), which states the main theorems from Mathlib definitions only, and `NamelessShapes/PrintedStatements.lean` (199 lines), which has the full printed forms of Theorems C and D, of Corollary 1.2, of Theorem 4.3 and of Corollaries 4.4 to 4.6. The third file is short: `AuditExtra/Challenge.lean` (99 lines) states the theorem on nine vertices and gives each main statement one name. The other statements of Sections 5 to 8 are not in these files. [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md) has the exact Lean statement of each of them beside the printed text.
+**To judge the claims, read `Challenge.lean`.** It states 12 theorems, with Mathlib as the only import. Eleven are statements of the paper: Theorems A to E and 8.9, Corollaries 1.1 to 1.4, and the sentence that condition (1.1) of Theorem D cannot be dropped. None of them says less than the print; Corollary 1.2, Theorem E and the sentence on (1.1) say more. The twelfth, Corollary 4.5, is not in the paper. It comes from a longer edition of the paper that is not public; the section "Statements from a longer edition" has the details. `Solution.lean` proves them, and `lake comparator --config comparator.json` checks that the two files agree. Theorem 4.3 and Corollaries 4.4 and 4.6 of the longer edition are stated in `NamelessShapes/PrintedStatements.lean` and are not part of this comparison. The other statements of Sections 5 to 8 are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), beside the printed text.
 
-**The theorem on nine vertices** (Theorem 8.9, the first theorem of the introduction) says: if an affine reflection maps the set of the vertices of a realization of a 4-polytope onto itself, and the component of its class is compact, then the polytope is projectively unique and has at most nine vertices; nine is attained. The Lean statement is `AuditExtra.Challenge.Theorem_8_9`, and `AuditExtra.Solution.Theorem_8_9` proves it. The proof uses `NamelessShapes.Reflections.mirror_compact_four` and `NamelessShapes.Reflections.nine_attained` in `NamelessShapes/MirrorDimensionFour.lean`. Releases before `shape-spaces-v2.2` have only these two theorems and no single statement. The comparison program of `VERIFY.md`, Section 5, now covers this theorem too.
+**The files behind it.** `NamelessShapes/Challenge.lean` (311 lines) has the definitions and the main theorems as propositions, `NamelessShapes/PrintedStatements.lean` (197 lines) has the full printed forms of Theorems C and D and of Corollary 1.2, and Theorem 4.3 and Corollaries 4.4 to 4.6 of the longer edition, and `AuditExtra/Challenge.lean` (97 lines) states the theorem on nine vertices and gives each main statement one name. The definitions in the root `Challenge.lean` are the same as in these three files.
+
+**The theorem on nine vertices** (Theorem 8.9) says: if an affine reflection maps the set of the vertices of a realization of a 4-polytope onto itself, and the component of its class is compact, then the polytope is projectively unique and has at most nine vertices; nine is attained. The Lean statement is `AuditExtra.Challenge.Theorem_8_9`, and `AuditExtra.Solution.Theorem_8_9` proves it. The proof uses `NamelessShapes.Reflections.mirror_compact_four` and `NamelessShapes.Reflections.nine_attained` in `NamelessShapes/MirrorDimensionFour.lean`. Releases before `shape-spaces-v2.2` have only these two theorems and no single statement. The comparison program of `VERIFY.md`, Section 5, now covers this theorem too.
 
 **Who wrote it.** Apart from the copied third-party files (see Licence), AI systems wrote the Lean statements and proofs. The paper has a statement on the use of AI systems.
 
-**Where the files come from.** The files here are an extract of a private working repository and were first published on 27 December 2026, except 23 files that were added for version 2 of the paper (22 Lean files and `NamelessShapes/Specification.md`). For version 2 we also changed 47 of the earlier Lean files: 45 of them only in their comments, and `PrintedStatements.lean` and `PrintedSolution.lean` also in the code, for Theorem 4.3 and Corollaries 4.4 to 4.6. The tables, the texts and the comments and messages of `check.sh` changed too. The releases `shape-spaces-v2.1` and `shape-spaces-v2.2` are for the same version of the paper. `shape-spaces-v2.1` adds five Lean files and the folder `NamelessShapes/Readings/`, and it changes one earlier Lean file, `DefinitionTies.lean`, in its comment only. `shape-spaces-v2.2` adds the four Lean files of `AuditExtra/` and changes no Lean file of the releases before it. The history of that repository, and the larger files from which many files of `Library/` were taken, are not public.
+**Where the files come from.** The files here are an extract of a private working repository and were first published on 27 December 2026, except 23 files that were added for the longer edition of the paper (22 Lean files and `NamelessShapes/Specification.md`). For the longer edition we also changed 47 of the earlier Lean files: 45 of them only in their comments, and `PrintedStatements.lean` and `PrintedSolution.lean` also in the code, for Theorem 4.3 and Corollaries 4.4 to 4.6. The tables, the texts and the comments and messages of `check.sh` changed too. The releases `shape-spaces-v2.1` and `shape-spaces-v2.2` are for the same edition. `shape-spaces-v2.1` adds five Lean files and the folder `NamelessShapes/Readings/`, and it changes one earlier Lean file, `DefinitionTies.lean`, in its comment only. `shape-spaces-v2.2` adds the four Lean files of `AuditExtra/` and changes no Lean file of the releases before it. The history of that repository, and the larger files from which many files of `Library/` were taken, are not public.
 
-**Then see [VERIFY.md](VERIFY.md).** For each main theorem it has the informal statement, the Lean name, the exact Lean statement, the definitions in words, the axioms, the hypotheses, the version and the commands. The guide has three more parts: `VERIFY-STATEMENTS.md`, `VERIFY-ADDED.md` and `VERIFY-DEFINITIONS.md`. [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) lists the mathematical sentences of the paper that have no number, and says for each one if it is formalized. GitHub can show the long files `VERIFY-STATEMENTS.md`, `VERIFY-DEFINITIONS.md` and `NamelessShapes/CORRESPONDENCE.md` as plain text, without working links; open them in a Markdown viewer on your own computer.
+**Then see [VERIFY.md](VERIFY.md).** For each main theorem it has the informal statement, the Lean name, the exact Lean statement, the definitions in words, the axioms, the hypotheses, the version and the commands. The guide has three more parts: `VERIFY-STATEMENTS.md`, `VERIFY-ADDED.md` and `VERIFY-DEFINITIONS.md`. [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) lists the mathematical sentences of the longer edition that have no number, and says for each one if it is formalized. GitHub can show the long files `VERIFY-STATEMENTS.md`, `VERIFY-DEFINITIONS.md` and `NamelessShapes/CORRESPONDENCE.md` as plain text, without working links; open them in a Markdown viewer on your own computer.
 
-**Paper.** W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). It is the third of three papers on prescribed realizations of polytopes. The link opens the newest version that is public. As long as version 2 is not public there, it opens version 1, which does not have the statements that version 2 adds; this repository quotes their printed text.
-**Release:** `shape-spaces-v2.3`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The link opens the newest version that is public. As long as version 2 is not public there, it opens version 1. The two versions have the same numbered statements and proofs. Corollary 4.5 and eight more statements that are proved here are in neither of them; they come from a longer edition that is not public.
+**Release:** `shape-spaces-v2.4`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-## New in release `shape-spaces-v2.3`
+## New in release `shape-spaces-v2.4`
 
-This release has no new theorem. All Lean files are now modules of the module system of Lean, with public imports and one public section; nothing else in the 893 files of `shape-spaces-v2.2` was changed. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` in the root folder are new, for the Palomar registry. On 31 December 2026 all 895 files were compiled and `lake comparator` accepted the 10 theorems of `Solution.lean`. `check.sh`, the comparison of 32 statements and `leanchecker` were not run on this release; [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), has the details.
+This release has no new theorem. Two things are different for a reader.
+
+- **No compared statement says less than the print now.** In `shape-spaces-v2.3` the root file `Challenge.lean` had Theorems C and D and Corollary 1.2 in forms that say less than the print. It now has the printed forms, and it also has Theorem 8.9 and, from the longer edition, Corollary 4.5. So `lake comparator` checks 12 theorems in the place of 10. Each of them was already proved in `NamelessShapes/` or `AuditExtra/`; `Solution.lean` names the proof.
+- **Cleaner files.** The switch `backward.privateInPublic` is gone from all Lean files, and so is a display option in one file. In the comments, "Reader verdict" is now "AI reader verdict". `lake build` now builds `AuditExtra`, `Challenge` and `Solution` too. The licence of the texts is now `NamelessShapes/LICENSE-TEXT.md`. `formalization.yaml` has the sources, the copied files and the differences from the print.
+
+Apart from `Challenge.lean` and `Solution.lean` in the root folder, no statement and no proof changed. [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), says what was run on this release.
+
+## Release `shape-spaces-v2.3`
+
+That release has no new theorem. All Lean files became modules of the module system of Lean, with public imports and one public section; nothing else in the 893 files of `shape-spaces-v2.2` was changed. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` in the root folder are new, for the Palomar registry. On 31 December 2026 all 895 files were compiled and `lake comparator` accepted the 10 theorems of `Solution.lean`. `check.sh`, the comparison of 32 statements and `leanchecker` were not run on that release.
 
 ## Release `shape-spaces-v2.2`
 
 That release has no new claim. It makes the comparison between the paper and the Lean statements easier to check.
 
 - **The theorem on nine vertices has one Lean statement.** Theorem 8.9 is `Theorem_8_9` in `AuditExtra/Challenge.lean`, with a proof in `AuditExtra/Solution.lean`. The last clause, that nine is attained, is now proved for the product of every two triangles; `nine_attained` has it for one triangle.
-- **One comparison for all main statements.** The comparison program of [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), covers 32 Lean theorems. For the paper these are Theorems A to E, Corollaries 1.1 to 1.4, Theorem 4.3, Corollaries 4.4 to 4.6, Theorem 8.9, the sentence that (1.1) is needed.
+- **One comparison for all main statements.** The comparison program of [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), covers 32 Lean theorems. These are, for the paper, Theorems A to E, Corollaries 1.1 to 1.4, Theorem 8.9 and the sentence that (1.1) is needed, and, for the longer edition, Theorem 4.3 and Corollaries 4.4 to 4.6.
 - **Two new readings of the main statements**, by AI readers from two makers that did not see the proofs. Each of them found all seven statements that we had changed on purpose. For the ten true statements one reader found no difference. The other one found one: the Lean form of Corollary 1.2 has fewer hypotheses than the print, so it says more. [NamelessShapes/Readings/main-statements/](NamelessShapes/Readings/main-statements/README.md) has what they saw and wrote, and also the verdicts of a first round, in which some conventions of the paper were missing. No person has compared the statements.
 - **A list of all mathematical sentences without a number**, with the 32 that are not formalized and the 5 that are formalized only in part: [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md). In the earlier releases this list was shorter and not complete.
 - **A corrected table of claims.** `CLAIMS.tsv` now names the theorems of `Solution.lean` in the rows of the main statements, and it has three rows more, for theorems that were in the files but not in the table: after Theorem 8.1, in Section 8.5 and after Question 9.2.
@@ -34,7 +45,7 @@ That release has no new claim. It makes the comparison between the paper and the
 
 The release before this one added Lean proofs of claims that the paper makes in its text without a number.
 
-| Place in the paper | What it says | Lean theorem, `NamelessShapes.PrintedSentences.` | File, in `NamelessShapes/` | Reader's verdict |
+| Place in the paper | What it says | Lean theorem, `NamelessShapes.PrintedSentences.` | File, in `NamelessShapes/` | AI reader's verdict |
 |---|---|---|---|---|
 | abstract, Section 1.1 | the shape spaces with names are, up to homeomorphism, exactly the non-empty basic sets | `shape_spaces_are_basic_sets`, `spaces_with_names` | `ShapeSpacesAndBasicSets.lean` | FAITHFUL |
 | after Corollary 6.7 | the centre of a star with an odd number of legs is the class of a realization with a projective symmetry of order two | `odd_star_symmetry`, `end_point_is_centre` | `ShapeSpacesAndBasicSets.lean` | FAITHFUL |
@@ -46,9 +57,11 @@ The release before this one added Lean proofs of claims that the paper makes in 
 
 The readers were AI systems that had not written the statements and did not see the proofs. `NamelessShapes/Readings/` has what they saw and wrote, also for the definitions tested in `DefinitionTies.lean`. [VERIFY-ADDED.md](VERIFY-ADDED.md) has the exact statements. Not every remark of the paper is in Lean: [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) has the list.
 
-## New in version 2 of the paper
+## Statements from a longer edition
 
-Version 2 of the paper adds nine numbered statements. This release, `shape-spaces-v2.1` and `shape-spaces-v2` have a proof of each of them; the release `shape-spaces-v1` does not. The statements of version 1 have their numbers and their Lean proofs as before.
+There is a longer edition of the paper, dated December 2026, which is not public. It has nine numbered statements that are not in the paper, neither in version 1 nor in version 2. The table lists them. This release, `shape-spaces-v2.1` and `shape-spaces-v2` have a proof of each of them; the release `shape-spaces-v1` does not. All other numbered statements have the same numbers in the paper and in the longer edition.
+
+The other pages of this repository and the comments of the Lean files were written beside the longer edition. Where they say "version 2 of the paper", or give the number or the printed text of one of these nine statements as that of the paper, they mean the longer edition. `TEXT-WITHOUT-NUMBERS.md` lists the sentences of the longer edition.
 
 | Statement | What it says | Lean theorem, in `NamelessShapes/` |
 |---|---|---|
@@ -63,7 +76,7 @@ Version 2 of the paper adds nine numbered statements. This release, `shape-space
 | Theorem 8.19 | a reflection reverses a line through each class that it fixes, apart from two exceptions | `NamelessShapes.Reflections.reversed_lines_fixed` in `ReversedLinesFixedShapes.lean` |
 
 Each of them has its row in `NamelessShapes/CLAIMS.tsv`, its printed text and the Lean statement in `NamelessShapes/CORRESPONDENCE.md`, and its axioms and definitions in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), under the same number. The files `KeptTools.lean`, `KeptHub.lean`, `KeptTable.lean`, `KeptCarrier.lean` and `KeptNormal.lean` hold steps of the proof of Theorem 8.16. The folder `Fields/` holds the proofs of Theorem 4.3 and Corollaries 4.4 to 4.6; the last part of `PrintedStatements.lean` states these four with Mathlib and the definitions of `Challenge.lean` only.
-The Lean statements of all nine were compared with the print by AI readers who did not see the proofs. Theorem 4.3, Corollaries 4.4, 4.5, 4.6 and 5.2 and Theorems 8.16 and 8.19 say the same as the print. Lemmas 8.17 and 8.18 say more: they do not need that `S` is a basic set. For 4.3 to 4.6 the readers saw the theorems of `Fields/`; Lean derives the printed forms from them. The entries in `CORRESPONDENCE.md` have the details.
+The Lean statements of all nine were compared with the text of the longer edition by AI readers who did not see the proofs. Theorem 4.3, Corollaries 4.4, 4.5, 4.6 and 5.2 and Theorems 8.16 and 8.19 say the same as that text. Lemmas 8.17 and 8.18 say more: they do not need that `S` is a basic set. For 4.3 to 4.6 the readers saw the theorems of `Fields/`; Lean derives the printed forms from them. The entries in `CORRESPONDENCE.md` have the details.
 
 ## Check
 
@@ -79,9 +92,9 @@ elan then installs the Lean version that `lean-toolchain` names. The check:
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v2.3    # the tag of the release
+git checkout shape-spaces-v2.4    # the tag of the release
 # the hash step: it must print the eleven lines of VERIFY.md, Section 4
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.3:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.4:$f")  $f"; done
 git status --porcelain            # must print nothing: your files are those of the tag
 lake exe cache get               # compiled Mathlib, for the commit in lake-manifest.json
 bash check.sh NamelessShapes      # about 25 minutes; step 1 prints nothing until it ends
@@ -117,23 +130,25 @@ Beside `NamelessShapes/` and `Library/`:
 
 | File or folder | Content |
 |---|---|
+| `Challenge.lean` | the 12 compared statements, 11 of the paper and Corollary 4.5 of the longer edition, with all definitions, from Mathlib only; each proof is `sorry` |
+| `Solution.lean`, `comparator.json` | the same 12 statements with their proofs, and the settings of the comparison |
 | `AuditExtra/Challenge.lean` | Theorem 8.9 as one statement, and one name for each other main statement |
 | `AuditExtra/Solution.lean` | a proof of each of them |
 | `AuditExtra/Sanity.lean`, `AuditExtra/Witness.lean` | tests of the definitions and of the hypotheses; they are not claims of the paper |
-| `TEXT-WITHOUT-NUMBERS.md` | the mathematical sentences without a number, formalized or not |
+| `TEXT-WITHOUT-NUMBERS.md` | the mathematical sentences of the longer edition without a number, formalized or not |
 
 In `NamelessShapes/`:
 
 | File | Content |
 |---|---|
-| `CLAIMS.tsv` | the numbered statements of the paper, and claims in the text without a number: printed number, label, Lean name, the theorem that the comparison program checks (column `challenge`), status, assumptions, and the second Lean proof, if there is one in `ShortProofs/` |
+| `CLAIMS.tsv` | the numbered statements of the paper and of the longer edition, and claims in the text without a number: printed number, label, Lean name, the theorem that the comparison program checks (column `challenge`), status, assumptions, and the second Lean proof, if there is one in `ShortProofs/` |
 | `CORRESPONDENCE.md` | for each statement: the printed text, the Lean statement, and the differences |
 | `SpecificationAudit.md` | for each definition: the Lean text in words, and the comparison with the definition in the paper; for standard notions also with the usual definition from general knowledge (no book page was opened) |
 | `Specification.md` | one page with the definitions of the basic notions, the statements of the main theorems, of Theorem 4.3 and of Corollaries 4.4 to 4.6, and their axioms |
 | `Readings/` | what the readers of the ten main statements and of the statements of release `shape-spaces-v2.1` saw and wrote |
 | `Challenge.lean` | the main theorems as propositions, Theorems C and D and Corollary 1.2 in a weaker form; the file imports Mathlib only and writes out every other definition |
 | `Solution.lean` | a proof of each proposition of `Challenge.lean` |
-| `PrintedStatements.lean` | Theorem C, Theorem D and Corollary 1.2 in the full printed form (`Challenge.lean` has weaker forms of these three), and Theorem 4.3 and Corollaries 4.4 to 4.6 |
+| `PrintedStatements.lean` | Theorem C, Theorem D and Corollary 1.2 in the full printed form (`Challenge.lean` has weaker forms of these three), and Theorem 4.3 and Corollaries 4.4 to 4.6 of the longer edition |
 | `PrintedSolution.lean` | a proof of each proposition of `PrintedStatements.lean` |
 | `Statements.lean` | the numbered statements of the paper under names that follow their labels; `CLAIMS.tsv` names the statements that are in another file |
 | `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
@@ -147,7 +162,7 @@ In `NamelessShapes/`:
 **Proofs in words.** The first comment of a file has the proof in words (block `HAND PROOF`) and the meaning of its theorems (block `STATEMENTS` or `FIDELITY`). In some files of `Library/` the proof in words stands before each theorem instead. The files of `Library/ThirdParty/` have the comments of their authors and no such block.
 The words FAITHFUL, SAME, STRONGER and WEAKER in these comments are verdicts of readers who compared the Lean statement with the printed text and did not see its proof; the first part of `CORRESPONDENCE.md` explains the words. These readers were AI systems. They do not replace your own reading of `Challenge.lean` and `PrintedStatements.lean`.
 
-Theorems C and D and Corollary 1.2 have in `Challenge.lean` a form that says less than the print. `PrintedStatements.lean` states the printed forms, with Mathlib and the definitions of `Challenge.lean` only, and `PrintedSolution.lean` proves them; Section 1 of `VERIFY.md` has them. Theorem 4.3 and Corollaries 4.4 to 4.6 are in the same two files.
+Theorems C and D and Corollary 1.2 have in `NamelessShapes/Challenge.lean` a form that says less than the print; the root `Challenge.lean` has the printed forms. `PrintedStatements.lean` states the printed forms, with Mathlib and the definitions of `Challenge.lean` only, and `PrintedSolution.lean` proves them; Section 1 of `VERIFY.md` has them. Theorem 4.3 and Corollaries 4.4 to 4.6 are in the same two files.
 
 **Results of other papers.** `Library/` also has theorems of the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets*, reference [15] of the paper ([MF] in the files here; DOI [10.5281/zenodo.25703597](https://doi.org/10.5281/zenodo.25703597)), and steps of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, reference [14] ([PU] in the files here; DOI [10.5281/zenodo.25703394](https://doi.org/10.5281/zenodo.25703394)). They are here because the proofs use them.
 
@@ -170,10 +185,10 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `shape-spaces-v2.3`. `git rev-parse 'shape-spaces-v2.3^{commit}'` prints its commit. The tags `shape-spaces-v2`, `shape-spaces-v2.1` and `shape-spaces-v2.2` are earlier releases for version 2 of the paper, and `shape-spaces-v1` is the release for version 1.
+- This repository: the tag `shape-spaces-v2.4`. `git rev-parse 'shape-spaces-v2.4^{commit}'` prints its commit. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 2 of the paper names.
 
 ## Licence
 
-The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`LICENSE-TEXT.md`).
+The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`NamelessShapes/LICENSE-TEXT.md`).
 159 files are, or contain, changed copies from the Tau Ceti project (https://github.com/TauCetiProject/TauCeti), from PaperLib (https://github.com/google-deepmind/formal-papers) or from Formal Papers 2026 (https://github.com/google-deepmind/formal-papers-2026), all under the Apache License 2.0. The comments of each of these files name the source.
 The copies from Formal Papers 2026 are `Library/SemialgProj/Qea.lean` and `Library/SemialgProj/Qeb.lean`, by Yu Wang and contributors.

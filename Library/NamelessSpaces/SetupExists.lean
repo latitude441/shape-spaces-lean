@@ -8,8 +8,6 @@ public import Library.NamelessSpaces.StarExists
 public import Library.NamelessSpaces.ExactSetup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Printed: "So alpha=s(g), and the proof of Theorem D is complete." and (Section 3
 Lean: `exact_ex`: for each G-carrier over a closed non-empty basic set S there are cuts and N_0 such that for all N >= N_0 there are hosts with which P has more than N vertices, the polytopes P_y exist, and for all of them the automorphisms of P_y are exactly the s(g).
 `sg_inj`: s is injective. `exact_setup`: the same for each group and set as after the reductions of Section 3.2, with the shape space with names homeomorphic to S.
 At the orbits other than that of v_0 the print takes the hosts in any way. Lean takes one choice.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `exact_ex` SAME and `exact_setup` SAME, for "So alpha=s(g)". `sg_inj` SAME, for "s is injective". The others are steps, and each says less than the printed place. `datX_ex` WEAKER than Lemma 3.4: missing is one incidence table, independent of y, for the
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `exact_ex` SAME and `exact_setup` SAME, for "So alpha=s(g)". `sg_inj` SAME, for "s is injective". The others are steps, and each says less than the printed place. `datX_ex` WEAKER than Lemma 3.4: missing is one incidence table, independent of y, for the
 new vertices of K_y. `gluedX_ex` WEAKER than Section 3.6: missing are one table for all y and gP_y = P_gy. `aut_exact_order` WEAKER: `Large` is a hypothesis. `setup_ex` WEAKER than Theorem D: missing are the equivariance, the realizations W(y), the marked faces and Aut(P) = s(G). `setup_line` and
 `exact_line` WEAKER: one example each.
 -/

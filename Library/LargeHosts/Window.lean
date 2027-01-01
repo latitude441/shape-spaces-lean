@@ -25,8 +25,6 @@ public import Library.LargeHosts.Frame
 public import Library.NamelessSpaces.StrongWindow
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

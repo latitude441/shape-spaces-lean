@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from the version of the paper that belongs to the releases `shape-spaces-v2`, `shape-spaces-v2.1` and `shape-spaces-v2.2`, version 2. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The paper prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
+Paper: *Projective realization spaces of unlabeled polytopes and equivariant universality* by W. J. Cahill, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The printed text in this file is quoted from a longer edition of the paper, dated December 2026, which is not public; the releases `shape-spaces-v2`, `shape-spaces-v2.1` and `shape-spaces-v2.2` were made for it. Nine numbered statements of that edition are not in the paper, neither in version 1 nor in version 2: Theorem 4.3, Corollaries 4.4 to 4.6, Corollary 5.2, Theorem 8.16, Lemmas 8.17 and 8.18 and Theorem 8.19. Each of them has a note at its printed text. [MF] is the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by the same author, and [PU] is the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by the same author. The longer edition prints numbers in place of the marks in brackets: [PU] is [14], [MF] is [15], [CLS21] is [16], [Rad25] is [31].
 
 For each numbered statement and each lettered step: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (one theorem for each printed statement; Lemmas 3.6 and 3.7 are one theorem) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only; `Solution.lean` proves them).
@@ -16,7 +16,7 @@ definitions were read alone, without the printed text and the proofs, and then c
 They are in `DimensionFour.lean`, `FigureOne.lean`, `BasicMaps.lean`, `SmallClaims.lean`, `StretchingPath.lean` (with the step `OneSidedStretching.lean`), `SignsWithoutReflections.lean`, `PyramidsOverMarkedFaces.lean`, `CutsOnTheEdge.lean`, `StepsForTheHosts.lean`,
 `CrossPolytopeOrCube.lean`, `LargeLayoutHosts.lean`, `StrongGoodStars.lean`, `CarrierStars.lean`, `SameCuts.lean`, `SlopesAndTable.lean` and `Library/NamelessSpaces/`, and they were read and compared in the same way. The first comment of each file has the verdicts of the reader. SAME: the Lean statement says what the print says. STRONGER: it says more and implies the print. WEAKER: it says less, and the note says what is missing. FAITHFUL, in the comments of some Lean files: the Lean statement says the same as the statement in words in the same comment. "Reader" in some entries is this reading; the words SAME, STRONGER and WEAKER are the result of the comparison with the print. No entry has the status "proved in part". Two entries near the end have results that the paper does not print in this form (Section 8). The claim on the stars near a good star also has a theorem in `Library/LargeLayout/`; it is a result of [MF].
 
-The printed text in this file is that of version 2 of the paper. The comments of some Lean files quote the same places in an earlier wording, for example Section 2.4 in `StrongGoodStars.lean` and `LargeLayoutHosts.lean` and Section 3.4 in `CornerVectorsNear.lean` and `SameCuts.lean`. Where the two differ, this file has the printed words.
+The printed text in this file is that of the longer edition. The comments of some Lean files quote the same places in an earlier wording, for example Section 2.4 in `StrongGoodStars.lean` and `LargeLayoutHosts.lean` and Section 3.4 in `CornerVectorsNear.lean` and `SameCuts.lean`. Where the two differ, this file has the printed words.
 
 Twenty-two more files have the full form of Theorems C and D, the statements 4.2, 5.1, 6.3 to 6.7 and 8.1 to 8.8, and the texts that belong to them: `BasicMarks.lean` and `ProjectiveStabilizer.lean` (Theorem D), `TheoremCGroups.lean` and `ReflectionFreeGroups.lean` (Theorem C, Corollaries 5.1 and 8.3, Example 6.4),
 `ProjectiveSymmetriesIff.lean` (Corollary 1.2), `AffineClasses.lean` and `AffineClassesAll.lean` (Corollary 4.2), `DistinguishedVertices.lean` (Corollary 5.1), `SymmetryLoci.lean` and `SymmetryLociAll.lean` (Corollary 6.3 and the text after it), `SphereCovering.lean` (Example 6.5),
@@ -34,10 +34,10 @@ Eight more files have further claims of the text, read and compared in the same 
 Five more files have the end of Section 8: `MirrorDimensionFour.lean` (Theorem 8.9, Corollary 8.10), `MirrorFixesShapes.lean` with its first part `MirrorWedge.lean` (Theorem 8.11, Corollary 8.12), `ReversedLine.lean` (Theorem 8.13, Corollary 8.14) and `KeptPolygon.lean` (Corollary 8.15).
 For these a separate AI reader compared each Lean statement, without its name, its comments and its proof, with the printed text beside it.
 
-Nine more files have the results that version 2 of the paper adds: `RegularMapsWithoutNames.lean` (Corollary 5.2), `KeptTools.lean`, `KeptHub.lean`, `KeptTable.lean`, `KeptCarrier.lean`, `KeptNormal.lean` and `KeptExact.lean` (Theorem 8.16 with its steps), `KeptLemmas.lean` (Lemmas 8.17 and 8.18) and `ReversedLinesFixedShapes.lean` (Theorem 8.19).
+Nine more files have results that are only in the longer edition: `RegularMapsWithoutNames.lean` (Corollary 5.2), `KeptTools.lean`, `KeptHub.lean`, `KeptTable.lean`, `KeptCarrier.lean`, `KeptNormal.lean` and `KeptExact.lean` (Theorem 8.16 with its steps), `KeptLemmas.lean` (Lemmas 8.17 and 8.18) and `ReversedLinesFixedShapes.lean` (Theorem 8.19).
 The two statements for Theorem 8.16 were read and compared in the same way. The statements for 5.2, 8.17, 8.18 and 8.19 were read alone, without comments, proofs and the printed text, and then compared with the print: 5.2 and 8.19 are SAME, 8.17 and 8.18 are STRONGER.
 
-Nine files in the folder `Fields/` have Theorem 4.3 and Corollaries 4.4 to 4.6, which version 2 adds too: `TheoremF.lean` and `FieldsWithGroup.lean` (Theorem 4.3), `OnePoint.lean` (Corollary 4.4), `EveryGroup.lean` (Corollaries 4.5 and 4.6), and the steps `Core.lean`, `States.lean`, `InvariantPolytope.lean`, `HyperplaneElements.lean` and `RationalMatrices.lean`.
+Nine files in the folder `Fields/` have Theorem 4.3 and Corollaries 4.4 to 4.6, which are only in the longer edition too: `TheoremF.lean` and `FieldsWithGroup.lean` (Theorem 4.3), `OnePoint.lean` (Corollary 4.4), `EveryGroup.lean` (Corollaries 4.5 and 4.6), and the steps `Core.lean`, `States.lean`, `InvariantPolytope.lean`, `HyperplaneElements.lean` and `RationalMatrices.lean`.
 The statements in this folder were read alone, without comments, proofs and the printed text, and then compared with the intended statements: `theorem_F`, `corollary_F1` and `corollary_F2` are SAME, `corollary_F3` is STRONGER than its first sentence. A later comparison with the printed text found all four the same. The last part of `PrintedStatements.lean` states the four results once more, with Mathlib and the definitions of `Challenge.lean` only.
 
 `DefinitionTies.lean` has five checks of definitions of `Challenge.lean`: three for the classes without names and the action (Section 2.1) and two for the map $e$ in the definition of a basic map (Section 2.2).
@@ -880,7 +880,7 @@ Differences and notes:
 
 - Reader: `every_and_homeo` SAME: the clause with exactly one `y`. It also gives the cuts, the hosts and the polytopes.
 - Lemmas 3.6 and 3.7 are one Lean theorem.
-- It has no hypothesis from the companion paper: the cuts, the hosts and the glued polytopes exist by proof.
+- It has no hypothesis from [MF]: the cuts, the hosts and the glued polytopes exist by proof.
 
 ## Lemma 3.7
 
@@ -1127,7 +1127,7 @@ Differences and notes:
 
 ## Theorem 4.3
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge4$, let $K=\mathbb Q(\kappa_1)$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$. Let $G$ act on a non-empty basic set $S$ by regular maps, such that no reflection in $G$ fixes a point of $S$. Let $J$, $\Phi_j$ and $F_j(y)$ be as in Theorem D, where the coordinates of the $F_j(y)$ are regular functions on $S$. For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ in the classes $\Theta^{-1}(y)$, $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ with the properties (i) to (iv) of Theorem D, where in (ii) the linear map $g$ takes the place of the isometry, and with the following properties.
 >
@@ -1250,7 +1250,7 @@ Differences and notes:
 
 ## Corollary 4.4
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge4$, let $K$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$ that contains no reflection. For each $N$ there are a projectively unique $d$-polytope $P$ with more than $N$ vertices and with the least field of realization $K$, and an isomorphism $s\colon G\to\operatorname{Aut}(P)$. Some realization $w$ of $P$ has all its coordinates in $K$, and each $g\in G$ takes the vertex $w_a$ to the vertex $w_{s(g)a}$, for all names $a$.
 
@@ -1303,7 +1303,7 @@ Differences and notes:
 
 ## Corollary 4.5
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $G$ be a finite group, let $K$ be a real number field, and let $d\ge\max(4,|G|-1)$. For each $N$ there is a projectively unique $d$-polytope with more than $N$ vertices, with an automorphism group isomorphic to $G$ and with the least field of realization $K$.
 
@@ -1340,7 +1340,7 @@ Differences and notes:
 
 ## Corollary 4.6
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $r\ge3$, and let $K$ be a real number field. The least dimension of a projectively unique polytope with the least field of realization $K$ whose automorphism group contains $(\mathbb Z/2)^r$ is $r+1$. In dimension $r+1$ there are such polytopes with arbitrarily many vertices whose automorphism group is isomorphic to $(\mathbb Z/2)^r$.
 
@@ -1416,7 +1416,7 @@ Differences and notes:
 
 ## Corollary 5.2
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge5$, let $f\colon S\to T$ be a regular map between non-empty basic sets, and let $N$ be a natural number. There are a $d$-polytope $P$ and a $(d-1)$-polytope $Q$, each with more than $N$ vertices and with no automorphism other than $1$, a marked facet $e$ of $P$ of the type of $Q$, and homeomorphisms $\Theta\colon\mathcal M(P)\to S$ and $\Psi\colon\mathcal M(Q)\to T$, regular in both directions, such that in every realization $w$ of $P$ the shape of the facet $e$ is the point $\Psi^{-1}(f(\Theta([w])))$ of $\mathcal M(Q)$. Since $\mathcal M_0(P)=\mathcal M(P)$ and $\mathcal M_0(Q)=\mathcal M(Q)$, the same holds for the shapes without names. For $d\le4$ the statement is false.
 
@@ -2184,7 +2184,7 @@ Differences and notes:
 
 ## Theorem 8.16
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $n\ge3$, let a finite group $G$ act by basic maps on a non-empty basic set $S$, and let $\theta\colon G\to\mathrm{Dih}(n)$ be a homomorphism. For $y\in S$ let $p(y)$ be a convex $n$-gon in the plane with the vertices $p_k(y)$, $k\in\mathbb Z/n$, in cyclic order. Suppose that $y\mapsto(p_k(y))_{k\in\mathbb Z/n}$ is a basic map from $S$ to $\mathbb R^{2n}$ and that for all $g\in G$ and $y\in S$ a projective map takes $p(y)$ to $p(gy)$ and each vertex $p_k(y)$ to $p_{\theta(g)k}(gy)$. Consider the following two conditions.
 >
@@ -2223,7 +2223,7 @@ Differences and notes:
 
 ## Lemma 8.17
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $p(y)$, $y\in S$, be as in Theorem 8.16. There are convex $n$-gons $q(y)$ with the vertices $q_k(y)\in\mathbb R^2$, $k\in\mathbb Z/n$, whose coordinates are basic maps on $S$, such that $q(y)$ is projectively equivalent to $p(y)$, vertex by vertex, and
 > $$
@@ -2252,7 +2252,7 @@ Differences and notes:
 
 ## Lemma 8.18
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > There is a $G$-carrier $X_y$ over $S$ with vertices $e_k$, $k\in\mathbb Z/n$, outside $V_0$ such that $ge_k=e_{\theta(g)k}$ and $(X_y)_{e_k}=(q_k(y),0,0)$, and with two facets $A$ and $B$ such that $A\cap B=\{e_k:k\in\mathbb Z/n\}$.
 
@@ -2295,7 +2295,7 @@ Differences and notes:
 
 ## Theorem 8.19
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $P$ be a $d$-polytope, $d\ge1$, and let $s\in\operatorname{Aut}(P)$ be the automorphism by which an affine reflection permutes the vertices of some realization of $P$. Suppose that neither (i) nor (ii) of Theorem 8.1 holds for $s$. Let $\mathcal M(P)^s$ be the set of the classes that $s$ fixes. There is a homeomorphism $F$ from $\mathcal M(P)^s\times\mathbb R$ onto a closed subset of $\mathcal M(P)$ with
 > $$
@@ -2463,9 +2463,9 @@ Differences and notes:
 
 Printed text:
 
-> With labels one gets, again up to homeomorphism, exactly the non-empty real solution sets of finitely many polynomial equations and strict inequalities with rational coefficients, by earlier work and a companion paper.
+> With labels one gets, again up to homeomorphism, exactly the non-empty real solution sets of finitely many polynomial equations and strict inequalities with rational coefficients, by earlier work.
 >
-> The normal form of slack matrices [Dob14, GMTW19] shows that $\mathcal M(P)$ is homeomorphic to a *basic set*, that is, to the set of real solutions of finitely many polynomial equations and strict inequalities with rational coefficients. [...] In the companion paper [MF] we show the converse, in a strong form: each non-empty basic set is the shape space of a $d$-polytope, for each $d\ge4$ [MF, Theorem A].
+> The normal form of slack matrices [Dob14, GMTW19] shows that $\mathcal M(P)$ is homeomorphic to a *basic set*, that is, to the set of real solutions of finitely many polynomial equations and strict inequalities with rational coefficients. [...] In [MF] we show the converse, in a strong form: each non-empty basic set is the shape space of a $d$-polytope, for each $d\ge4$ [MF, Theorem A].
 
 Status: proved. Lean: `NamelessShapes.PrintedSentences.shape_spaces_are_basic_sets`, `NamelessShapes.PrintedSentences.spaces_with_names`.
 
@@ -2987,9 +2987,9 @@ theorem step_4_a_strong {r : ℕ} {I : Type} [Fintype I] {h : Fin (r + 3 + 2) �
 Differences and notes:
 
 - Reader: `step_4_a_strong` SAME as the present sentence, both parts.
-- Reader: `step_4_a_strong` is the same as this sentence, with the number `ε/2` of Step 4.a of the companion paper. The factors are at the forms `p_i` only, as printed here.
+- Reader: `step_4_a_strong` is the same as this sentence, with the number `ε/2` of Step 4.a of [MF]. The factors are at the forms `p_i` only, as printed here.
 - `Serves r ε h0 p0` is the property of the number `ε` in the definition of "hosts of every large size", with `d = r + 4`.
-- The paper cites this sentence from the companion paper. The Lean theorem is `MarkedFacets.LargeLayouts.proposition_A_2_ii` in `Library/LargeLayout/Hosts.lean`: it is Proposition A.2 (ii) of [MF]. "Good" has the printed meaning there: hosts of every large size, with a large layout (L1) to (L8). The form `h` can change too.
+- The paper cites this sentence from [MF]. The Lean theorem is `MarkedFacets.LargeLayouts.proposition_A_2_ii` in `Library/LargeLayout/Hosts.lean`: it is Proposition A.2 (ii) of [MF]. "Good" has the printed meaning there: hosts of every large size, with a large layout (L1) to (L8). The form `h` can change too.
 - `LargeLayoutHosts.lean` in this folder imports `Library/LargeLayout/Hosts.lean`, so `check.sh NamelessShapes` checks the theorem too.
 - `Library/NamelessSpaces/StarExists.lean` (`own_open`, `own_tr`) has similar theorems with another meaning of the word good: hosts from one explicit list of vectors. They are not listed for this sentence.
 
@@ -3036,9 +3036,9 @@ theorem good_lists_large {G L : Type} [Finite G] [Finite L] (μ : L → Type) [�
 Differences and notes:
 
 - Reader: the three theorems are WEAKER than the paragraph one by one, and together they have all of it: `good_stars_strong` lacks Step 4.e, which `good_vectors_large` and `good_lists_large` have, and these two lack the sentences that `good_stars_strong` has.
-- Reader: `good_stars_strong` WEAKER than the whole paragraph: each of its three parts is the same as its printed sentence (such a star is good in the first sense; the host theorem; the stars near such a star and the images). It does not have Step 4.e. `good_vectors_large` WEAKER than the whole paragraph: it is Step 4.e of the companion paper, for hosts of every large size. `good_lists_large` WEAKER in the same way: the form of Step 4.e that Lemma 3.4 uses, with omega = 40.
+- Reader: `good_stars_strong` WEAKER than the whole paragraph: each of its three parts is the same as its printed sentence (such a star is good in the first sense; the host theorem; the stars near such a star and the images). It does not have Step 4.e. `good_vectors_large` WEAKER than the whole paragraph: it is Step 4.e of [MF], for hosts of every large size. `good_lists_large` WEAKER in the same way: the form of Step 4.e that Lemma 3.4 uses, with omega = 40.
 - The paragraph is covered by `good_stars_strong` together with `good_vectors_large`. No theorem has both in one statement.
-- `HasHostsOfEveryLargeSize` is the stronger sense of the word good, and `IsGood` is the first sense. `good_vectors_large` is in the notation of the companion paper [MF], and `good_lists_large` is the form for the carriers of this paper.
+- `HasHostsOfEveryLargeSize` is the stronger sense of the word good, and `IsGood` is the first sense. `good_vectors_large` is in the notation of [MF], and `good_lists_large` is the form for the carriers of this paper.
 - The last two sentences of the quote are newer than this reading. For the cuts of this paper the argument is `good_lists_large`; that no other result of [MF] on good stars is used is a remark on the printed proof and has no theorem.
 - The sentence before them says which facts the proof of Step 4.e uses. The proofs of the two theorems follow it: the first comment of `LargeLayoutHosts.lean` has them in words.
 

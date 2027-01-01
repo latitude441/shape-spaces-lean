@@ -9,8 +9,6 @@ public import Library.NumberFields.ProjectiveUniqueness
 public import Library.Face.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

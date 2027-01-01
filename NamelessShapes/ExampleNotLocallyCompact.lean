@@ -9,8 +9,6 @@ public import NamelessShapes.Statements
 public import Library.Polytopes.ClassSpaces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ Printed: Not every semialgebraic set is a shape space, with or without names. Le
 
 === STATEMENTS
 * example_6_2 : all claims of the printed example, for each open triangle and each choice of the corner. The first corner in the list a, b, c is the corner that belongs to X.
-  Reader verdict: SAME as the printed Example 6.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Example 6.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Differences between the statement and the paper: (1) "Semialgebraic" is stated over ℝ for each triangle and over ℚ for one triangle. The paper does not say which field it means. (2) A triangle is given by three affinely independent points of ℝ².
 -/
 

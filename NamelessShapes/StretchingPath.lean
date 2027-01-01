@@ -7,8 +7,6 @@ module
 public import NamelessShapes.OneSidedStretching
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ The side is f < 0, for one of the two choices of the sign of f. (x - T x)/2 is t
 `stretching_path` contains `one_sided_stretching`: there the path is stated only as the third alternative, and only "no compact set contains the path".
 Printed (proof of Theorem E): "For lambda>0 multiply negative heights by lambda to obtain w^lambda. [...] Hence w^lambda is a path in Real(P) from w." The part lambda >= 1 of this path is the first part of `stretching_path`.
 The first sentence of the quotation (W(y) is symmetric) is (ii) of the theorem with (1.1) and is not repeated here.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `stretching_path` STRONGER: the path exists for each P, and unless (i) or (ii) of Theorem E holds it is outside each compact set from some factor on; affine reflections that are not orthogonal are allowed too. The two conditions of the printed sentence are (i) and (ii).
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `stretching_path` STRONGER: the path exists for each P, and unless (i) or (ii) of Theorem E holds it is outside each compact set from some factor on; affine reflections that are not orthogonal are allowed too. The two conditions of the printed sentence are (i) and (ii).
 -/
 
 namespace NamelessShapes.Remarks

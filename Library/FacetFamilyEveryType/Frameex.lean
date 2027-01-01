@@ -10,8 +10,6 @@ public import Library.FacetFamilyEveryType.Pins
 public import Library.FacetEveryType.Frameex
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.SetupExists
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -21,7 +19,7 @@ set_option backward.privateInPublic.warn false
 === FIDELITY
 Printed (Section 3.4): "On the edge l the forms H containing l are 0. So there E^r_l[y] is -eps(y)(1+kappa eta_r(y) tau_l[y])<0, and the condition E^r_l[y]>=0 cuts the edge off."
 Lean: `cut_on_a_chosen_edge` gives the value and the sign on a chosen edge with an order of its ends; `cut_on_the_edge` gives the sign on each edge. The edge is the segment between the two vertices. That the cut takes off the edge is this sign.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `cut_on_a_chosen_edge` SAME. `cut_on_the_edge` STRONGER: the sign on each edge of the graph, not only on the chosen ones.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `cut_on_a_chosen_edge` SAME. `cut_on_the_edge` STRONGER: the sign on each edge of the graph, not only on the chosen ones.
 -/
 
 namespace NamelessShapes.Remarks

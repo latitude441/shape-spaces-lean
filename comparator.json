@@ -11,7 +11,9 @@
     "Palomar.corollary_1_2",
     "Palomar.corollary_1_3",
     "Palomar.corollary_1_4",
-    "Palomar.theorem_E"
+    "Palomar.corollary_4_5",
+    "Palomar.theorem_E",
+    "Palomar.theorem_8_9"
   ],
   "permitted_axioms": [
     "propext",

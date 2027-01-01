@@ -8,8 +8,6 @@ public import NamelessShapes.Statements
 public import NamelessShapes.Triangulation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,9 +23,9 @@ Parts (i), (ii) and (iii) are the proved parts of `NamelessShapes.thm_C`. Part (
 
 === STATEMENTS
 * theorem_A_full : the printed Theorem A, all four parts, with no hypothesis. The proposition `Theorem_A_full` is the proposition `Theorem_A` of `Challenge.lean`.
-  Reader verdict: SAME as the printed Theorem A, all four parts; part (iii) also holds for d = 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Theorem A, all four parts; part (iii) also holds for d = 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * bounded_complex : step 1.
-  Reader verdict: a step of the proof; it is WEAKER than Theorem A (iv), because it does not speak of shape spaces and has no converse. The paper does not state it alone
+  AI reader verdict: a step of the proof; it is WEAKER than Theorem A (iv), because it does not speak of shape spaces and has no converse. The paper does not state it alone
 Differences between the statement and the paper: (1) A complex is an abstract complex on a finite vertex set ι, and |K| is a subset of ℝ^ι. The empty complex is allowed; its space is empty. (2) In part (iv) the space X is a non-empty type with a topology. (3) A polytope is the family of its vertices with a finite index set.
 -/
 

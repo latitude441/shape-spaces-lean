@@ -9,8 +9,6 @@ public import NamelessShapes.DiagonalModel
 public import NamelessShapes.BasicMaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Hand proof and fidelity statement
 

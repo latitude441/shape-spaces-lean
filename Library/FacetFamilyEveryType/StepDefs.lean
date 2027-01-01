@@ -11,8 +11,6 @@ public import Library.FacetGeneric.Family
 public import Library.FacetLists.Reg
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

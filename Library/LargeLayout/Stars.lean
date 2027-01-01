@@ -11,8 +11,6 @@ public import Library.FacetEveryDimension.Defs
 public import Library.LargeLayout.Notions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,11 +28,11 @@ Notes on the statements. The definition is for every real vector space E; the pr
 * form : the linear form with given coefficients.
 * IsConeOver : finitely many vectors, one on each edge of the cone over a D-polytope, with forms that give its facets, each facet once.
 * IsStar : Definition 4.1.
-  Reader verdict: SAME as the printed definition
+  AI reader verdict: SAME as the printed definition
 * cone_pol : in ℝ^(D+1) this is the notion `Pol` of the library.
-  Reader verdict: a comparison with the library; the paper has no such sentence
+  AI reader verdict: a comparison with the library; the paper has no such sentence
 * star_iff : for D ≥ 2, in ℝ^(D+2), a star in the sense of Definition 4.1 is a star in the sense of the library.
-  Reader verdict: SAME
+  AI reader verdict: SAME
 -/
 
 /-! # Stars (Definition 4.1) -/

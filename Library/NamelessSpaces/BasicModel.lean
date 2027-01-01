@@ -7,8 +7,6 @@ module
 public import Library.SymmetryExactAnyDim.States
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: basic model
 

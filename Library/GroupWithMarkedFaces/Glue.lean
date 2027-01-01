@@ -9,8 +9,6 @@ public import Library.TwoPolygonsJoint.GlueTheorem
 public import Library.KeptPolygonExact.GroupGlue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -8,8 +8,6 @@ public import Library.FacetAllDim.Planes
 public import Library.FacetAllDim.Seg
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

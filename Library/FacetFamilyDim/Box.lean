@@ -9,8 +9,6 @@ public import Library.FacetFamilyDim.Winreg
 public import Library.FacetEveryDimension.Box
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

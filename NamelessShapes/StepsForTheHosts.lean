@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.SetupExists
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ are the vertices of Q, so F(t,c,J) is the facet of the point (cell, J). The boun
 Printed (Section 3.6): "s(g) in Aut(P)" and "s is injective". Lean: the field `exact` and the clause with `sg`.
 Printed (Section 3.2): "|gy|=|y|", "b(y)=(b_1,...,b_(n+1))(y)=(y,1)/(1+|y|^2) in [-1,1]^(n+1). The point y is determined by b(y), and b_(n+1)(gy)=b_(n+1)(y)." Lean: `bounded_coordinates`, where g acts by a permutation of the coordinates.
 Printed (after Lemma 3.3): "K_y=X_y intersect {all E^r_l[y]>=0} intersect {all h_v[y]>=0}, U_v[y]={h_v[y]<=0, p>=0 for all p in I_v}. So gK_y=K_(gy) and gU_v[y]=U_(gv)[gy]." Lean: `sets_carried_around` with `KK` and `UU`, for each natural number omega.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `steps_for_the_polytope` SAME, for (4.1), its converse, the F(t,c,J), the Steps 4.a to 4.e and the last line of Section 4.2, at the one fixed point y_0 and with the host given by its polar polytope, not by the list (L1) to (L8).
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `steps_for_the_polytope` SAME, for (4.1), its converse, the F(t,c,J), the Steps 4.a to 4.e and the last line of Section 4.2, at the one fixed point y_0 and with the host given by its polar polytope, not by the list (L1) to (L8).
 `sectionFourTwo` WEAKER: the records `Large` and `Facts` are hypotheses, and `Large` contains (4.1); `steps_for_the_polytope` supplies them. `bounded_coordinates` SAME. `sets_carried_around` SAME.
 -/
 

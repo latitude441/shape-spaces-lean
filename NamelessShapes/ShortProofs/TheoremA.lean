@@ -8,8 +8,6 @@ public import NamelessShapes.ShortProofs.WeakSystems
 public import NamelessShapes.ShortProofs.OrbitQuotient
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,7 +32,7 @@ The triangulation theorem of Łojasiewicz is a published theorem. In this file i
 Differences: (1) `Lojasiewicz` is stated for a set that is semialgebraic over ℝ, as in the source. (2) The text treats the point, as the shape space of a polytope of dimension 0, in (iv) also; the printed theorem has dimension d ≥ 1 in (iii), and Lean has each d in (iii) and (iv), also d = 0.
 The proof uses these earlier theorems from the library: the theorem on prescribed groups and marked faces, the homeomorphism between the quotient by Aut(P) and the shape space without names, the description with slack matrices, and the equivariant closed model.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): `thm_C_short` SAME in the parts (i), (ii) and (iii), WEAKER in part (iv), where the triangulation theorem is a hypothesis. `theorem_A_full` has part (iv) without it.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): `thm_C_short` SAME in the parts (i), (ii) and (iii), WEAKER in part (iv), where the triangulation theorem is a hypothesis. `theorem_A_full` has part (iv) without it.
 -/
 
 open Module PT4.G Set Topology

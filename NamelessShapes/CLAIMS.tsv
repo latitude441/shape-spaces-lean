@@ -84,7 +84,7 @@ E	thm:E	theorem	NamelessShapes.thm_E NamelessShapes.Solution.theorem_E	AuditExtr
 -	-	Section 2.2, first paragraph	NamelessShapes.Remarks.regular_isBasicMap NamelessShapes.Remarks.sqrt_isBasicMap	-	proved	none	-
 -	-	Section 2.2: the map e in the definition of a basic map	NamelessShapes.DefinitionTies.graph_homeo NamelessShapes.DefinitionTies.abs_not_basic	-	proved	none	-
 -	-	text after Lemma 2.2	NamelessShapes.Remarks.model_with_functions	-	proved	none	-
--	-	Section 2.4, last paragraph: stars near a good star	NamelessShapes.StrongGoodStars.step_4_a_strong MarkedFacets.LargeLayouts.proposition_A_2_ii	-	proved	none (the theorem is in Library/LargeLayout/Hosts.lean; it is Proposition A.2 (ii) of the companion paper)	-
+-	-	Section 2.4, last paragraph: stars near a good star	NamelessShapes.StrongGoodStars.step_4_a_strong MarkedFacets.LargeLayouts.proposition_A_2_ii	-	proved	none (the theorem is in Library/LargeLayout/Hosts.lean; it is Proposition A.2 (ii) of [MF])	-
 -	-	Section 2.4, last paragraph: the other results on good stars	NamelessShapes.StrongGoodStars.good_stars_strong NamelessShapes.LargeLayoutHosts.good_vectors_large NamelessShapes.LargeLayoutHosts.good_lists_large	-	proved	none	-
 -	-	Section 3.2, first paragraph	NamelessShapes.Remarks.bounded_coordinates NamelessShapes.Remarks.model_with_functions	-	proved	none	-
 -	-	Section 3.2, second paragraph	NamelessShapes.Remarks.pyramids_again NamelessShapes.Remarks.facets_suffice NamelessShapes.Remarks.face_of_marked_face NamelessShapes.Remarks.marked_face_of_pyramid NamelessShapes.Remarks.pyrs_step PT4.Dma.pyr_up	-	proved	none	-

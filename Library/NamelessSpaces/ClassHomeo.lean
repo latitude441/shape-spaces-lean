@@ -10,8 +10,6 @@ public import Library.Universal.Normal
 public import Library.Universal.Imp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: class homeo
 

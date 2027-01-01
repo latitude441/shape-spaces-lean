@@ -10,8 +10,6 @@ public import Library.NamelessSpaces.HostFacts
 public import Library.NamelessSpaces.GroupBase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: exact aut
 

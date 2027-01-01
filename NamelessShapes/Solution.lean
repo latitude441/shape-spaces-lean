@@ -9,8 +9,6 @@ public import NamelessShapes.Statements
 public import NamelessShapes.TheoremAWithoutHypothesis
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ condition_is_needed. If StatementD held without the condition (1.1) for some d >
 
 === STATEMENTS
 * theorem_A : Theorem_A of Challenge.lean holds. No part has a hypothesis on the triangulation of semialgebraic sets.
-  Reader verdict: SAME as the printed Theorem A. The proposition was read as Theorem_A_full of TheoremAWithoutHypothesis.lean, which has the same text.
+  AI reader verdict: SAME as the printed Theorem A. The proposition was read as Theorem_A_full of TheoremAWithoutHypothesis.lean, which has the same text.
 * theorem_B : Theorem_B of Challenge.lean holds.
 * theorem_C : Theorem_C of Challenge.lean holds.
 * theorem_D : Theorem_D of Challenge.lean holds.
@@ -55,7 +53,7 @@ Printed: the statements named above. The propositions are written in Challenge.l
 * names_equivalence, no_names_equivalence, exists_renamed : the print uses these facts in the definitions of the two shape spaces and of the action of Aut(P) (two relations are equivalence relations, and an automorphism renames a realization). They hold for each list v of points.
 * equivariant_iff : not a printed statement. It compares two ways to write part (i) of Theorem D.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): theorem_A, theorem_B, theorem_E, corollary_1_1, corollary_1_3, corollary_1_4 SAME. condition_is_needed STRONGER: already the form with regular coordinates and without part (iv) is false without (1.1). theorem_C, theorem_D, corollary_1_2 WEAKER; what is missing, and the theorem that has it, is in the notes above. names_equivalence, no_names_equivalence, exists_renamed SAME as the facts that the definitions of Section 2.1 use, and equivariant_iff SAME as part (i) of Theorem D, written in two ways.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): theorem_A, theorem_B, theorem_E, corollary_1_1, corollary_1_3, corollary_1_4 SAME. condition_is_needed STRONGER: already the form with regular coordinates and without part (iv) is false without (1.1). theorem_C, theorem_D, corollary_1_2 WEAKER; what is missing, and the theorem that has it, is in the notes above. names_equivalence, no_names_equivalence, exists_renamed SAME as the facts that the definitions of Section 2.1 use, and equivariant_iff SAME as part (i) of Theorem D, written in two ways.
 -/
 
 /-!

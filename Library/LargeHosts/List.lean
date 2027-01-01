@@ -23,8 +23,6 @@ public import Library.LargeHosts.Input
 public import Library.FacetFamilyDim.Host
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

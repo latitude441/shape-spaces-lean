@@ -7,8 +7,6 @@ module
 public import Library.SymmetryExactAnyDim.Algebraic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: group fine
 

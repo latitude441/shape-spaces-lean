@@ -8,8 +8,6 @@ public import Library.TwoFacetsJointAnyDim.FlagFrames
 public import Library.TwoFacetsJoint.FacetForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

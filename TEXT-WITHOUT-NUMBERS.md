@@ -1,6 +1,6 @@
 # The mathematical text without a number
 
-The paper has numbered statements, and it has mathematical sentences in the text between them, in the abstract, in the tables and in the captions of the figures. Every numbered statement has a Lean proof. This file lists the other sentences, in the order of the paper, and says for each one if it is formalized. It is for release `shape-spaces-v2.3`; the printed text is that of version 2 of the paper. We shortened the sentences here; `NamelessShapes/CORRESPONDENCE.md` quotes the printed words of those with an entry of their own.
+The paper has numbered statements, and it has mathematical sentences in the text between them, in the abstract, in the tables and in the captions of the figures. Every numbered statement has a Lean proof. This file lists the other sentences, in the order of the paper, and says for each one if it is formalized. It is for release `shape-spaces-v2.4`; the printed text is that of version 2 of the paper. We shortened the sentences here; `NamelessShapes/CORRESPONDENCE.md` quotes the printed words of those with an entry of their own.
 
 The list does not have definitions, notation, open questions, plans of proofs, references inside the paper, and the steps inside a printed proof. An AI system made it by reading the paper from the first to the last page. We know of no gap, but no program can check that it is complete.
 
@@ -112,7 +112,7 @@ The list does not have definitions, notation, open questions, plans of proofs, r
 | Section 1.5 | Every non-empty compact basic set is the shape space of a d-polytope, for each d ≥ 4. | yes | `NamelessShapes.PrintedSentences.shape_spaces_are_basic_sets` |
 | Section 1.5 | Every shape space with names is homeomorphic to a relatively open semialgebraic subset of a real algebraic set. | yes | `NamelessShapes.PrintedSentences.spaces_with_names` (a basic set is such a subset by its definition) |
 | Section 1.5 | An automorphism comes from a projective symmetry exactly for the classes that it fixes; these can be all classes, some of them, or none; Theorem C prescribes which. | yes | `NamelessShapes.Remarks.comes_from_symmetry_iff`, `NamelessShapes.Remarks.all_some_none`, `NamelessShapes.Remarks.prescribed` |
-| Section 1.6 | Results of the two companion papers. | cited |  |
+| Section 1.6 | Results of two related papers. | cited |  |
 | Section 1.6 | For each d ≥ 5 every regular map between two non-empty basic sets is the map from the shapes of a d-polytope to those of a facet, both without automorphisms other than 1. | by a numbered statement | Corollary 5.2 |
 | Section 1.7 | The group {1,-1}^k embeds in O(k+1) without reflections. | yes | `NamelessShapes.Remarks.signs_embed`, `NamelessShapes.Remarks.signs_embed_explicit` |
 | Section 1.7 | The equations of \|K\| and dim K weak inequalities for elementary symmetric functions can take the place of the conditions x_i ≥ 0. | yes | `Short4.A.complex_system` |
@@ -214,4 +214,4 @@ The list does not have definitions, notation, open questions, plans of proofs, r
 | After Question 9.13 | The example of the pentagon with r = √2: the orbit polynomial is rational, and no realization in the class has rational coordinates. | no | an example |
 | After Question 9.14 | The points that some basic maps fix form a set homeomorphic to a basic set; the star with four legs and a group of order three. | yes | `NamelessShapes.PrintedSentences.fixed_points_basic`, `NamelessShapes.PrintedSentences.basic_maps_fixed_points`, `NamelessShapes.PrintedSentences.star_four_legs` (a finite family of maps) |
 | Related work | Infinitely many projectively unique d-polytopes for each d ≥ 4, from Corollary 1.3 for k = 1 and the trivial group. | yes | `NamelessShapes.Remarks.infinitely_many` |
-| Related work | The results of the preprint of A. S. Ziegler and of the first paper of the series. | cited |  |
+| Related work | The results of the preprint of A. S. Ziegler and of the author's paper on projectively unique polytopes. | cited |  |

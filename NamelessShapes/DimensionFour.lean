@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Lean: `dimension_four` : let 𝒦 be a complex on a finite set and ℒ a subcomp
 does not state this last sentence, because Mathlib has no such dimension.
 `dimension_four_shape` : if the shape space without names of some polytope of some dimension contains no embedded ℝ⁴, then it is the shape space without names of a 4-polytope with more than N vertices, for each N. This is a consequence with Theorem A(iv); the paper does not print it.
 The next printed sentence, "We do not know whether dimension 4 is enough for all spaces", is a question and has no Lean statement.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `dimension_four_complex` SAME. `dimension_four` STRONGER: only the simplices outside ℒ need dimension at most 3. `dimension_four_space` DIFFERENT: its hypothesis is that ℝ⁴ has no embedding in X, and the paper does not print this form. That this is equivalent to "dimension at most 3" for these spaces is not in the Lean statement.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `dimension_four_complex` SAME. `dimension_four` STRONGER: only the simplices outside ℒ need dimension at most 3. `dimension_four_space` DIFFERENT: its hypothesis is that ℝ⁴ has no embedding in X, and the paper does not print this form. That this is equivalent to "dimension at most 3" for these spaces is not in the Lean statement.
 `dimension_four_shape` DIFFERENT: no printed sentence says it, and it covers no printed claim.
 -/
 

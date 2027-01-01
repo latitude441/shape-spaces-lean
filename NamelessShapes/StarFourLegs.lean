@@ -8,8 +8,6 @@ public import NamelessShapes.SignQuotients
 public import NamelessShapes.FigureOne
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A group of order three on the star with four legs
@@ -23,7 +21,7 @@ STATEMENTS.
 * `star_four_legs` : everything in the hand proof: the action on the basic set, its description on the legs, continuity, semialgebraic graphs, the set of the fixed points.
 
 FIDELITY. The group of order three is ℤ/3, written with multiplication. The legs are numbered 0, 1, 2, 3. The hypotheses of Question 9.14 hold for this action except the one on the fixed points; `fixed_points_basic` in `SignQuotients.lean` says that this one is necessary. No published theorem is a hypothesis.
-Reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `star_four_legs` FAITHFUL; the entry that it belongs to is FAITHFUL ON A SMALLER SCOPE because of `basic_maps_fixed_points` in `SignQuotients.lean`.
+AI reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `star_four_legs` FAITHFUL; the entry that it belongs to is FAITHFUL ON A SMALLER SCOPE because of `basic_maps_fixed_points` in `SignQuotients.lean`.
 -/
 
 open Set Topology MvPolynomial

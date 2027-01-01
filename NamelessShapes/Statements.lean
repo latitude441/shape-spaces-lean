@@ -18,8 +18,6 @@ public import Library.NamelessSpaces.NeedNoref
 public import Library.NamelessSpaces.NumberField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -87,7 +85,7 @@ How each statement differs from the printed text, with the printed number. "No d
 * three_kinds, full_facets_and_cycles, sides_fixed, cube_fixed, flag_fixed (Steps 4.a to 4.e). The polytope with its large hosts (`Large`) and the facts on the hosts (`Facts`) are hypotheses. `Remarks.steps_for_the_polytope` in StepsForTheHosts.lean has the five steps for the printed polytope with no hypothesis on hosts.
 * condition_needed (the claim that condition (1.1) cannot be dropped, Section 8.1). For each d >= 4 the group and the set S of the print give the counterexample. It is not said that the condition is needed for each single group; the print does not claim this.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): thm_D, cor_count, cor_finite, cor_exchange, thm_E, lem_field, lem_base, lem_marks, cuts_well_defined, edge_knows, every_and_homeo, automorphism_fixing_flag, three_kinds, full_facets_and_cycles, sides_fixed, cube_fixed, flag_fixed SAME. lem_forget, lem_model, condition_needed STRONGER. thm_C, thm_B, thm_A, cor_affine, lem_star WEAKER; what is missing, and the theorem that has it, is in the notes above.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): thm_D, cor_count, cor_finite, cor_exchange, thm_E, lem_field, lem_base, lem_marks, cuts_well_defined, edge_knows, every_and_homeo, automorphism_fixing_flag, three_kinds, full_facets_and_cycles, sides_fixed, cube_fixed, flag_fixed SAME. lem_forget, lem_model, condition_needed STRONGER. thm_C, thm_B, thm_A, cor_affine, lem_star WEAKER; what is missing, and the theorem that has it, is in the notes above.
 -/
 
 /-!
@@ -366,11 +364,11 @@ theorem lem_star (hD : 3 ≤ D) (cl : IsClosed (Basic E0 H0)) (hne : (Basic E0 H
     {x : Basic E0 H0 → A ⊕ (G × Q) → EV (D + 2)} {h : Basic E0 H0 → Φ → EV (D + 2)} {Z : Φ → A ⊕ (G × Q) → Prop}
     (TF : TopFam E0 H0 x h Z) (x1 : ∀ y V, x y V 0 = 1) (S : GC Z) :
     ∃ (L : Type) (_ : Fintype L) (_ : MulAction G L) (J : Q → Type) (_ : ∀ q, Fintype (J q)) (C : CombJ D (G × Q) Φ L A fun v => J v.2),
-      
+
       ((∀ v f, Z f (.inr v) ↔ ∃ m, C.Hv v m = f) ∧ (∀ l, Edg Z (C.e0 l) (C.e1 l)) ∧ (∀ v w, Edg Z v w → ∃ l, s(v, w) = s(C.e0 l, C.e1 l)) ∧
         (∀ l f, (Z f (.inr (C.e0 l)) ∧ Z f (.inr (C.e1 l))) ↔ ∃ i, C.tri l i = f) ∧ (∀ (g : G) l i, C.tri (g • l) i = g • C.tri l i) ∧
         ∀ (g : G) l, s(C.e0 (g • l), C.e1 (g • l)) = s(sh g (C.e0 l), sh g (C.e1 l))) ∧
-      
+
       ∀ (μ : MulAction.orbitRel.Quotient G L → Type) [∀ o, Fintype (μ o)] (K : MulAction.orbitRel.Quotient G L → Type) [∀ o, Finite (K o)]
         (th : Basic E0 H0 → L → EV (D + 2)) (w : Basic E0 H0 → (l : L) → (Fin 3 ⊕ μ (orbO G l)) → ℝ) (tr : ∀ o, K o → (Fin 3 ⊕ μ o) × (Fin 3 ⊕ μ o)),
         (∀ l a, Reg E0 H0 fun y => th y l a) → (∀ y l, th y l ⬝ᵥ x y (.inr (C.e0 l)) = -1) → (∀ y l, th y l ⬝ᵥ x y (.inr (C.e1 l)) = 1) →

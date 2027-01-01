@@ -8,8 +8,6 @@ public import NamelessShapes.RemarkTetrahedral
 public import NamelessShapes.ShortProofs.OrbitQuotient
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +30,7 @@ Lean: `trivial_action_on_a_point`, for each d >= 4 and G isomorphic to a subgrou
 Printed (after Lemma 2.2): "A regular function f on S becomes the regular function f o iota^(-1) on S^. A polynomial with coefficients in the field Q(kappa_1) is on S^ equal to a polynomial with rational coefficients, because kappa_1 is a coordinate."
 Printed (Section 3.2): "|gy|=|y| (g in G, y in S), and polynomials with coefficients in K are regular on S."
 Lean: `model_with_functions` states Lemma 2.2 again with these clauses for the same S^ and iota. The norm clause is written with squares and holds for all x in R^n.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `polynomial_action` STRONGER: for each d >= 4 with |G| < d and each N; the print says that one polytope exists. `polynomial_isBasicMap` SAME. `trivial_action_on_a_point` STRONGER: for each N, and unique also for isomorphisms that change the names.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `polynomial_action` STRONGER: for each d >= 4 with |G| < d and each N; the print says that one polytope exists. `polynomial_isBasicMap` SAME. `trivial_action_on_a_point` STRONGER: for each N, and unique also for isomorphisms that change the names.
 `regular_isBasicMap` SAME. `sqrt_isBasicMap` SAME. `model_with_functions` SAME.
 -/
 

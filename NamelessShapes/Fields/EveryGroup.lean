@@ -9,8 +9,6 @@ public import NamelessShapes.Fields.RationalMatrices
 public import NamelessShapes.RankBound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -23,7 +21,7 @@ corollary_F3. The group {1,-1}^r is isomorphic to the group of the diagonal matr
 "The least field K" means: for each subfield L of R, the polytope has a realization with all coordinates in L if and only if K is contained in L.
 * corollary_F2 (Corollary 4.5 of the paper) : Let G be a finite group, K a subfield of R of finite degree over Q and d >= 4, |G| <= d + 1. For each N there is a d-polytope with more than N vertices whose realizations are all projectively equivalent with their names, whose group of automorphisms is isomorphic to G and whose least field is K.
 * corollary_F3 (Corollary 4.6 of the paper) : Let r >= 3 and let K be a subfield of R of finite degree over Q. The number r + 1 is the least d for which there is a d-polytope whose realizations are all projectively equivalent with their names, whose group of automorphisms contains a group isomorphic to {1,-1}^r and whose least field is K. For each N there is such an (r+1)-polytope with more than N vertices whose group of automorphisms is isomorphic to {1,-1}^r.
-Reader verdict: `corollary_F2` SAME as Corollary 4.5. `corollary_F3` STRONGER than the first sentence of Corollary 4.6; its second part is the second sentence.
+AI reader verdict: `corollary_F2` SAME as Corollary 4.5. `corollary_F3` STRONGER than the first sentence of Corollary 4.6; its second part is the second sentence.
 -/
 
 /-! # Fields of realization with a group: every group and every number field -/

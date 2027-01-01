@@ -7,8 +7,6 @@ module
 public import NamelessShapes.DimensionFour
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ Printed (after Theorem A): "In particular every non-empty finite graph is, up to
 Lean: `GraphSpace s t` is the space of the finite graph with the vertices `V`, the edges `E` and the end points `s`, `t : E → V`. No condition is put on `s` and `t`: loops (`s e = t e`), multiple edges and vertices without an edge are allowed, and the graph need not be connected. The direction of an edge is only a name for its two ends. "Non-empty": `V` is not empty.
 `finite_graph_is_complex` : `GraphSpace s t` is homeomorphic to `|K|` for a finite complex `K` of dimension at most `1`. `finite_graph` : the printed sentence, for each such graph. The number `N` of vertices of the polytope is not in the printed sentence, so the theorem says more than the print.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `finite_graph` STRONGER: loops and multiple edges are allowed, and the polytope has more than `N` vertices for each `N`. `finite_graph_is_complex` STRONGER: it is for all finite multigraphs; it has no printed statement of its own.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `finite_graph` STRONGER: loops and multiple edges are allowed, and the polytope has more than `N` vertices for each `N`. `finite_graph_is_complex` STRONGER: it is for all finite multigraphs; it has no printed statement of its own.
 -/
 
 open Set Topology

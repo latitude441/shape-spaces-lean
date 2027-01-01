@@ -8,8 +8,6 @@ public import NamelessShapes.ShortProofs.WeakSystems
 public import NamelessShapes.SmallClaims
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ Printed (Section 1.7): "The group {1,-1}^k embeds in O(k+1) without reflections,
 Lean: `signs_embed`. For each k there is an injective homomorphism of {1,-1}^k into the group of the linear isometries of the Euclidean space R^(k+1), and no element of the image is a reflection in a hyperplane through 0.
 `signs_embed_explicit` gives the map and the group O(n) for each n >= k+1. The words after "and this is the reason" are a comment, not a claim.
 The last sentences of the paragraph (few weak inequalities) are `Short4.A.complex_system`; they are not repeated here.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `signs_embed` SAME. `signs_embed_explicit` STRONGER: for each O(n) with n >= k+1, with the diagonal map of the printed proof.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `signs_embed` SAME. `signs_embed_explicit` STRONGER: for each O(n) with n >= k+1, with the diagonal map of the printed proof.
 -/
 
 namespace NamelessShapes.Remarks

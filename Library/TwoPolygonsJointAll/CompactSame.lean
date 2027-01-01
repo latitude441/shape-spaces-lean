@@ -8,8 +8,6 @@ public import Library.TwoPolygonsJointAll.FrameChoice
 public import Library.TwoPolygonsJointAll.CompactSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

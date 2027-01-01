@@ -11,8 +11,6 @@ public import Library.DimThree.Count
 public import Library.Mirror.FinFold
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

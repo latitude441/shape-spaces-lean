@@ -9,8 +9,6 @@ public import Library.NamelessSpaces.CutStar
 public import Library.NamelessSpaces.StarOwn
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ Printed (Section 2.4): "All stars near a good star are good, and so is the image
 Lean: `own_open` says it for stars with the same form h; `own_tr` for the image under a rational linear bijection, with positive rational factors at the p_i and no factor at h. This is what the proof of Lemma 3.4 needs. The print allows also a change of h.
 Printed (Lemma 3.4(b)): "For each v in V_0 the family sigma_v[y]=(h_v[y];I_v[y]), y in S, is a family of stars that has hosts for each N."
 Lean: `lem_starX` has the conclusion of `lem_star` with hosts from one shape for all large sizes, such that a vertex on h = 0 or on a p_i = 0 is a cap, which is (L2).
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `lem_starX` SAME as Lemma 3.4 (a) and (b) in cone form, for an abstract incidence table and not for a G-carrier. `own_open` WEAKER: missing are the stars with another form h. `own_tr` SAME for the clause on the images.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `lem_starX` SAME as Lemma 3.4 (a) and (b) in cone form, for an abstract incidence table and not for a G-carrier. `own_open` WEAKER: missing are the stars with another form h. `own_tr` SAME for the clause on the images.
 A second reading adds that the word good in `own_open` and `own_tr` is not the printed one: here it asks for hosts from one explicit list of vectors, and the print asks for hosts with a large layout, (L1) to (L8). No theorem of this file relates the two.
 The printed sentence with the printed definition is `MarkedFacets.LargeLayouts.proposition_A_2_ii`.
 -/

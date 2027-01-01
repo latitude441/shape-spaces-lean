@@ -8,8 +8,6 @@ public import NamelessShapes.ShapeSpacesAndBasicSets
 public import NamelessShapes.FigureOne
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # In Figure 1 only the centre of the star has a projective symmetry of order two
@@ -29,7 +27,7 @@ STATEMENTS.
 
 FIDELITY. "The polytope of the figure" is `Figure.IsProofPolytope`, as in the theorem `Figure.figure_one` on the caption: each polytope that the proof of Theorem C can give for the star with three legs. The spaces are those of `Challenge.lean`. The centre is the common point with the parameter 0 of the legs.
 The printed word "only" is one direction of (2). The other direction is the printed claim that the centre is such a class. No hypothesis is added, and no published theorem is a hypothesis.
-Reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `only_the_centre` FAITHFUL. `only_the_identity` is not printed; it says that the permutation of the vertices is the identity, and nothing on a map of infinite order that fixes each vertex.
+AI reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `only_the_centre` FAITHFUL. `only_the_identity` is not printed; it says that the permutation of the vertices is the identity, and nothing on a map of infinite order that fixes each vertex.
 -/
 
 open Set Topology

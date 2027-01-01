@@ -8,8 +8,6 @@ public import Library.ThreeFin.Main
 public import Library.DimThree.Few
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

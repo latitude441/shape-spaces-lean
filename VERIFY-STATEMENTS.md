@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.3`. "Section 1", "Section 4" and "Section 5" are sections of that file.
+This file belongs to [VERIFY.md](VERIFY.md), release `shape-spaces-v2.4`. "Section 1", "Section 4" and "Section 5" are sections of that file.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table; the six rows that release `shape-spaces-v2.1` added and the three that release `shape-spaces-v2.2` adds are in [VERIFY-ADDED.md](VERIFY-ADDED.md). Theorems C and D and Corollary 1.2 are in Section 1 and stand here once more, with all their Lean names. The printed text is quoted from `CORRESPONDENCE.md`; the first part of that file explains the marks of the references ([MF], [Rad25]) and the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
@@ -946,7 +946,7 @@ theorem NamelessShapes.every_and_homeo {m n : ℕ} {G V : Type} [Group G] [Finty
 
 - Reader: `every_and_homeo` SAME: the clause with exactly one `y`. It also gives the cuts, the hosts and the polytopes.
 - Lemmas 3.6 and 3.7 are one Lean theorem.
-- It has no hypothesis from the companion paper: the cuts, the hosts and the glued polytopes exist by proof.
+- It has no hypothesis from [MF]: the cuts, the hosts and the glued polytopes exist by proof.
 
 ### 3.7, lemma
 
@@ -1709,7 +1709,7 @@ theorem NamelessShapes.Reflections.pairOrbits_retract {G : Type} [Group G] {d : 
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge4$, let $K=\mathbb Q(\kappa_1)$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$. Let $G$ act on a non-empty basic set $S$ by regular maps, such that no reflection in $G$ fixes a point of $S$. Let $J$, $\Phi_j$ and $F_j(y)$ be as in Theorem D, where the coordinates of the $F_j(y)$ are regular functions on $S$. For each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, an isomorphism $s\colon G\to\operatorname{Aut}(P)$, a homeomorphism $\Theta\colon\mathcal M(P)\to S$, realizations $W(y)$ in the classes $\Theta^{-1}(y)$, $y\in S$, and pairwise disjoint lists $e_j$, $j\in J$, of vertices of $P$ with the properties (i) to (iv) of Theorem D, where in (ii) the linear map $g$ takes the place of the isometry, and with the following properties.
 >
@@ -1899,7 +1899,7 @@ theorem NamelessShapes.Fields.fields_with_group (d : ℕ) (hd : 4 ≤ d) (G : Ty
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge4$, let $K$ be a real number field, and let $G$ be a finite subgroup of $GL_d(K)$ that contains no reflection. For each $N$ there are a projectively unique $d$-polytope $P$ with more than $N$ vertices and with the least field of realization $K$, and an isomorphism $s\colon G\to\operatorname{Aut}(P)$. Some realization $w$ of $P$ has all its coordinates in $K$, and each $g\in G$ takes the vertex $w_a$ to the vertex $w_{s(g)a}$, for all names $a$.
 
@@ -2026,7 +2026,7 @@ theorem NamelessShapes.Fields.fields_one_point (d : ℕ) (hd : 4 ≤ d) (G : Typ
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $G$ be a finite group, let $K$ be a real number field, and let $d\ge\max(4,|G|-1)$. For each $N$ there is a projectively unique $d$-polytope with more than $N$ vertices, with an automorphism group isomorphic to $G$ and with the least field of realization $K$.
 
@@ -2086,7 +2086,7 @@ theorem NamelessShapes.Fields.corollary_F2 (G : Type) [Group G] [Finite G] (K : 
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $r\ge3$, and let $K$ be a real number field. The least dimension of a projectively unique polytope with the least field of realization $K$ whose automorphism group contains $(\mathbb Z/2)^r$ is $r+1$. In dimension $r+1$ there are such polytopes with arbitrarily many vertices whose automorphism group is isomorphic to $(\mathbb Z/2)^r$.
 
@@ -2280,7 +2280,7 @@ theorem NamelessShapes.Reflections.orbit_homeo {V : Type} {d : ℕ} {v : V → F
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $d\ge5$, let $f\colon S\to T$ be a regular map between non-empty basic sets, and let $N$ be a natural number. There are a $d$-polytope $P$ and a $(d-1)$-polytope $Q$, each with more than $N$ vertices and with no automorphism other than $1$, a marked facet $e$ of $P$ of the type of $Q$, and homeomorphisms $\Theta\colon\mathcal M(P)\to S$ and $\Psi\colon\mathcal M(Q)\to T$, regular in both directions, such that in every realization $w$ of $P$ the shape of the facet $e$ is the point $\Psi^{-1}(f(\Theta([w])))$ of $\mathcal M(Q)$. Since $\mathcal M_0(P)=\mathcal M(P)$ and $\mathcal M_0(Q)=\mathcal M(Q)$, the same holds for the shapes without names. For $d\le4$ the statement is false.
 
@@ -3670,7 +3670,7 @@ theorem NamelessShapes.KeptPolygon.kept_polygon {G : Type} [Group G] {S : Type} 
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $n\ge3$, let a finite group $G$ act by basic maps on a non-empty basic set $S$, and let $\theta\colon G\to\mathrm{Dih}(n)$ be a homomorphism. For $y\in S$ let $p(y)$ be a convex $n$-gon in the plane with the vertices $p_k(y)$, $k\in\mathbb Z/n$, in cyclic order. Suppose that $y\mapsto(p_k(y))_{k\in\mathbb Z/n}$ is a basic map from $S$ to $\mathbb R^{2n}$ and that for all $g\in G$ and $y\in S$ a projective map takes $p(y)$ to $p(gy)$ and each vertex $p_k(y)$ to $p_{\theta(g)k}(gy)$. Consider the following two conditions.
 >
@@ -3762,7 +3762,7 @@ theorem NamelessShapes.KeptExact.kept_iff {G : Type} [Group G] [Finite G] {ν : 
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $p(y)$, $y\in S$, be as in Theorem 8.16. There are convex $n$-gons $q(y)$ with the vertices $q_k(y)\in\mathbb R^2$, $k\in\mathbb Z/n$, whose coordinates are basic maps on $S$, such that $q(y)$ is projectively equivalent to $p(y)$, vertex by vertex, and
 > $$
@@ -3820,7 +3820,7 @@ theorem NamelessShapes.KeptExact.normal_form {G : Type} [Group G] [Finite G] {ν
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > There is a $G$-carrier $X_y$ over $S$ with vertices $e_k$, $k\in\mathbb Z/n$, outside $V_0$ such that $ge_k=e_{\theta(g)k}$ and $(X_y)_{e_k}=(q_k(y),0,0)$, and with two facets $A$ and $B$ such that $A\cap B=\{e_k:k\in\mathbb Z/n\}$.
 
@@ -3894,7 +3894,7 @@ theorem NamelessShapes.KeptExact.alpha_apply {n : ℕ} [NeZero n] (σ : Dihedral
 
 **Informal statement** (printed text):
 
-Printed text (new in version 2 of the paper):
+Printed text (from a longer edition that is not public; the paper does not have this statement):
 
 > Let $P$ be a $d$-polytope, $d\ge1$, and let $s\in\operatorname{Aut}(P)$ be the automorphism by which an affine reflection permutes the vertices of some realization of $P$. Suppose that neither (i) nor (ii) of Theorem 8.1 holds for $s$. Let $\mathcal M(P)^s$ be the set of the classes that $s$ fixes. There is a homeomorphism $F$ from $\mathcal M(P)^s\times\mathbb R$ onto a closed subset of $\mathcal M(P)$ with
 > $$
@@ -5453,7 +5453,7 @@ theorem NamelessShapes.Remarks.model_with_functions {G ν : Type} [Group G] [Fin
 
 **Status:** proved.
 
-**Assumption of this entry** (from `CLAIMS.tsv`): none (the theorem is in Library/LargeLayout/Hosts.lean; it is Proposition A.2 (ii) of the companion paper)
+**Assumption of this entry** (from `CLAIMS.tsv`): none (the theorem is in Library/LargeLayout/Hosts.lean; it is Proposition A.2 (ii) of [MF])
 
 **Lean theorem** `NamelessShapes.StrongGoodStars.step_4_a_strong` (file `NamelessShapes/StrongGoodStars.lean`):
 
@@ -5506,9 +5506,9 @@ theorem MarkedFacets.LargeLayouts.proposition_A_2_ii : MarkedFacets.LargeLayouts
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: `step_4_a_strong` SAME as the present sentence, both parts.
-- Reader: `step_4_a_strong` is the same as this sentence, with the number `ε/2` of Step 4.a of the companion paper. The factors are at the forms `p_i` only, as printed here.
+- Reader: `step_4_a_strong` is the same as this sentence, with the number `ε/2` of Step 4.a of [MF]. The factors are at the forms `p_i` only, as printed here.
 - `Serves r ε h0 p0` is the property of the number `ε` in the definition of "hosts of every large size", with `d = r + 4`.
-- The paper cites this sentence from the companion paper. The Lean theorem is `MarkedFacets.LargeLayouts.proposition_A_2_ii` in `Library/LargeLayout/Hosts.lean`: it is Proposition A.2 (ii) of [MF]. "Good" has the printed meaning there: hosts of every large size, with a large layout (L1) to (L8). The form `h` can change too.
+- The paper cites this sentence from [MF]. The Lean theorem is `MarkedFacets.LargeLayouts.proposition_A_2_ii` in `Library/LargeLayout/Hosts.lean`: it is Proposition A.2 (ii) of [MF]. "Good" has the printed meaning there: hosts of every large size, with a large layout (L1) to (L8). The form `h` can change too.
 - `LargeLayoutHosts.lean` in this folder imports `Library/LargeLayout/Hosts.lean`, so `check.sh NamelessShapes` checks the theorem too.
 - `Library/NamelessSpaces/StarExists.lean` (`own_open`, `own_tr`) has similar theorems with another meaning of the word good: hosts from one explicit list of vectors. They are not listed for this sentence.
 
@@ -5629,9 +5629,9 @@ theorem NamelessShapes.LargeLayoutHosts.good_lists_large {rr : ℕ} {G L : Type}
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: the three theorems are WEAKER than the paragraph one by one, and together they have all of it: `good_stars_strong` lacks Step 4.e, which `good_vectors_large` and `good_lists_large` have, and these two lack the sentences that `good_stars_strong` has.
-- Reader: `good_stars_strong` WEAKER than the whole paragraph: each of its three parts is the same as its printed sentence (such a star is good in the first sense; the host theorem; the stars near such a star and the images). It does not have Step 4.e. `good_vectors_large` WEAKER than the whole paragraph: it is Step 4.e of the companion paper, for hosts of every large size. `good_lists_large` WEAKER in the same way: the form of Step 4.e that Lemma 3.4 uses, with omega = 40.
+- Reader: `good_stars_strong` WEAKER than the whole paragraph: each of its three parts is the same as its printed sentence (such a star is good in the first sense; the host theorem; the stars near such a star and the images). It does not have Step 4.e. `good_vectors_large` WEAKER than the whole paragraph: it is Step 4.e of [MF], for hosts of every large size. `good_lists_large` WEAKER in the same way: the form of Step 4.e that Lemma 3.4 uses, with omega = 40.
 - The paragraph is covered by `good_stars_strong` together with `good_vectors_large`. No theorem has both in one statement.
-- `HasHostsOfEveryLargeSize` is the stronger sense of the word good, and `IsGood` is the first sense. `good_vectors_large` is in the notation of the companion paper [MF], and `good_lists_large` is the form for the carriers of this paper.
+- `HasHostsOfEveryLargeSize` is the stronger sense of the word good, and `IsGood` is the first sense. `good_vectors_large` is in the notation of [MF], and `good_lists_large` is the form for the carriers of this paper.
 - The last two sentences of the quote are newer than this reading. For the cuts of this paper the argument is `good_lists_large`; that no other result of [MF] on good stars is used is a remark on the printed proof and has no theorem.
 - The sentence before them says which facts the proof of Step 4.e uses. The proofs of the two theorems follow it: the first comment of `LargeLayoutHosts.lean` has them in words.
 

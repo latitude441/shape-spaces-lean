@@ -8,8 +8,6 @@ public import Library.TwoPolygonsJoint.Host
 public import Library.FacesNoSymmetry.GoodTables
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

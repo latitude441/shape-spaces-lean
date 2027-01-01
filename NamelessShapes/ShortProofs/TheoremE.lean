@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.NamelessIntro
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,7 +37,7 @@ Printed: Theorem E. Let T be an affine reflection that takes the set of the vert
 Differences between the proof above and the printed text: (1) the printed text gets a pair of plus and minus facets from "the polytope is bounded"; Lean and the proof above separate a vertex a from s(a) by a facet. (2) The paper stretches by each λ > 0, and so does Lean.
 The library supplies the coordinates of an affine reflection and the realizations w^λ.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): `thm_E_short` SAME.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): `thm_E_short` SAME.
 -/
 
 open Module Set

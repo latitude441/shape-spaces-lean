@@ -8,8 +8,6 @@ public import Library.Facet3.Host
 public import Library.Facet3.Window
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

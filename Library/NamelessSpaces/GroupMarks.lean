@@ -8,8 +8,6 @@ public import Library.GroupWithMarkedFaces.Main
 public import Library.NamelessSpaces.GroupBase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: group marks
 

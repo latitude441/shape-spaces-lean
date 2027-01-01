@@ -10,8 +10,6 @@ public import Library.FacetEveryDimension.Base
 public import Library.FacetAllDim.Arc
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

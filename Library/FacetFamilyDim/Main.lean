@@ -12,8 +12,6 @@ public import Library.FacetFamilyDim.FromHost
 public import Library.FacetEveryDimension.DenseHost
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

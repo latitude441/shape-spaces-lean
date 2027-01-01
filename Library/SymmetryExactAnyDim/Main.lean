@@ -35,8 +35,6 @@ public import Library.SymmetryNoMirror.Trivial
 public import Library.BasicSys.Any
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

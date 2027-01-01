@@ -9,8 +9,6 @@ public import Library.NamelessSpaces.GroupFine
 public import Library.NamelessSpaces.GroupCarrier
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: group base
 

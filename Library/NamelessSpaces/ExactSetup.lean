@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.ExactAut
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: exact setup
 

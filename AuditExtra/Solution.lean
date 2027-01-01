@@ -10,8 +10,6 @@ public import NamelessShapes.MirrorDimensionFour
 public import AuditExtra.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proofs of the statements of `AuditExtra/Challenge.lean`

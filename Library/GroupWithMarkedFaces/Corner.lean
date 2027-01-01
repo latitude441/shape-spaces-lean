@@ -8,8 +8,6 @@ public import Library.GroupWithMarkedFaces.Prism
 public import Library.FacesAnyDim.Exact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

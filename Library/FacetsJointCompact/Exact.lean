@@ -11,8 +11,6 @@ public import Library.FacetsJointCompact.Gauge
 public import Library.FacetsJointCompact.TableFamily
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

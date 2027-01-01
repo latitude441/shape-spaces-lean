@@ -8,8 +8,6 @@ public import NamelessShapes.Challenge
 public import Library.ThirdParty.Semialgebraic.Triangulation.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,9 +27,9 @@ The points of |K| are finitely supported functions in part 1 and functions on th
 
 === STATEMENTS
 * theorem_6_1 : the printed Theorem 6.1, with no hypothesis. The proposition `Theorem_6_1` is written with the definitions `IsRealSemialgebraic`, `IsComplex` and `space` of `Challenge.lean`.
-  Reader verdict: SAME as the printed Theorem 6.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Theorem 6.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * triangulation : the same for a set in ℝ^ν with any finite index set ν.
-  Reader verdict: SAME as the printed Theorem 6.1, after a change of the names of the coordinates
+  AI reader verdict: SAME as the printed Theorem 6.1, after a change of the names of the coordinates
 Differences between the statement and the paper: (1) A finite simplicial complex is an abstract complex on a finite vertex set ι, and |𝒦| is the set of the points of ℝ^ι with coordinates ≥ 0 and sum 1 whose support is in 𝒦. (2) The open simplex of F is the set of the points of |𝒦| with the support F. (3) "Semialgebraic" is over ℝ.
 
 The proposition `PT4.Cor.Lojasiewicz` of the library is the hypothesis of part (iv) in `NamelessShapes.thm_C` and in the second proof `Short4.A.thm_C_short`. It says in addition that the complex consists of simplices of the space ℝ^m that contains B. So it is stronger than the printed Theorem 6.1, and it follows from the original theorem. It is not proved here, and `NamelessShapes.Solution.theorem_A` does not use it. The original theorem of Łojasiewicz also says more than Theorem 6.1: it treats finitely many bounded sets at the same time, the complex lies in the same affine space, the homeomorphism is semialgebraic, and it is an analytic isomorphism on each open simplex. These four claims are not in the statement here, and the paper does not use them.

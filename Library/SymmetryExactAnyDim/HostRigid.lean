@@ -9,8 +9,6 @@ public import Library.SymmetryExactAnyDim.OneFactor
 public import Library.SymmetryExactAnyDim.Cube
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

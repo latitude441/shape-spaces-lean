@@ -11,8 +11,6 @@ public import Library.Restriction.Defs
 public import Library.Universal.Top
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

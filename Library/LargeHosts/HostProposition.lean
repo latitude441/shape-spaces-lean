@@ -28,8 +28,6 @@ public import Library.LargeHosts.Strata
 public import Library.LargeHosts.OwnCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

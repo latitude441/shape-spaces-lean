@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ Lean: `tetRot` is G as a subgroup of O(4), and `tetRot_card` says that it has 12
 names, and has an isomorphism s from G to its group of automorphisms such that the isometry g takes the vertex a to the vertex s(g)a; so each automorphism is given by exactly one of the 12 maps, and each of these maps gives one. The last
 clause says also that the affine maps of ℝ⁴ that take the set of the vertices onto itself are exactly these 12 maps. `unique_of_card_one` is the sentence "for k = 1 this gives projectively unique polytopes".
 "Automorphisms are exactly these maps" is meant for one realization, as in Theorem D(ii); for the abstract polytope the automorphisms are permutations of the names.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `tetrahedral_infinitely_many` SAME. `tetRot_card` SAME. `unique_of_card_one` SAME: one projective class with names implies projectively unique;
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `tetrahedral_infinitely_many` SAME. `tetRot_card` SAME. `unique_of_card_one` SAME: one projective class with names implies projectively unique;
 that such polytopes exist for k = 1 is Corollary 1.3.
 -/
 

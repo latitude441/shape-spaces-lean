@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The printed forms of Theorem C, Theorem D, Corollary 1.2, Theorem 4.3 and Corollaries 4.4 to 4.6
@@ -24,7 +22,7 @@ This file holds definitions only and proves nothing.
 === FIDELITY
 Given at each definition.
 
-Reader verdict (each statement was read without its comments and without its proof, and then compared with the printed text): `Theorem_C_printed` SAME as Theorem C, `Theorem_D_printed` SAME as Theorem D.
+AI reader verdict (each statement was read without its comments and without its proof, and then compared with the printed text): `Theorem_C_printed` SAME as Theorem C, `Theorem_D_printed` SAME as Theorem D.
 `Corollary_1_2_printed` STRONGER than Corollary 1.2: it holds for all `P` and `W` with the properties (i), (ii) and (iv), not only for those that Theorem D gives; the equivalence is the printed one.
 Theorem 4.3 and Corollaries 4.4 to 4.6: the reader saw the theorems `theorem_F`, `corollary_F1`, `corollary_F2` and `corollary_F3` of the folder `Fields/`, not the four forms here. `CORRESPONDENCE.md` has the verdicts and the differences.
 -/

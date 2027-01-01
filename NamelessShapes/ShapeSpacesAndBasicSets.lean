@@ -11,8 +11,6 @@ public import NamelessShapes.SmallClaims
 public import NamelessShapes.ExampleInterval
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Shape spaces with names and basic sets; stars with an odd number of legs; actions with odd stabilizers
@@ -33,7 +31,7 @@ STATEMENTS.
 
 FIDELITY. All spaces are those of `Challenge.lean`. "Star with m legs" is `Star m`; its centre is the common point with the parameter 0 of the legs. A projective symmetry of order two is an automorphism s ≠ 1 with s s = 1 that is induced by a projective map of w to itself; here this map is x ↦ (± x_1, ..., ± x_d), and not all signs are +.
 The converse of `odd_star_symmetry` is not claimed. No published theorem is a hypothesis.
-Reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `shape_spaces_are_basic_sets`, `spaces_with_names` FAITHFUL. `odd_star_symmetry` FAITHFUL. `end_point_is_centre` FAITHFUL; it is about the space [0,1], not about a polytope. `odd_actions`, `odd_shapes` FAITHFUL ON A SMALLER SCOPE: finite groups, and all of the printed sentence but its words "in general of another polytope".
+AI reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `shape_spaces_are_basic_sets`, `spaces_with_names` FAITHFUL. `odd_star_symmetry` FAITHFUL. `end_point_is_centre` FAITHFUL; it is about the space [0,1], not about a polytope. `odd_actions`, `odd_shapes` FAITHFUL ON A SMALLER SCOPE: finite groups, and all of the printed sentence but its words "in general of another polytope".
 -/
 
 open Set Topology MvPolynomial

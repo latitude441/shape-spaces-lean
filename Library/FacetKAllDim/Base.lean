@@ -11,8 +11,6 @@ public import Library.Joint.Fam
 public import Library.FacetAllDim.Win
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

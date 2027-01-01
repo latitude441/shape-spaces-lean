@@ -25,8 +25,6 @@ public import Library.FaceShapes.Joint
 public import Library.Restrict.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

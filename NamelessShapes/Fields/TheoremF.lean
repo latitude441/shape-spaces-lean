@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Fields.FieldsWithGroup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ theorem_F. Let S' be the set of the points (y, kappa), y in S (`times_point`). I
 (5) if the constant kappa is a regular function on S, then Theta is regular in both directions.
 This is Theorem 4.3 of the paper. There the matrices have entries in a real number field K = Q(kappa_1); here the number kappa = kappa_1 is given.
 The clauses (1) and (2) are (i) to (iv) of the print, (3) is (a), (4) is (b) and (5) is (c). `theorem_4_3_print` in `PrintedSolution.lean` has the printed form.
-Reader verdict: `theorem_F` SAME as Theorem 4.3; clause (iv) says more, because it is for all linear maps.
+AI reader verdict: `theorem_F` SAME as Theorem 4.3; clause (iv) says more, because it is for all linear maps.
 -/
 
 /-! # Fields of realization with a group: Theorem 4.3 -/

@@ -15,8 +15,6 @@ public import Library.FacetEveryType.Glue
 public import Library.FacetAllDim.Thm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

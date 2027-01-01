@@ -8,8 +8,6 @@ public import Library.MarkedFaces.NumberFields
 public import Library.AllDims.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

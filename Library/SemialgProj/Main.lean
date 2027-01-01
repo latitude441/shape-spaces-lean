@@ -8,8 +8,6 @@ public import Library.SemialgProj.Def
 public import Library.SemialgProj.Qeb
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

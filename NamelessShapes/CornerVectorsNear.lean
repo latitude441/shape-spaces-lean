@@ -7,8 +7,6 @@ module
 public import NamelessShapes.CutVectors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Hand proof and fidelity statement
 
@@ -24,7 +22,7 @@ Simple. There are finitely many sets `T` of inequalities, so it is enough to fin
 Printed (Section 3.4): "there are for each `R ≥ 4` vectors `a^1, …, a^R` with positive entries such that the polyhedron `{z ≥ 0, ⟨a^r, z⟩ ≥ 1}` is simple and each of its `d - 1 + R` inequalities gives a facet. These properties persist under sufficiently small changes of the vectors `a^r`."
 Lean: `corner_vectors_persist` is the second sentence, for every list with these properties. `D` is the number `d - 1`, and the cuts are named by a finite set `ι`; there is no lower bound for `D` or for the number of cuts. The words `cutPolyhedron`, `IsSimpleList` and `AllFacets` are those of `CutVectors.lean`: "simple" means that at each point the linear parts of the inequalities that are equalities there are linearly independent, and "gives a facet" means that some point of the polyhedron has equality in this inequality only. "Sufficiently small": there is `δ > 0` such that each real list whose entries differ by less than `δ` from those of `a` has the three properties. The list `a` can be real; the paper has rational entries. The first printed sentence and (3.5) are `cut_vectors`.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `corner_vectors_persist` STRONGER.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `corner_vectors_persist` STRONGER.
 -/
 
 open Filter Topology

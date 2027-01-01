@@ -10,8 +10,6 @@ public import Library.TwoPolygonsJointAll.Definable
 public import Library.GroupWithMarkedFaces.AssemblyForm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: cut star
 

@@ -10,8 +10,6 @@ public import NamelessShapes.RemarkTetrahedral
 public import Library.MirrorCompact.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

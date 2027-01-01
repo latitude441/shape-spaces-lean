@@ -8,8 +8,6 @@ public import NamelessShapes.Fields.FieldsWithGroup
 public import Library.KFields.Fin
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -22,7 +20,7 @@ corollary_F1. A subfield K of R of finite degree over Q is Q(kappa) for some kap
 * one_point : Let d >= 4, let kappa be a real algebraic number and let the finite group G act on R^d faithfully by linear maps whose matrices have entries in Q(kappa), such that no element of G fixes each point of a hyperplane (the identity is not counted). For each N there are a d-polytope v with more than N vertices, an isomorphism s from G to Aut(v) and a realization w such that: all realizations of v are projectively equivalent with their names; for each subfield L of R, v has a realization with all coordinates in L if and only if kappa is in L; the coordinates of w are in each subfield that contains kappa; and the linear map g takes the vertex a of w to the vertex s(g)a of w.
 * fields_one_point : The first conclusions of `one_point`, without the realization that the group keeps.
 * corollary_F1 : The statement one_point for a subfield K of R of finite degree over Q in the place of kappa: "kappa is in L" becomes "K is contained in L", and the realization w has all coordinates in K. This is Corollary 4.4 of the paper.
-Reader verdict: `corollary_F1` SAME as Corollary 4.4, `one_point` SAME for K = Q(kappa).
+AI reader verdict: `corollary_F1` SAME as Corollary 4.4, `one_point` SAME for K = Q(kappa).
 -/
 
 /-! # Fields of realization with a group: one class -/

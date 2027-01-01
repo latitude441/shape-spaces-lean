@@ -8,8 +8,6 @@ public import Library.GroupWithMarkedFaces.AssemblyForm
 public import Library.GroupWithMarkedFaces.AssemblyEveryClass
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.StrongShape
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

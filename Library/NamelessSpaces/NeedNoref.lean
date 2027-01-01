@@ -9,8 +9,6 @@ public import Library.GroupWithMarkedFaces.Main
 public import Library.MirrorEverySpace.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: need noref
 

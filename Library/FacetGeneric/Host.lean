@@ -10,8 +10,6 @@ public import Library.FacetK.Red
 public import Library.FacetLists.Weak
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

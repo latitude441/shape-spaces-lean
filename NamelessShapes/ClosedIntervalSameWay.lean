@@ -7,8 +7,6 @@ module
 public import NamelessShapes.CircleExample
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 7.1, second paragraph: the closed interval occurs "in the same way"
@@ -17,7 +15,7 @@ The theorem `closed_interval_in_the_same_way` adds to `closed_interval` (CircleE
 clauses of the first paragraph at **every** point of the circle. Its doc comment has the printed
 words, the hand proof and the fidelity statement.
 
-Reader verdict (the statement was read without its comment and without its proof, and then compared with the printed
+AI reader verdict (the statement was read without its comment and without its proof, and then compared with the printed
 text): `closed_interval_in_the_same_way` SAME as the second paragraph from "The closed interval occurs in the same way" to "both end
 points are classes of symmetric polytopes", with the two automorphisms and the matrix `ρ`. It has more than `N` vertices for each `N`, which the
 print does not say. It does not have the other sentences of the example; those are in `example_7_1` and `antipodal_circle`.

@@ -9,8 +9,6 @@ public import Library.LargeHosts.HostProposition
 public import Library.MarkedFacetSteps.StarFrame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -45,18 +43,18 @@ No cited theorem.
 * IsHostFamily : (H1), (H2), (H3) of Section 4 for one table Z of vertices and facets.
 * ContainsCorner, IsValid, IsEmptyCell, IsCap : the words of Definition A.1.
 * IsLargeLayout : Definition A.1.
-  Reader verdict: SAME as the printed definition
+  AI reader verdict: SAME as the printed definition
 * IsLargeLayout.exact, IsHostFamily.simplex : the second sentence of (L8).
-  Reader verdict: SAME; the second one is STRONGER, because it holds for every facet of a host with d vertices
+  AI reader verdict: SAME; the second one is STRONGER, because it holds for every facet of a host with d vertices
 * HasHostsOfEveryLargeSize, IsGood : the two properties of stars.
 * proposition_A_2_i : Proposition A.2 (i).
-  Reader verdict: SAME
+  AI reader verdict: SAME
 * proposition_A_2_ii : Proposition A.2 (ii).
-  Reader verdict: SAME
+  AI reader verdict: SAME
 * HasHostsOfEveryLargeSize.good : such a star is good.
-  Reader verdict: SAME as the sentence before Proposition A.2
+  AI reader verdict: SAME as the sentence before Proposition A.2
 * exists_large : for each r there is such a star.
-  Reader verdict: not in the paper; it shows that the notion is not empty
+  AI reader verdict: not in the paper; it shows that the notion is not empty
 -/
 
 /-! # Hosts of every large size (Definition A.1 and Proposition A.2) -/

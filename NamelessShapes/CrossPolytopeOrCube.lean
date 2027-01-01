@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ Printed (Section 8, last part): "Let G in O(d) be the group of all signed permut
 Lean: `cross_polytope_or_cube` for each d >= 1. The hypotheses are what the printed proof uses: the shape space with names is compact (it is a point in the print), and all signed permutations of the coordinates take the set of the vertices of W to itself. The conclusion gives the set of the vertices and their number, 2d or 2^d.
 The bound 2^d itself is `point_bound` in the library: G is any group that contains the changes of one sign, S is any space with one point, and d >= 1. It is for each polytope with the properties (i) and (ii) of Theorem D. The exchanges of coordinates are not used.
 The paper has the two shapes in the proof of Corollary 8.4 and does not print the bound 2^d.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `cross_polytope_or_cube` STRONGER: it holds for each compact shape space with names and each d >= 1; the printed place is the proof of Corollary 8.4, where d >= 3.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `cross_polytope_or_cube` STRONGER: it holds for each compact shape space with names and each d >= 1; the printed place is the proof of Corollary 8.4, where d >= 3.
 -/
 
 namespace NamelessShapes.Remarks

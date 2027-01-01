@@ -9,8 +9,6 @@ public import Library.SemialgProj.Main
 public import Library.TwoPolygonsJointAll.Words
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

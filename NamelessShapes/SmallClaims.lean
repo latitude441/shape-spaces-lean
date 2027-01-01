@@ -8,8 +8,6 @@ public import NamelessShapes.RemarkTetrahedral
 public import NamelessShapes.ExampleInterval
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ Printed (Section 2.1): "A form of a facet of a polytope is a form that is non-ne
 Lean: `facet_form_unique`. A form is an affine function b + sum a_k x_k. Non-negative and 0 exactly on the facet are said of the vertices; this is the same, because the polytope is their convex hull.
 Printed (Section 7): "So T_1=[0,1), T_2 is an open interval, and T_3 is an open letter Y."
 Lean: `stars` and `star_two`. The open interval is (0,1), and (-1,1) in `star_two`. The letter Y is the union of three half-open segments in the plane from 0 to (0,-1), (1,1) and (-1,1), without these ends.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `aut_acts_by_homeomorphisms` STRONGER: homeomorphisms on Real(P) too, and v is not assumed to be a polytope. `facet_form_unique` SAME. `stars` SAME. `star_two` SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `aut_acts_by_homeomorphisms` STRONGER: homeomorphisms on Real(P) too, and v is not assumed to be a polytope. `facet_form_unique` SAME. `stars` SAME. `star_two` SAME.
 -/
 
 namespace NamelessShapes.Remarks

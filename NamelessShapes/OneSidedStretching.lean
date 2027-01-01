@@ -7,8 +7,6 @@ module
 public import NamelessShapes.SmallClaims
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +23,7 @@ Printed (Section 1.4): "The conclusion of Theorem D can fail if a reflection in 
 Printed (proof of Theorem E): "For lambda>0 multiply negative heights by lambda to obtain w^lambda. [...] Hence w^lambda is a path in Real(P) from w."
 Lean: `one_sided_stretching`. "Very special" is: (i) or (ii) of Theorem E holds. "Leaves every compact set" is: no compact set contains the path. Lean does not say that the path is outside a given compact set for all large lambda.
 The path is W, with W(1) = w; the side is f < 0 for one of the two choices of the sign of f.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `one_sided_stretching` WEAKER. Missing: the path when (i) or (ii) of Theorem E holds. `stretching_path` in StretchingPath.lean has this part. `stretching` WEAKER: its path runs over all factors l > 0, as in the proof of Theorem E, and it gives no path in the cases (i) and (ii).
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `one_sided_stretching` WEAKER. Missing: the path when (i) or (ii) of Theorem E holds. `stretching_path` in StretchingPath.lean has this part. `stretching` WEAKER: its path runs over all factors l > 0, as in the proof of Theorem E, and it gives no path in the cases (i) and (ii).
 `stretch_inverse` DIFFERENT: a step of the proof with no printed counterpart.
 -/
 

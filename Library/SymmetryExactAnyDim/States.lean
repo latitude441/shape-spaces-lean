@@ -10,8 +10,6 @@ public import Library.FacetLists.Reg
 public import Library.SymmetryNoMirror.Trivial
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

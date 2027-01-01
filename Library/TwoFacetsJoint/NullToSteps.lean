@@ -12,8 +12,6 @@ public import Library.TwoPolygonsJointAll.Models
 public import Library.TwoPolygonsJointAll.CompactSame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

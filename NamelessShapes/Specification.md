@@ -175,7 +175,7 @@ def HasLeastField {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (K : Subfield �
 
 Each is a definition of type `Prop`. The named theorem in `Solution.lean` or `PrintedSolution.lean` has this proposition as its type.
 
-**Theorem A** (`Challenge.lean:180`; proof `Solution.theorem_A`): the spaces without names; the four parts are (i) to (iv) of the print.
+**Theorem A** (`Challenge.lean:184`; proof `Solution.theorem_A`): the spaces without names; the four parts are (i) to (iv) of the print.
 
 ```lean
 def Theorem_A : Prop :=
@@ -194,7 +194,7 @@ def Theorem_A : Prop :=
         ∃ (ι : Type) (_ : Fintype ι) (K L : Set (Finset ι)), IsComplex K ∧ IsComplex L ∧ L ⊆ K ∧ Nonempty (X ≃ₜ (space K \ space L : Set (ι → ℝ))))
 ```
 
-**Theorem B** (`Challenge.lean:199`; proof `Solution.theorem_B`): stars and the closed interval; the second part is the sentence "In particular" of (i).
+**Theorem B** (`Challenge.lean:203`; proof `Solution.theorem_B`): stars and the closed interval; the second part is the sentence "In particular" of (i).
 
 ```lean
 def Theorem_B : Prop :=
@@ -208,7 +208,7 @@ def Theorem_B : Prop :=
         ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Nonempty (ShapeSpace₀ v ≃ₜ Set.Icc (0 : ℝ) 1))
 ```
 
-**Theorem C** (`PrintedStatements.lean:36`; proof `Solution.theorem_C_print`): each action of a finite group; the last three parts are the three sufficient conditions.
+**Theorem C** (`PrintedStatements.lean:40`; proof `Solution.theorem_C_print`): each action of a finite group; the last three parts are the three sufficient conditions.
 
 ```lean
 def Theorem_C_printed : Prop :=
@@ -225,7 +225,7 @@ def Theorem_C_printed : Prop :=
     (Nat.card G < d → ∃ ρ : G →* O d, Function.Injective ρ ∧ ∀ g, ¬ IsReflection (ρ g))
 ```
 
-**Theorem D** (`PrintedStatements.lean:68`; proof `Solution.theorem_D_print`): the equivariant theorem with marked faces. `eI`, `er` and the two equations with `cast` say `Φ_hj = Φ_j` and `F_hj(hy) = F_j(y)`; a `cast` changes no name and no number.
+**Theorem D** (`PrintedStatements.lean:72`; proof `Solution.theorem_D_print`): the equivariant theorem with marked faces. `eI`, `er` and the two equations with `cast` say `Φ_hj = Φ_j` and `F_hj(hy) = F_j(y)`; a `cast` changes no name and no number.
 
 ```lean
 def Theorem_D_printed : Prop :=
@@ -246,7 +246,7 @@ def Theorem_D_printed : Prop :=
     VertexFixingIsIdentity v
 ```
 
-**Theorem E** (`Challenge.lean:301`; proof `Solution.theorem_E`): reflections. The print has `d ≥ 1`; for `d = 0` there is no affine reflection.
+**Theorem E** (`Challenge.lean:305`; proof `Solution.theorem_E`): reflections. The print has `d ≥ 1`; for `d = 0` there is no affine reflection.
 
 ```lean
 def Theorem_E : Prop :=
@@ -256,7 +256,7 @@ def Theorem_E : Prop :=
         (∃ A, IsFacet v A ∧ IsFacet v (s '' A) ∧ s '' A ≠ A ∧ A ∪ s '' A = Set.univ) ∨ ∃ a, s a ≠ a ∧ ∀ Z, IsFacet v Z → a ∈ Z ∨ s a ∈ Z)
 ```
 
-**Theorem 4.3** (`PrintedStatements.lean:132`; proof `Solution.theorem_4_3_print`): fields of realization with a finite group of matrices. `κ` is `κ₁`, and `K` is `IntermediateField.adjoin ℚ {κ}`; the comments in the Lean text name the parts.
+**Theorem 4.3** (`PrintedStatements.lean:136`; proof `Solution.theorem_4_3_print`): fields of realization with a finite group of matrices. `κ` is `κ₁`, and `K` is `IntermediateField.adjoin ℚ {κ}`; the comments in the Lean text name the parts.
 
 ```lean
 def Theorem_4_3_printed : Prop :=
@@ -290,7 +290,7 @@ def Theorem_4_3_printed : Prop :=
     ((IsRegular fun _ : S => κ) → IsRegularInBothDirections Θ)
 ```
 
-**Corollary 4.4** (`PrintedStatements.lean:168`; proof `Solution.corollary_4_4_print`): projectively unique polytopes with a given least field and a given group of matrices without reflections.
+**Corollary 4.4** (`PrintedStatements.lean:172`; proof `Solution.corollary_4_4_print`): projectively unique polytopes with a given least field and a given group of matrices without reflections.
 
 ```lean
 def Corollary_4_4_printed : Prop :=
@@ -300,7 +300,7 @@ def Corollary_4_4_printed : Prop :=
       ∃ w : Realization v, (∀ a k, w.1 a k ∈ K) ∧ ∀ g a, A g (w.1 a) = w.1 ((s g : Equiv.Perm V) a)
 ```
 
-**Corollary 4.5** (`PrintedStatements.lean:179`; proof `Solution.corollary_4_5_print`): every finite group and every real number field.
+**Corollary 4.5** (`PrintedStatements.lean:183`; proof `Solution.corollary_4_5_print`): every finite group and every real number field.
 
 ```lean
 def Corollary_4_5_printed : Prop :=
@@ -308,7 +308,7 @@ def Corollary_4_5_printed : Prop :=
     ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ Subsingleton (ShapeSpace v) ∧ Nonempty (G ≃* Aut v) ∧ HasLeastField v K
 ```
 
-**Corollary 4.6** (`PrintedStatements.lean:188`; proof `Solution.corollary_4_6_print`): the least dimension for the groups `(ℤ/2)^r`.
+**Corollary 4.6** (`PrintedStatements.lean:192`; proof `Solution.corollary_4_6_print`): the least dimension for the groups `(ℤ/2)^r`.
 
 ```lean
 def Corollary_4_6_printed : Prop :=
@@ -321,7 +321,7 @@ def Corollary_4_6_printed : Prop :=
 
 ## 3. Axioms
 
-Output of `#print axioms`, run on Mon Dec 28 2026 against the compiled files of this repository. The three axioms are the standard ones of Lean. A `sorry` would show as `sorryAx`. The last eight lines are results that version 2 of the paper adds: Corollary 5.2, Theorem 8.16 (two theorems), Theorem 8.19, Theorem 4.3 and Corollaries 4.4 to 4.6. The other two, Lemmas 8.17 and 8.18, are in `AXIOMS.txt`.
+Output of `#print axioms`, run on Mon Dec 28 2026 against the compiled files of this repository. The three axioms are the standard ones of Lean. A `sorry` would show as `sorryAx`. The last eight lines are results that are only in a longer edition of the paper, which is not public: Corollary 5.2, Theorem 8.16 (two theorems), Theorem 8.19, Theorem 4.3 and Corollaries 4.4 to 4.6. The other two, Lemmas 8.17 and 8.18, are in `AXIOMS.txt`.
 
 ```
 'NamelessShapes.Solution.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]

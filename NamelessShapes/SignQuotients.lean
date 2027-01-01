@@ -8,8 +8,6 @@ public import NamelessShapes.ShapeSpacesAndBasicSets
 public import NamelessShapes.ShortProofs.WeakSystems
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The number q(X), and fixed points of basic maps
@@ -25,7 +23,7 @@ STATEMENTS.
 * `basic_maps_fixed_points` : the same for the common fixed points of finitely many basic maps from a basic set to itself.
 
 FIDELITY. (Z/2)^r is the group `Fin r → ℤˣ`, the signs with multiplication. `IsSignQuotient X r` says that X is homeomorphic to S/(Z/2)^r for a basic set S and an action by basic maps. `leastRank X` is the least such r. In Lean the least element of the empty set is 0; so each theorem also says that such an r exists. No published theorem is a hypothesis.
-Reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `rank_le_dimension`, `interval_rank` FAITHFUL. `fixed_points_basic`, `basic_maps_fixed_points` FAITHFUL ON A SMALLER SCOPE: "some basic maps" is a finite family of maps.
+AI reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `rank_le_dimension`, `interval_rank` FAITHFUL. `fixed_points_basic`, `basic_maps_fixed_points` FAITHFUL ON A SMALLER SCOPE: "some basic maps" is a finite family of maps.
 -/
 
 open Set Topology MvPolynomial

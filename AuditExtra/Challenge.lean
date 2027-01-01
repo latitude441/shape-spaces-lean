@@ -7,8 +7,6 @@ module
 public import NamelessShapes.PrintedStatements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The main statements, one name for each

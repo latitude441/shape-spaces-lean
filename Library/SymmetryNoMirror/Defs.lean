@@ -12,8 +12,6 @@ public import Library.DimSix.Main
 public import Library.Universal.Col
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -9,8 +9,6 @@ public import NamelessShapes.RegularMapsWithoutNames
 public import NamelessShapes.ProjectiveStabilizer
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +23,7 @@ All words are those of `Challenge.lean`; IsRegularBothWays is the word of `Regul
 * fields_with_marks : Let d >= 4, let kappa be a real number, let a finite group G act on R^d faithfully by linear maps whose matrices have entries in Q(kappa), and let G act by regular maps on a non-empty basic set S on which the constant kappa is regular, such that no element of G that fixes a hyperplane fixes a point of S. Let G act on a finite set J such that only 1 fixes an element of J, and for j in J let F_j(y), y in S, be realizations with regular coordinates of a polytope Phi_j of a dimension less than d, where the list of names and the dimension of Phi_(hj) are those of Phi_j and F_(hj)(hy) = F_j(y). Then for each N there are a d-polytope v with more than N vertices, an isomorphism s from G to Aut(v), a homeomorphism Theta from the shape space with names to S that is regular in both directions, realizations W(y) in the classes of y with regular coordinates and pairwise disjoint lists e_j such that: the linear map g takes the vertex a of W(y) to the vertex s(g)a of W(gy); Theta(s(g)c) = g Theta(c); e_(hj) = s(h) e_j; in each realization w the list e_j is a marked face with the shape F_j(Theta(class of w)); and the names determine the projective maps.
 * fields_with_group : The same without marked faces and without the last clause.
 The hypothesis "kappa is algebraic" of Theorem 4.3 is not needed here: it is not used. The number kappa is regular on a non-empty basic set, and this already makes it algebraic; that fact is not proved here. The equation Phi_(hj) = Phi_j of Theorem D is not used either, so it is not a hypothesis.
-Reader verdict: `fields_with_group` STRONGER than the case of Theorem 4.3 (c) without marked faces.
+AI reader verdict: `fields_with_group` STRONGER than the case of Theorem 4.3 (c) without marked faces.
 -/
 
 /-! # Fields of realization with a group: the theorem for a set on which the constants are regular -/

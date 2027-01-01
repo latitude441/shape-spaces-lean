@@ -11,8 +11,6 @@ public import Mathlib
 public import Library.PerClass.Core
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

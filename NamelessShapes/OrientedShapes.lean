@@ -7,8 +7,6 @@ module
 public import NamelessShapes.ShapeSpacesAndBasicSets
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Projective maps that preserve the orientation
@@ -22,7 +20,7 @@ STATEMENTS.
 * `oriented_shapes` : for d ≥ 1 and a d-polytope P, the space of the realizations modulo the projective maps that respect the names and preserve the orientation is homeomorphic to two disjoint copies of the shape space with names; the homeomorphism respects the classes, and the reflection in the hyperplane x_0 = 0 exchanges the two copies.
 
 FIDELITY. "Preserves the orientation" means that the linear bijection of ℝ × ℝ^d that gives the map has a positive determinant, as in Question 9.12. `OrientedShapeSpace` has the quotient topology. The hypothesis d ≥ 1 is that of the question; for d = 0 the statement is false. No published theorem is a hypothesis.
-Reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `oriented_shapes` FAITHFUL ON A SMALLER SCOPE: d ≥ 1, and "its sign" is the copy in which the class lies. The determinant of the vertices of a flag, which the print names, is in no theorem.
+AI reader verdict (an AI reader who compared the Lean statement with the printed sentences and did not see the proof; `CORRESPONDENCE.md` has the entry, `Readings/README.md` the list): `oriented_shapes` FAITHFUL ON A SMALLER SCOPE: d ≥ 1, and "its sign" is the copy in which the class lies. The determinant of the vertices of a flag, which the print names, is in no theorem.
 -/
 
 open Set Topology Module

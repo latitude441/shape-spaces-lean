@@ -12,8 +12,6 @@ public import Library.ClassParity.Main
 public import Library.MirrorCompactAnyDim.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: nameless intro
 

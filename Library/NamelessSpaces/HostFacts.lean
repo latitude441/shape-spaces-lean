@@ -8,8 +8,6 @@ public import Library.NamelessSpaces.FactB
 public import Library.NamelessSpaces.FiveSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: host facts
 

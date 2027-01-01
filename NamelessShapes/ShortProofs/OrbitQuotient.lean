@@ -8,8 +8,6 @@ public import Library.NamelessSpaces.NamelessIntro
 public import Library.NamelessSpaces.BasicModel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

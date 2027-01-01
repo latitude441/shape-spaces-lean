@@ -8,8 +8,6 @@ public import Library.GroupWithMarkedFaces.Corner
 public import Library.GroupWithMarkedFaces.Depth
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

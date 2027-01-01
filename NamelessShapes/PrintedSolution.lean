@@ -12,8 +12,6 @@ public import NamelessShapes.Fields.TheoremF
 public import NamelessShapes.Fields.EveryGroup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proofs of the printed forms of Theorem C, Theorem D, Corollary 1.2, Theorem 4.3 and Corollaries 4.4 to 4.6

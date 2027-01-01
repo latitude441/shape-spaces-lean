@@ -9,8 +9,6 @@ public import Library.TwoFacetsJoint.SlabPassage
 public import Library.FacetsJointCompact.CaseTwo
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

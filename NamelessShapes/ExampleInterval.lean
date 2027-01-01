@@ -7,8 +7,6 @@ module
 public import NamelessShapes.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ Printed: The simplest case is the interval [0,1], or [0,1). By Theorem B it is t
 
 === STATEMENTS
 * example_7_1 : all claims of the printed example. `IsIntervalPolytope` lists the claims about one 4-polytope; for each N there is one with more than N vertices.
-  Reader verdict: SAME as the printed Example 7.1, with one clause for each sentence. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Example 7.1, with one clause for each sentence. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Differences between the statement and the paper: (1) "It is the shape space of no polytope with names" is stated for polytopes of each dimension d. (2) That [0,1] occurs without names is stated for d = 4 only; the paper does not say in which dimension. (3) A point of the arc is a function y on {0, 1} with x = y 0 and z = y 1. (4) The sentence that the proof of Theorem A (i) shows how [0,1) occurs is not a mathematical claim. The construction itself is the last part of the statement.
 -/
 

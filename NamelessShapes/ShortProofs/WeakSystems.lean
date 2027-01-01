@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.NamelessIntro
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ Printed: Theorem A, parts (i) and (ii). (i) A non-empty set X ⊂ ℝⁿ that is
 The complete statement is in the module on Theorem A.
 Difference: the text takes n = dim 𝒦; here n is any number with dim 𝒦 ≤ n, as in the printed theorem.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): `complex_system` SAME as the last sentence of Section 1.7. `dg_inj`, `dg_prod` and `sg_noref` WEAKER than the sentence there on the embedding of the group of the signs: each is one step of it. `signs_embed_explicit` in SignsWithoutReflections.lean has the whole sentence.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): `complex_system` SAME as the last sentence of Section 1.7. `dg_inj`, `dg_prod` and `sg_noref` WEAKER than the sentence there on the embedding of the group of the signs: each is one step of it. `signs_embed_explicit` in SignsWithoutReflections.lean has the whole sentence.
 -/
 
 open Module PT4.G Set Topology MvPolynomial

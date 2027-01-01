@@ -8,8 +8,6 @@ public import AuditExtra.Sanity
 public import AuditExtra.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The hypotheses of the main statements can hold

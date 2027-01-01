@@ -9,8 +9,6 @@ public import Library.FacetsJointCompact.TableFamily
 public import Library.FacetsJointCompact.Chambers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

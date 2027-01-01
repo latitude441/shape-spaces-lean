@@ -9,8 +9,6 @@ public import NamelessShapes.BasicMaps
 public import NamelessShapes.ExampleInterval
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The definitions of `Challenge.lean` say what the print says: five checks
@@ -31,7 +29,7 @@ clause_is_printed. This is `equivariant_iff` of `Solution.lean`, in the words of
 * same_class_unlabeled : Two realizations have the same class without names if and only if a projective map takes one to the other after some bijection of the names.
 * clause_is_printed : The clause of Theorems C and D that is written for realizations is the printed formula Θ(s(g)c) = g Θ(c) for all g and all classes c.
 
-Reader verdict (an AI reader who compared the Lean statement with the printed text and did not see the proof; `Readings/definition-ties/` has the reading): `topology_unlabeled`, `same_class_unlabeled` FAITHFUL. `clause_is_printed`, `graph_homeo` FAITHFUL ON A SMALLER SCOPE: `clause_is_printed` fixes the action on the classes, and does not say that the action is by homeomorphisms; `graph_homeo` is for some auxiliary map e that the definition allows, not for each one, and not for the example with square roots. `abs_not_basic` and `basic_not_halfopen` are not printed, and nobody compared them with a text.
+AI reader verdict (an AI reader who compared the Lean statement with the printed text and did not see the proof; `Readings/definition-ties/` has the reading): `topology_unlabeled`, `same_class_unlabeled` FAITHFUL. `clause_is_printed`, `graph_homeo` FAITHFUL ON A SMALLER SCOPE: `clause_is_printed` fixes the action on the classes, and does not say that the action is by homeomorphisms; `graph_homeo` is for some auxiliary map e that the definition allows, not for each one, and not for the example with square roots. `abs_not_basic` and `basic_not_halfopen` are not printed, and nobody compared them with a text.
 -/
 
 /-! # Checks of the definitions -/

@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.GlueDatF
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: every homeo
 

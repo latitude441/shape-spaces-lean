@@ -7,8 +7,6 @@ module
 public import NamelessShapes.LargeLayoutHosts
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -476,7 +474,7 @@ theorem claimsAB_of (hm3 : 3 ≤ m) (hne : (Basic E0 H0).Nonempty) (C : Carrier 
     · intro h F; have := h ⟨F.1, F.2 y⟩; rwa [ve_dot] at this
     · intro h F
       rw [ve_dot]
-      exact h ⟨F.1, fun y' => by 
+      exact h ⟨F.1, fun y' => by
         have e : ∀ Z, IsFace (X y) Z ↔ IsFace (X y') Z := fun Z => by have := C.lat y y' Z; rwa [Equiv.coe_refl, Set.image_id] at this
         obtain ⟨a1, a2, a3⟩ := F.2
         exact ⟨(e _).1 a1, a2, fun Z' h1 h2 => a3 Z' ((e _).2 h1) h2⟩⟩

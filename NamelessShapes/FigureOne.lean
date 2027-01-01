@@ -7,8 +7,6 @@ module
 public import NamelessShapes.ExampleInterval
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,7 +39,7 @@ the opposite leg k + 3 (mod 6); it fixes a class with names if and only if this 
 space with names of a polytope of any dimension is not homeomorphic to the star with three legs.
 `open_circles` : in a star with m legs, the points t of one leg have no limit for t → 1. `drawing_opposite` : if the leg k is drawn in the plane at the angle 30° + 60° k, as in the figure, then the opposite point is the negative of the point; so "opposite" has the meaning of the picture.
 Differences: Lean says "each polytope that satisfies the conditions of the proof" in the place of "the polytope that the proof gives", because the proof makes choices. The sizes and the line styles of the drawing have no Lean statement.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `figure_one` SAME, for all mathematical sentences of the caption except the one on the open circles. `open_circles` STRONGER: it holds for each number of legs. `figure_one_of_proof` SAME; that such a polytope exists is `proof_polytope`, SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `figure_one` SAME, for all mathematical sentences of the caption except the one on the open circles. `open_circles` STRONGER: it holds for each number of legs. `figure_one_of_proof` SAME; that such a polytope exists is `proof_polytope`, SAME.
 `drawing_opposite` SAME; it does not say that the drawing is an embedding, and the paper does not claim it. `graph_star`, `cover_star`, `cover_basic` and `cover_orbits` SAME, for the steps of the printed proofs that the caption uses.
 -/
 

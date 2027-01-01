@@ -7,8 +7,6 @@ module
 public import Library.NamelessSpaces.FiveSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,7 +31,7 @@ Earlier facts. (own) A facet of P that contains a side or a cube vertex of a lar
 The setting is a hypothesis, as in the paper: `Host` with `Host.Facts` is a large layout with (L1) to (L8), and `Large` is the polytope P with its large hosts, the action of G and (own). "For large N" is the bound 2^(r+8) (b + 1) ≤ N in `Host.Facts`.
 Difference: the printed text calls two sides joined by the number of their common full facets and then names the test with five third sides as equivalent. The proof here uses the test with five third sides from the start; join_iff proves that the two are equivalent.
 
-Reader verdict (each Lean statement was compared with the printed text, without the proofs): `full_facets_and_cycles_short` SAME as Step 4.b, for each polytope with the hypotheses `Large` and `Facts`.
+AI reader verdict (each Lean statement was compared with the printed text, without the proofs): `full_facets_and_cycles_short` SAME as Step 4.b, for each polytope with the hypotheses `Large` and `Facts`.
 -/
 
 namespace PL.N2.Ex.Large
