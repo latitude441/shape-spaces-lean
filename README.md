@@ -15,16 +15,20 @@ Lean 4 proofs of the theorems of the paper *Projective realization spaces of unl
 **Then see [VERIFY.md](VERIFY.md).** For each main theorem it has the informal statement, the Lean name, the exact Lean statement, the definitions in words, the axioms, the hypotheses, the version and the commands. The guide has three more parts: `VERIFY-STATEMENTS.md`, `VERIFY-ADDED.md` and `VERIFY-DEFINITIONS.md`. [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) lists the mathematical sentences of the longer edition that have no number, and says for each one if it is formalized. GitHub can show the long files `VERIFY-STATEMENTS.md`, `VERIFY-DEFINITIONS.md` and `NamelessShapes/CORRESPONDENCE.md` as plain text, without working links; open them in a Markdown viewer on your own computer.
 
 **Paper.** W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, December 2026, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The link opens the newest version that is public. As long as version 2 is not public there, it opens version 1. The two versions have the same numbered statements and proofs. Corollary 4.5 and eight more statements that are proved here are in neither of them; they come from a longer edition that is not public.
-**Release:** `shape-spaces-v2.4`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Release:** `shape-spaces-v2.5`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-## New in release `shape-spaces-v2.4`
+## New in release `shape-spaces-v2.5`
 
-This release has no new theorem. Two things are different for a reader.
+Only texts changed. `formalization.yaml` now has the longer edition and the article of Adiprasito and Ziegler (2015) as sources, and `README.md`, [VERIFY.md](VERIFY.md) and [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) name the longer edition more exactly. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.4`, byte for byte.
+
+## Release `shape-spaces-v2.4`
+
+That release has no new theorem. Two things were different for a reader.
 
 - **No compared statement says less than the print now.** In `shape-spaces-v2.3` the root file `Challenge.lean` had Theorems C and D and Corollary 1.2 in forms that say less than the print. It now has the printed forms, and it also has Theorem 8.9 and, from the longer edition, Corollary 4.5. So `lake comparator` checks 12 theorems in the place of 10. Each of them was already proved in `NamelessShapes/` or `AuditExtra/`; `Solution.lean` names the proof.
 - **Cleaner files.** The switch `backward.privateInPublic` is gone from all Lean files, and so is a display option in one file. In the comments, "Reader verdict" is now "AI reader verdict". `lake build` now builds `AuditExtra`, `Challenge` and `Solution` too. The licence of the texts is now `NamelessShapes/LICENSE-TEXT.md`. `formalization.yaml` has the sources, the copied files and the differences from the print.
 
-Apart from `Challenge.lean` and `Solution.lean` in the root folder, no statement and no proof changed. [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), says what was run on this release.
+Apart from `Challenge.lean` and `Solution.lean` in the root folder, no statement and no proof changed. [VERIFY.md, Section 5](VERIFY.md#5-how-to-repeat-the-check), says what was run on that release.
 
 ## Release `shape-spaces-v2.3`
 
@@ -61,7 +65,7 @@ The readers were AI systems that had not written the statements and did not see 
 
 There is a longer edition of the paper, dated December 2026, which is not public. It has nine numbered statements that are not in the paper, neither in version 1 nor in version 2. The table lists them. This release, `shape-spaces-v2.1` and `shape-spaces-v2` have a proof of each of them; the release `shape-spaces-v1` does not. All other numbered statements have the same numbers in the paper and in the longer edition.
 
-The other pages of this repository and the comments of the Lean files were written beside the longer edition. Where they say "version 2 of the paper", or give the number or the printed text of one of these nine statements as that of the paper, they mean the longer edition. `TEXT-WITHOUT-NUMBERS.md` lists the sentences of the longer edition.
+The other pages of this repository and the comments of the Lean files were written beside the longer edition. Where they give the number or the printed text of one of these nine statements as that of the paper, they mean the longer edition. `TEXT-WITHOUT-NUMBERS.md` lists the sentences of the longer edition.
 
 | Statement | What it says | Lean theorem, in `NamelessShapes/` |
 |---|---|---|
@@ -92,9 +96,9 @@ elan then installs the Lean version that `lean-toolchain` names. The check:
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v2.4    # the tag of the release
+git checkout shape-spaces-v2.5    # the tag of the release
 # the hash step: it must print the eleven lines of VERIFY.md, Section 4
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.4:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.5:$f")  $f"; done
 git status --porcelain            # must print nothing: your files are those of the tag
 lake exe cache get               # compiled Mathlib, for the commit in lake-manifest.json
 bash check.sh NamelessShapes      # about 25 minutes; step 1 prints nothing until it ends
@@ -185,10 +189,10 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `shape-spaces-v2.4`. `git rev-parse 'shape-spaces-v2.4^{commit}'` prints its commit. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 2 of the paper names.
+- This repository: the tag `shape-spaces-v2.5`. `git rev-parse 'shape-spaces-v2.5^{commit}'` prints its commit. The tag `shape-spaces-v2.4` is the release before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 2 of the paper names.
 
 ## Licence
 
-The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`NamelessShapes/LICENSE-TEXT.md`).
+The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`NamelessShapes/LICENSE-TEXT.md`). The comments inside the `.lean` files are under the Apache License 2.0 too, as the code is.
 159 files are, or contain, changed copies from the Tau Ceti project (https://github.com/TauCetiProject/TauCeti), from PaperLib (https://github.com/google-deepmind/formal-papers) or from Formal Papers 2026 (https://github.com/google-deepmind/formal-papers-2026), all under the Apache License 2.0. The comments of each of these files name the source.
 The copies from Formal Papers 2026 are `Library/SemialgProj/Qea.lean` and `Library/SemialgProj/Qeb.lean`, by Yu Wang and contributors.

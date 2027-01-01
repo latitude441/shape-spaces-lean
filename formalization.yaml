@@ -22,6 +22,13 @@ sources:
     relationship: "formalizes"
     note: "The paper of which this is the formalization, version 2, December 2026; same author. The DOI is that of all versions. On 1 January 2027 it opens version 1, posted on 28 December 2026 under the same title; both versions have the same numbered statements. Corollary 4.5 is in neither of them; it comes from a longer edition that is not public."
     author_endorsement: "participated"
+  - title: "Projective realization spaces of unlabeled polytopes and equivariant universality (longer edition, unpublished)"
+    authors:
+      - "W. J. Cahill"
+    type: "paper"
+    relationship: "formalizes"
+    note: "An edition of the same paper, dated December 2026, that is not public; same author. Of the compared statements only Corollary 4.5 comes from it. NamelessShapes/CORRESPONDENCE.md quotes its text beside the Lean statement."
+    author_endorsement: "participated"
   - title: "The universality theorems on the classification problem of configuration varieties and convex polytopes varieties"
     authors:
       - "N. E. Mnëv"
@@ -56,6 +63,14 @@ sources:
     relationship: "background"
     note: "Earlier work on polytopes with a prescribed group of symmetries, without a statement on the realization space."
     author_endorsement: "not-contacted"
+  - title: "Many projectively unique polytopes"
+    authors:
+      - "Karim A. Adiprasito"
+      - "Günter M. Ziegler"
+    id: "doi:10.1007/s00222-014-0519-y"
+    type: "paper"
+    relationship: "background"
+    note: "Invent. Math. 199 (2015), 581-652. Infinitely many projectively unique polytopes in dimension 69; Corollary 4.5 and Theorem 8.9 are about projectively unique polytopes. Its Table A.1 prints the list of Shephard of eleven types in dimension four. The paper says that the types of the polytopes of Theorem 8.9 are among them; this was compared by hand and is not formalized."
 
 related_formalizations:
   - id: "https://github.com/latitude441/marked-facets-lean"
