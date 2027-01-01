@@ -1769,7 +1769,7 @@ bash check.sh NamelessShapes
 
 The last line must be `CHECK PASS: NamelessShapes`. The script builds the paper, `AuditExtra/` and the library, lists the axioms of 348 names (the theorems of the table and of `Solution.lean`, every theorem of `AuditExtra/`, and the proposition `SurfacesAreTriangulable`; the script calls them all theorems), and compares the list with `NamelessShapes/AXIOMS.txt`. It does not compare the statements of theorems with this guide; the hashes of Section 4 do. If a file has a changed statement together with a proof of it, the script can still pass.
 
-**What was run for the Lean files of this release, and what was not.** They are those of `shape-spaces-v2.5`, for which the runs were made. The runs in this table, without the last row, were on 1 January 2027, on a rented Linux machine, on the Lean files, the settings and the `check.sh` of this release, with the toolchain and the packages of Section 4 and the compiled Mathlib of `lake exe cache get`. After them only texts changed: this page, `README.md`, `CITATION.cff` and `formalization.yaml`.
+**What was run for the Lean files of this release, and what was not.** They are those of `shape-spaces-v2.5`, for which the runs were made. The runs in this table, without the last row, were on 1 January 2027, on a rented Linux machine, on the Lean files, the settings and the `check.sh` of this release, with the toolchain and the packages of Section 4 and the compiled Mathlib of `lake exe cache get`. After them only texts changed. In this release these are this page and its three other parts, `README.md`, `TEXT-WITHOUT-NUMBERS.md`, `CITATION.cff` and `formalization.yaml`.
 
 | Run | Result |
 |---|---|
