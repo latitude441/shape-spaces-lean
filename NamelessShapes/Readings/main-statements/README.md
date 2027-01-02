@@ -1,6 +1,6 @@
 # Two readings of the main statements
 
-Lean checks proofs. It cannot say whether a Lean statement says what the paper says. For the ten main statements two AI readers from different makers compared the printed text with the Lean statement. They did not see the proofs. No person has made this comparison, and no person has signed it. Two readings of this kind can miss a fault that both readers share.
+Lean checks proofs. It cannot say whether a Lean statement says what the paper says. For the ten main statements two AI readers from different makers compared the printed text with the Lean statement. They did not see the proofs. The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements. No person has signed the two readings. Two readings of this kind can miss a fault that both readers share.
 
 **The statements.** Theorems A, B, C, D and E, Corollaries 1.1 to 1.4 and Theorem 8.9, in the forms of `AuditExtra/Challenge.lean`.
 
