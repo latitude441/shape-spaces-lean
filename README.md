@@ -15,11 +15,15 @@ Lean 4 proofs of the theorems of the paper *Projective realization spaces of unl
 **Then see [VERIFY.md](VERIFY.md).** For each main theorem it has the informal statement, the Lean name, the exact Lean statement, the definitions in words, the axioms, the hypotheses, the version and the commands. The guide has three more parts: `VERIFY-STATEMENTS.md`, `VERIFY-ADDED.md` and `VERIFY-DEFINITIONS.md`. [TEXT-WITHOUT-NUMBERS.md](TEXT-WITHOUT-NUMBERS.md) lists the mathematical sentences of the longer edition that have no number, and says for each one if it is formalized. GitHub can show the long files `VERIFY-STATEMENTS.md`, `VERIFY-DEFINITIONS.md` and `NamelessShapes/CORRESPONDENCE.md` as plain text, without working links; open them in a Markdown viewer on your own computer.
 
 **Paper.** W. J. Cahill, *Projective realization spaces of unlabeled polytopes and equivariant universality*, January 2027, version 2, DOI of all versions [10.5281/zenodo.25703661](https://doi.org/10.5281/zenodo.25703661). The link opens the newest version that is public. As long as version 2 is not public there, it opens version 1. The two versions have the same numbered statements; version 2 corrects some sentences, figures and proofs. Corollary 4.5 and eight more statements that are proved here are in neither of them; they come from a longer edition that is not public.
-**Release:** `shape-spaces-v2.6`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Release:** `shape-spaces-v2.7`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-## New in release `shape-spaces-v2.6`
+## New in release `shape-spaces-v2.7`
 
-Only texts changed. `formalization.yaml` now says that the longer edition cannot be confirmed from outside and that no priority is claimed from it. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.5`, byte for byte.
+Only texts changed, on 1 January 2027. They now say that the author compared the formal statements of the main theorems with the printed ones. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.6`, byte for byte.
+
+## Release `shape-spaces-v2.6`
+
+In that release only texts changed. `formalization.yaml` now says that the longer edition cannot be confirmed from outside and that no priority is claimed from it. All Lean files, the settings and `check.sh` are those of `shape-spaces-v2.5`, byte for byte.
 
 ## Release `shape-spaces-v2.5`
 
@@ -100,9 +104,9 @@ elan then installs the Lean version that `lean-toolchain` names. The check:
 ```bash
 git clone https://github.com/latitude441/shape-spaces-lean
 cd shape-spaces-lean
-git checkout shape-spaces-v2.6    # the tag of the release
+git checkout shape-spaces-v2.7    # the tag of the release
 # the hash step: it must print the eleven lines of VERIFY.md, Section 4
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.6:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library NamelessShapes AuditExtra; do echo "$(git rev-parse "shape-spaces-v2.7:$f")  $f"; done
 git status --porcelain            # must print nothing: your files are those of the tag
 lake exe cache get               # compiled Mathlib, for the commit in lake-manifest.json
 bash check.sh NamelessShapes      # about 25 minutes; step 1 prints nothing until it ends
@@ -193,7 +197,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `shape-spaces-v2.6`. `git rev-parse 'shape-spaces-v2.6^{commit}'` prints its commit. The tags `shape-spaces-v2.5` and `shape-spaces-v2.4` are the two releases before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.6`.
+- This repository: the tag `shape-spaces-v2.7`. `git rev-parse 'shape-spaces-v2.7^{commit}'` prints its commit. The tags `shape-spaces-v2.6`, `shape-spaces-v2.5` and `shape-spaces-v2.4` are the three releases before it, with the same Lean files. The tags `shape-spaces-v2`, `shape-spaces-v2.1`, `shape-spaces-v2.2` and `shape-spaces-v2.3` are earlier releases for the longer edition of the paper, and `shape-spaces-v1` is the first release, which version 1 of the paper names. Version 2 of the paper names `shape-spaces-v2.6` or `shape-spaces-v2.7`; these two differ only in texts.
 
 ## Licence
 
